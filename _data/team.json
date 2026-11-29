@@ -2186,6 +2186,14 @@
                         "rank": 3,
                         "status": null,
                         "participants": 27
+                    },
+                    {
+                        "date": "2026-11-29",
+                        "raceName": "LILLE BTWIN VILLAGE",
+                        "category": "3ème",
+                        "rank": 5,
+                        "status": null,
+                        "participants": 35
                     }
                 ],
                 "2026": [
@@ -6763,6 +6771,14 @@
                         "rank": 22,
                         "status": null,
                         "participants": 27
+                    },
+                    {
+                        "date": "2026-11-29",
+                        "raceName": "LILLE BTWIN VILLAGE",
+                        "category": "3ème",
+                        "rank": 26,
+                        "status": null,
+                        "participants": 35
                     }
                 ]
             },
