@@ -14,7 +14,7 @@ image: assets/img/blog/cx.png
 - [DEJONGHE MICKAEL](/coureurs/dejonghemickael) : 26
 
 ### Scratch
-90 participants
+91 participants
 
 | Place | Nom | Team | Tours | Catégorie | Temps |
 |---|---|---|---|---|---|
@@ -105,6 +105,7 @@ image: assets/img/blog/cx.png
 | 85 | LEFEBVRE JEAN-DANIEL | U.C. CAPELLOISE FOURMIES | 0 | 2ème | 0:38:53 | 
 | 86 | HENNO FABRICE | CYCLO CLUB ORCHIES | 0 | 2ème | 0:38:53 | 
 | 87 | HOUDART FLORENT | VTT CLUB PONT SUR SAMBRE | 0 | 2ème | 0:38:53 | 
-| 88 | WROBLEWSKI ROMAIN | BEUVRY CYCLO CLUB | 0 | 3ème | 0:38:53 | 
-| 89 | DOOLAEGHE TERRY | VELO CLUB UNION HALLUIN | 0 | 3ème | 0:38:53 | 
-| 90 | DAENS VINCENT | MANQUEVILLE LILLERS CLUB | 0 | 3ème | 0:38:53 | 
+| 88 | DETAVERNIER FLORIAN | ROUE D'OR COMINOISE | 0 | 2ème | 0:38:53 | 
+| 89 | WROBLEWSKI ROMAIN | BEUVRY CYCLO CLUB | 0 | 3ème | 0:38:53 | 
+| 90 | DOOLAEGHE TERRY | VELO CLUB UNION HALLUIN | 0 | 3ème | 0:38:53 | 
+| 91 | DAENS VINCENT | MANQUEVILLE LILLERS CLUB | 0 | 3ème | 0:38:53 | 
