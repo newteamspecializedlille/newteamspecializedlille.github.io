@@ -26,7 +26,8 @@
         {"date": "2026-11-15", "name": "RAISMES", "sha": "4183e560584f59275e6cd1085c3a39eb396ff9bb31e05296de7a0c9407ebf30a"},
         {"date": "2026-11-22", "name": "WINGLES", "sha": "23e8f6748f33b2ab998c2de1940fdec73bc1257c7aa157721c0f9d2c8de1b509"},
         {"date": "2026-11-28", "name": "BOUVIGNIES", "sha": "a6a85900ec92843a978dbf21ec36fcaa98d578f6b2edfd22739ee50fe9c75ef9"},
-        {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"}
+        {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"},
+        {"date": "2026-12-05", "name": "MAULDE", "sha": "2a4824af7be86f4323836c0753d86980997ed601a8ed840eb3ddebec22a46edf"}
       ],
       "vtt": [
         {"date": "2026-10-03", "name": "HERGNIES", "sha": null},
@@ -52,7 +53,8 @@
         {"date": "2026-11-15", "name": "RAISMES", "sha": "d38a4e499d1a477d31c60aa94093b4fa300adfa88a8c909da93e5a14fcbc7edf"},
         {"date": "2026-11-22", "name": "WINGLES", "sha": "b1bbb46f2b23e74d1057912543b63419eb6457a29000dd20c93711946992b3d2"},
         {"date": "2026-11-28", "name": "BOUVIGNIES", "sha": "2238378326ffb1f95a3511a71a5acff058ba706e439af24311a31137ed902bbb"},
-        {"date": "2026-11-29", "name": "LILLE BITWIN VILLAGE", "sha": "32e6dc2440bbf2a3e27bbbda5557a1b6f7619857c7d0b82919764f7ac3881569"}
+        {"date": "2026-11-29", "name": "LILLE BITWIN VILLAGE", "sha": "32e6dc2440bbf2a3e27bbbda5557a1b6f7619857c7d0b82919764f7ac3881569"},
+        {"date": "2026-12-05", "name": "MAULDE", "sha": "ad82d32b3111c64488ba30b20bceabadc98f7890844f8f13631a167f6132b404"}
       ]
     },
     {
