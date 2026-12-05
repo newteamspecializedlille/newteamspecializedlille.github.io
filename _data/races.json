@@ -7,6 +7,7 @@
         {"date": "2026-10-04", "name": "ORCHIES", "sha": null},
         {"date": "2026-10-10", "name": "MEURCHIN", "sha": null},
         {"date": "2026-10-10", "name": "OBRECHIES", "sha": null},
+        {"date": "2026-10-11", "name": "LOOS EN GOHELLE", "sha": "975e1beac32862229c3d152ccd723bba428a56675b010deea4756df889c703b6"},
         {"date": "2026-10-11", "name": "VIEUX CONDE", "sha": null},
         {"date": "2026-10-17", "name": "FEIGNIES", "sha": null},
         {"date": "2026-10-18", "name": "BETTRECHIES", "sha": null},
@@ -25,8 +26,7 @@
         {"date": "2026-11-15", "name": "RAISMES", "sha": "4183e560584f59275e6cd1085c3a39eb396ff9bb31e05296de7a0c9407ebf30a"},
         {"date": "2026-11-22", "name": "WINGLES", "sha": "23e8f6748f33b2ab998c2de1940fdec73bc1257c7aa157721c0f9d2c8de1b509"},
         {"date": "2026-11-28", "name": "BOUVIGNIES", "sha": "a6a85900ec92843a978dbf21ec36fcaa98d578f6b2edfd22739ee50fe9c75ef9"},
-        {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"},
-        {"date": "2026-12-05", "name": "LOOS EN GOHELLE", "sha": "975e1beac32862229c3d152ccd723bba428a56675b010deea4756df889c703b6"}
+        {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"}
       ],
       "vtt": [
         {"date": "2026-10-03", "name": "HERGNIES", "sha": null},
