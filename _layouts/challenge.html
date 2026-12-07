@@ -35,7 +35,31 @@ layout: default
 {%- endfor -%}
 {%- if default_key == "" -%}{%- assign first_parts = entries[0] | split: "|" -%}{%- assign default_key = first_parts[2] -%}{%- endif -%}
 
+<header class="a-studio a-studio--plain">
+  <p class="a-studio__watermark" aria-hidden="true">CHALLENGE</p>
+  <div class="a-studio__text">
+    <p class="a-crumb">Challenges</p>
+    <h1 id="a-view-title">Challenges</h1>
+    <p class="a-lead a-muted">Le classement interne, recalculé à chaque mise à jour des résultats.</p>
+  </div>
+</header>
+<script>
+(function () {
+  function sync() {
+    var v = document.querySelector('.velo-challenge-view:not([hidden])');
+    var h = document.getElementById('a-view-title');
+    if (v && h && v.dataset.title) h.textContent = v.dataset.title;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    sync();
+    var mo = new MutationObserver(sync);
+    document.querySelectorAll('.velo-challenge-view').forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  });
+})();
+</script>
+<div class="a-wrap" style="padding-top: 24px; padding-bottom: 8px">
 {%- include kind-year-picker.html views=".velo-challenge-view" event="view_challenge" route_label="Challenge Route" boue_label="Challenge Boue" -%}
+</div>
 
 {%- for entry in entries -%}
   {%- assign parts = entry | split: "|" -%}
@@ -50,5 +74,3 @@ layout: default
 {%- endfor -%}
 
 {%- include sponsors.html -%}
-{%- include recent-races.html limit=5 -%}
-

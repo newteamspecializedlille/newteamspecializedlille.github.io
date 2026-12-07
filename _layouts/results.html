@@ -9,18 +9,22 @@ comments: true
 <!-- ==================== Start Résultats Archive (Monochrome Velo) ==================== -->
 
 <!-- Hero -->
-<section class="velo-blog-hero">
-  <h1 class="velo-blog-hero__title">{{ t.blog.hero_title }}</h1>
-  <p class="velo-blog-hero__sub">{{ t.blog.hero_sub }}</p>
-</section>
+<header class="a-studio a-studio--plain">
+  <p class="a-studio__watermark" aria-hidden="true">RÉSULTATS</p>
+  <div class="a-studio__text">
+    <p class="a-crumb">Toutes les courses</p>
+    <h1>{{ t.blog.hero_title }}</h1>
+    <p class="a-lead a-muted">{{ t.blog.hero_sub }}</p>
+  </div>
+</header>
 
 <!-- Filter Bar -->
 <section class="velo-blog-filters" id="velo-blog-filter-bar">
   <span class="velo-blog-filters__label">{{ t.filter_label }}</span>
   <div class="velo-blog-filters__group">
     <a class="velo-blog-filter is-active" href="/blog/" data-track="filter_results" data-track-filter="all">{{ t.all }}</a>
-    <a class="velo-blog-filter" href="/categories/route/" data-track="filter_results" data-track-filter="route">ROUTE</a>
-    <a class="velo-blog-filter" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">CX</a>
+    <a class="velo-blog-filter" href="/categories/route/" data-track="filter_results" data-track-filter="route">Route</a>
+    <a class="velo-blog-filter" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">Cyclo-cross</a>
     <a class="velo-blog-filter" href="/categories/vtt/" data-track="filter_results" data-track-filter="vtt">VTT</a>
   </div>
 </section>
@@ -40,6 +44,8 @@ comments: true
       <tbody>
         {% for post in paginator.posts %}
           {% assign title_parts = post.title | split: " - " %}
+          {% assign race_raw = title_parts[1] %}
+          {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
 
           {% comment %} Best result extraction {% endcomment %}
           {% assign _best = 9999 %}
@@ -57,9 +63,9 @@ comments: true
 
           <tr class="velo-blog-table__row" data-category="{{ _cat }}" onclick="window.location='{{ post.url }}'">
             <td class="velo-blog-table__date">{{ post.date | date: "%-d" }} {{ months_fr[_month_idx] }} {{ post.date | date: "%Y" }}</td>
-            <td class="velo-blog-table__name">{{ title_parts[1] | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
+            <td class="velo-blog-table__name">{{ race_name | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
             <td class="velo-blog-table__disc">
-              {% if _cat %}<span class="velo-chip">{{ _cat }}</span>{% endif %}
+              {% if _cat %}{% assign _cd = _cat | downcase %}{% assign _dd = "route" %}{% if _cd contains "cyclo" %}{% assign _dd = "cx" %}{% elsif _cd contains "vtt" %}{% assign _dd = "vtt" %}{% endif %}<span class="velo-chip" data-disc="{{ _dd }}">{{ _cat }}</span>{% endif %}
             </td>
             <td class="velo-blog-table__result">
               {% if _best < 9999 %}

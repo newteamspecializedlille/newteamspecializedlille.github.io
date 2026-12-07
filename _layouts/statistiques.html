@@ -25,7 +25,31 @@ layout: default
 {%- endfor -%}
 {%- if default_key == "" -%}{%- assign first_parts = entries[0] | split: "|" -%}{%- assign default_key = first_parts[2] -%}{%- endif -%}
 
+<header class="a-studio a-studio--plain">
+  <p class="a-studio__watermark" aria-hidden="true">STATS</p>
+  <div class="a-studio__text">
+    <p class="a-crumb">Statistiques</p>
+    <h1 id="a-view-title">Statistiques</h1>
+    <p class="a-lead a-muted">Places, top 10 et points de chaque coureur sur la saison.</p>
+  </div>
+</header>
+<script>
+(function () {
+  function sync() {
+    var v = document.querySelector('.velo-stats-view:not([hidden])');
+    var h = document.getElementById('a-view-title');
+    if (v && h && v.dataset.title) h.textContent = v.dataset.title;
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    sync();
+    var mo = new MutationObserver(sync);
+    document.querySelectorAll('.velo-stats-view').forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['hidden'] }); });
+  });
+})();
+</script>
+<div class="a-wrap" style="padding-top: 24px; padding-bottom: 8px">
 {%- include kind-year-picker.html views=".velo-stats-view" event="view_stats" route_label="Route" boue_label="Boue (CX / VTT)" -%}
+</div>
 
 {%- for entry in entries -%}
   {%- assign parts = entry | split: "|" -%}
@@ -42,4 +66,3 @@ layout: default
 <script src="{{ '/assets/js/road-stats.js' | relative_url }}" defer></script>
 
 {%- include sponsors.html -%}
-{%- include recent-races.html limit=5 -%}

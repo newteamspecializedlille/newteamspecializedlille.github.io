@@ -60,118 +60,82 @@ layout: default
   {% endif %}
 {% endfor %}
 
-<!-- ==================== Start Coureur (Monochrome Velo) ==================== -->
+{%- comment -%} Bande de chiffres : toutes disciplines et saisons confondues {%- endcomment -%}
+{%- assign st_races = 0 -%}{%- assign st_wins = 0 -%}{%- assign st_pod = 0 -%}{%- assign st_top10 = 0 -%}{%- assign st_best = 9999 -%}
+{%- assign _discs_all = "road,cx,vtt" | split: "," -%}
+{%- for _d in _discs_all -%}
+  {%- for _pair in team_people[_d] -%}
+    {%- for _r in _pair[1] -%}
+      {%- assign st_races = st_races | plus: 1 -%}
+      {%- if _r.rank -%}
+        {%- if _r.rank == 1 -%}{%- assign st_wins = st_wins | plus: 1 -%}{%- endif -%}
+        {%- if _r.rank <= 3 -%}{%- assign st_pod = st_pod | plus: 1 -%}{%- endif -%}
+        {%- if _r.rank <= 10 -%}{%- assign st_top10 = st_top10 | plus: 1 -%}{%- endif -%}
+        {%- if _r.rank < st_best -%}{%- assign st_best = _r.rank -%}{%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign portrait = page.large | default: page.image -%}
 
-<div class="velo-coureur">
+<!-- ==================== Coureur (Atelier) ==================== -->
 
-  <!-- Hero: portrait + identity -->
-  <section class="velo-coureur__hero">
+<div class="velo-coureur a-rider-page">
 
-    <!-- Portrait -->
-    <div class="velo-coureur__portrait-wrap">
-      <div class="velo-coureur__portrait-inner">
-        {% assign fun_src = page.image | replace: 'nobg', 'fun' | replace: 'small', 'fun' | replace: 'jpeg', 'png' | replace: 'jpg', 'png' %}
-        <img class="velo-coureur__portrait-img"
-             src="{{ page.image | replace: 'small', 'nobg' | replace: 'jpeg', 'png' | replace: 'jpg', 'png' | relative_url }}"
-             alt="{{ page.title }}"
-             loading="lazy">
-        <img class="velo-coureur__portrait-img velo-coureur__portrait-img--fun"
-             src="{{ fun_src | relative_url }}"
-             alt=""
-             loading="lazy"
-             aria-hidden="true">
+  <header class="a-studio">
+    <div class="a-studio__stage">
+      <p class="a-studio__watermark" aria-hidden="true">{{ surname }}</p>
+      {%- if page.image -%}
+      <div class="a-studio__figure">
+        <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
       </div>
-      <div class="velo-coureur__tag">
-        {% if page.sports %}{{ page.sports }}{% else %}COUREUR{% endif %}{% if page.category %} — {{ page.category }}{% endif %}
-      </div>
+      {%- endif -%}
     </div>
-
-    <!-- Identity -->
-    <div class="velo-coureur__identity">
-      <div>
-        <h1 class="velo-coureur__name">{{ name }}<br/>{{ surname }}</h1>
-
-        <div class="velo-coureur__stats-grid">
-          {% if page.date_of_birth %}
-          <div class="velo-coureur__stat">
-            <p class="velo-coureur__stat-label">{{ t.coureur.dob_label }}</p>
-            <p class="velo-coureur__stat-value">{{ page.date_of_birth }}</p>
-          </div>
-          {% endif %}
-          {% if page.nationality %}
-          <div class="velo-coureur__stat">
-            <p class="velo-coureur__stat-label">{{ t.coureur.nationality_label }}</p>
-            <div class="velo-coureur__stat-value velo-country-wrap">
-              <div id="{{ page.nationality }}" class="country-flag"></div>
-              <span class="velo-country-name" data-alpha2="{{ page.nationality }}"></span>
-            </div>
-          </div>
-          {% endif %}
-          {% if page.category %}
-          <div class="velo-coureur__stat">
-            <p class="velo-coureur__stat-label">{{ t.coureur.category_label }}</p>
-            <p class="velo-coureur__stat-value">{{ page.category }}</p>
-          </div>
-          {% endif %}
-          {% if page.sports %}
-          <div class="velo-coureur__stat">
-            <p class="velo-coureur__stat-label">{{ t.coureur.discipline_label }}</p>
-            <p class="velo-coureur__stat-value">{{ page.sports }}</p>
-          </div>
-          {% endif %}
-          {% for result_str in challenge_results %}
-            {% assign result_parts = result_str | split: "|" %}
-            {% assign r_pos = result_parts[1] | plus: 0 %}
-            <div class="velo-coureur__stat">
-              <p class="velo-coureur__stat-label">
-                <a href="{{ result_parts[3] }}" class="velo-coureur__challenge-link">{{ result_parts[0] }} →</a>
-              </p>
-              <p class="velo-coureur__stat-value">
-                {% if r_pos == 1 %}<span class="velo-rank velo-rank--1">1<sup>er</sup></span>
-                {% elsif r_pos == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
-                {% elsif r_pos == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
-                {% else %}<span class="velo-rank">{{ r_pos }}<sup>e</sup></span>
-                {% endif %}
-                <span class="velo-rank__pts">{{ result_parts[2] }} pts</span>
-              </p>
-            </div>
-          {% endfor %}
-        </div>
-      </div>
-
-      <div class="velo-coureur__socials">
-        {% if page.strava %}
-        <a class="velo-coureur__social-link" href="{{ page.strava }}" target="_blank" rel="noopener">
-          <svg class="velo-coureur__social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.066m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.169"/></svg>
-          <span>STRAVA</span>
-        </a>
-        {% endif %}
-        {% if page.instagram %}
-        <a class="velo-coureur__social-link" href="https://instagram.com/{{ page.instagram }}" target="_blank" rel="noopener">
-          <svg class="velo-coureur__social-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          <span>INSTAGRAM</span>
-        </a>
-        {% endif %}
-      </div>
+    <div class="a-studio__text">
+      <span class="a-rider-tag">{% if page.sports %}{{ page.sports | upcase }}{% else %}COUREUR{% endif %}{% if page.category %} · {{ page.category | upcase }}{% endif %}</span>
+      <p class="a-crumb"><a href="/#roster">L'équipe</a> / {{ name }} {{ surname }}</p>
+      <h1>{{ name }}<br>{{ surname }}</h1>
+      <p class="a-lead a-muted">
+        {%- if page.nationality -%}<span class="velo-country-name" data-alpha2="{{ page.nationality }}"></span>{%- endif -%}
+        {%- if page.date_of_birth -%}{% if page.nationality %} · {% endif %}né le {{ page.date_of_birth }}{%- endif -%}
+      </p>
+      {%- if page.strava or page.instagram -%}
+      <p style="display: flex; gap: 16px; margin: 16px 0 0">
+        {% if page.strava %}<a class="a-more" style="padding: 0" href="{{ page.strava }}" target="_blank" rel="noopener">Strava ↗</a>{% endif %}
+        {% if page.instagram %}<a class="a-more" style="padding: 0" href="https://instagram.com/{{ page.instagram }}" target="_blank" rel="noopener">Instagram ↗</a>{% endif %}
+      </p>
+      {%- endif -%}
     </div>
+  </header>
 
-  </section><!-- /hero -->
+  {%- if st_races > 0 or challenge_results.size > 0 -%}
+  <div class="a-stats">
+    <div><b>{{ st_races }}</b><span>courses</span></div>
+    <div><b class="is-gold">{{ st_wins }}</b><span>victoires</span></div>
+    <div><b>{{ st_pod }}</b><span>podiums</span></div>
+    <div><b class="is-teal">{{ st_top10 }}</b><span>top 10</span></div>
+    {%- for result_str in challenge_results limit: 2 -%}
+      {%- assign result_parts = result_str | split: "|" -%}
+      <div><b>{{ result_parts[1] }}<sup style="font-size: .45em">{% if result_parts[1] == "1" %}er{% else %}e{% endif %}</sup></b><span><a href="{{ result_parts[3] }}" style="color: inherit">{{ result_parts[0] }} →</a> · {{ result_parts[2] }} pts</span></div>
+    {%- endfor -%}
+  </div>
+  {%- endif -%}
 
   <!-- Race Record -->
   {%- if team_people.cx.size > 0 or team_people.road.size > 0 or team_people.vtt.size > 0 -%}
-  <section class="velo-coureur__results-section">
+  <section class="velo-coureur__results-section a-wrap a-section">
     <div class="velo-coureur__results-header">
       <h2 class="velo-section-title">{{ t.coureur.palmares_title }}</h2>
       <div class="velo-disc-filters" id="velo-disc-filters">
         <button class="velo-disc-filter is-active" data-filter="all" data-track="filter_rider_results" data-track-discipline="all" data-track-rider="{{ page.url | split: '/' | last }}">{{ t.all }}</button>
         {%- if team_people.road.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="ROAD" data-track="filter_rider_results" data-track-discipline="ROAD" data-track-rider="{{ page.url | split: '/' | last }}">ROAD</button>
+        <button class="velo-disc-filter" data-filter="route" data-track="filter_rider_results" data-track-discipline="ROAD" data-track-rider="{{ page.url | split: '/' | last }}">ROAD</button>
         {%- endif -%}
         {%- if team_people.cx.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="CX" data-track="filter_rider_results" data-track-discipline="CX" data-track-rider="{{ page.url | split: '/' | last }}">CX</button>
+        <button class="velo-disc-filter" data-filter="cx" data-track="filter_rider_results" data-track-discipline="CX" data-track-rider="{{ page.url | split: '/' | last }}">CX</button>
         {%- endif -%}
         {%- if team_people.vtt.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="VTT" data-track="filter_rider_results" data-track-discipline="VTT" data-track-rider="{{ page.url | split: '/' | last }}">VTT</button>
+        <button class="velo-disc-filter" data-filter="vtt" data-track="filter_rider_results" data-track-discipline="VTT" data-track-rider="{{ page.url | split: '/' | last }}">VTT</button>
         {%- endif -%}
       </div>
     </div>
@@ -224,7 +188,7 @@ layout: default
 
   <!-- Photo gallery -->
   {% if page.gallery %}
-  <section class="velo-coureur__gallery">
+  <section class="velo-coureur__gallery a-wrap a-section">
     <div class="velo-section-header" style="margin-bottom:1.5rem;">
       <h2 class="velo-section-title">Photos</h2>
     </div>
@@ -273,8 +237,7 @@ layout: default
         if (filter === "all") {
           row.style.display = "";
         } else {
-          var chip = row.querySelector(".velo-chip");
-          row.style.display = (chip && chip.textContent.trim() === filter) ? "" : "none";
+          row.style.display = (row.dataset.disc === filter) ? "" : "none";
         }
       });
 
@@ -308,6 +271,5 @@ layout: default
 </script>
 
 {%- include sponsors.html -%}
-{%- include recent-races.html limit=5 -%}
 
-<!-- ==================== End Coureur ==================== -->
+<!-- ==================== Fin coureur ==================== -->

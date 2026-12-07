@@ -7,18 +7,22 @@ layout: default
 {% assign current_cat = page.title | downcase %}
 
 <!-- Hero -->
-<section class="velo-blog-hero">
-  <h1 class="velo-blog-hero__title">{{ t.blog.hero_title }}</h1>
-  <p class="velo-blog-hero__sub">{{ t.blog.hero_sub }}</p>
-</section>
+<header class="a-studio a-studio--plain">
+  <p class="a-studio__watermark" aria-hidden="true">RÉSULTATS</p>
+  <div class="a-studio__text">
+    <p class="a-crumb"><a href="/blog/">Toutes les courses</a></p>
+    <h1>{{ page.title | default: t.blog.hero_title }}</h1>
+    <p class="a-lead a-muted">{{ t.blog.hero_sub }}</p>
+  </div>
+</header>
 
 <!-- Filter Bar -->
 <section class="velo-blog-filters" id="velo-blog-filter-bar">
   <span class="velo-blog-filters__label">{{ t.filter_label }}</span>
   <div class="velo-blog-filters__group">
     <a class="velo-blog-filter" href="/blog/" data-track="filter_results" data-track-filter="all">{{ t.all }}</a>
-    <a class="velo-blog-filter{% if current_cat == 'route' %} is-active{% endif %}" href="/categories/route/" data-track="filter_results" data-track-filter="route">ROUTE</a>
-    <a class="velo-blog-filter{% if current_cat == 'cyclo-cross' or current_cat == 'cyclo cross' %} is-active{% endif %}" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">CX</a>
+    <a class="velo-blog-filter{% if current_cat == 'route' %} is-active{% endif %}" href="/categories/route/" data-track="filter_results" data-track-filter="route">Route</a>
+    <a class="velo-blog-filter{% if current_cat == 'cyclo-cross' or current_cat == 'cyclo cross' %} is-active{% endif %}" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">Cyclo-cross</a>
     <a class="velo-blog-filter{% if current_cat == 'vtt' %} is-active{% endif %}" href="/categories/vtt/" data-track="filter_results" data-track-filter="vtt">VTT</a>
   </div>
 </section>

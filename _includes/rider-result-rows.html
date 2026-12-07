@@ -12,28 +12,29 @@
     {%- assign _disc = "road" -%}
     {%- if include.cx contains res -%}{%- assign _disc = "cx" -%}{%- elsif include.vtt contains res -%}{%- assign _disc = "vtt" -%}{%- endif -%}
   {%- endif -%}
-  {%- assign _label = include.label | default: _disc | upcase -%}
+  {%- assign _label = "Route" -%}{%- if _disc == "cx" -%}{%- assign _label = "CX" -%}{%- elsif _disc == "vtt" -%}{%- assign _label = "VTT" -%}{%- endif -%}
+  {%- assign _dd = _disc -%}{%- if _dd == "road" -%}{%- assign _dd = "route" -%}{%- endif -%}
   {%- assign _dir = "route" -%}
   {%- if _disc == "cx" -%}{%- assign _dir = "cyclo-cross" -%}{%- elsif _disc == "vtt" -%}{%- assign _dir = "vtt" -%}{%- endif -%}
   {%- assign _race_slug = res.raceName | slugify: "latin" -%}
   {%- assign _candidate_url = "/resultats/" | append: _dir | append: "/" | append: res.date | append: "-" | append: _race_slug | append: "/" -%}
   {%- assign _post_url = nil -%}
   {%- if site.data.post_urls[_candidate_url] -%}{%- assign _post_url = _candidate_url -%}{%- endif -%}
-  <tr class="velo-race-table__row">
+  <tr class="velo-race-table__row" data-disc="{{ _dd }}">
     <td class="velo-race-table__date">{{ date_parts[2] | plus: 0 }} {{ months_fr[_m_idx] }} {{ date_parts[0] }}</td>
     <td class="velo-race-table__name">
       {% if _post_url %}<a href="{{ _post_url }}">{{ res.raceName }}</a>{% else %}{{ res.raceName }}{% endif %}
       {% if res.category != "" %}<span class="velo-race-table__cat">{{ res.category }}</span>{% endif %}
       {% include championship-badge.html label=res.raceType %}
     </td>
-    <td class="velo-race-table__disc"><span class="velo-chip">{{ _label }}</span></td>
+    <td class="velo-race-table__disc"><span class="velo-chip" data-disc="{{ _dd }}">{{ _label }}</span></td>
     <td class="velo-race-table__result">
       {% if res.rank == 1 %}<span class="velo-rank velo-rank--1">1<sup>er</sup></span>
       {% elsif res.rank == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
       {% elsif res.rank == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
       {% elsif res.rank %}<span class="velo-rank">{{ res.rank }}<sup>e</sup></span>
-      {% else %}{{ res.status }}{% endif %}
-      {% if res.participants %}<span class="velo-race-table__of">/ {{ res.participants }}</span>{% endif %}
+      {% else %}<span class="a-ab">{{ res.status }}</span>{% endif %}
+      {% if res.participants %}<span class="velo-race-table__of">/{{ res.participants }}</span>{% endif %}
     </td>
   </tr>
 {%- endfor -%}

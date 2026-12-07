@@ -2,221 +2,141 @@
 layout: default
 ---
 
-{% assign months_fr = "Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre" | split: "," %}
-{% assign s = site.data.settings %}
-{% assign t = s.text %}
-{% assign coureurs_count = site.coureurs | size %}
-{% assign latest_post = site.posts | first %}
-{% assign latest_title = latest_post.title | split: " - " %}
+{%- assign months_short = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign s = site.data.settings -%}
+{%- assign coureurs_count = site.coureurs | size -%}
 
-<!-- ==================== HOME (Monochrome Velo) ==================== -->
+{%- comment -%} Saison route la plus récente (données calculées au build par _plugins/challenges.rb) {%- endcomment -%}
+{%- assign route_stats = nil -%}
+{%- assign route_year = "" -%}
+{%- for item in site.data -%}
+  {%- if item[1].kind == "route" and item[1].place_labels and item[1].summary.races > 0 -%}
+    {%- assign y = item[1].year | append: "" -%}
+    {%- if y > route_year -%}{%- assign route_year = y -%}{%- assign route_stats = item[1] -%}{%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
 
-<!-- HERO -->
-<header class="velo-home-hero">
-  <div class="velo-home-hero__left">
-    <h1 class="velo-home-hero__title">TEAM<br>SPECIALIZED<br>LILLE</h1>
-    <div class="velo-home-hero__stats">
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_roster }}</span>
-        <span class="velo-home-hero__stat-val">{{ coureurs_count }} COUREURS</span>
-      </div>
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_founded }}</span>
-        <span class="velo-home-hero__stat-val">{{ s.team.founded }}</span>
-      </div>
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_disciplines }}</span>
-        <span class="velo-home-hero__stat-val">{{ s.team.disciplines }}</span>
-      </div>
+<!-- ==================== ACCUEIL (Atelier) ==================== -->
+
+<header class="a-studio a-home-hero">
+  <div class="a-studio__stage">
+    <h1 class="a-studio__watermark">Team Specialized<br>Lille</h1>
+    <div class="a-studio__figure a-studio__figure--team">
+      <img src="{{ 'assets/imgs/team/team_2026.png' | relative_url }}" alt="L'équipe Team Specialized Lille">
     </div>
   </div>
-  <div class="velo-home-hero__right">
-    <div class="velo-home-hero__right-content">
-      <div class="velo-home-hero__right-top">
-        <img class="velo-home-hero__logo"
-             src="{{ 'assets/images/specialized.webp' | relative_url }}"
-             alt="Specialized">
-      </div>
-      <div class="velo-home-hero__right-bottom">
-        <p class="velo-home-hero__right-label">{{ t.home.last_race_label }}</p>
-        {% if latest_post %}
-          <h3 class="velo-home-hero__right-name">{{ latest_title[1] | default: latest_post.title }}</h3>
-          {% assign _month_idx = latest_post.date | date: "%-m" | minus: 1 %}
-          <p class="velo-home-hero__right-date">{{ latest_post.date | date: "%-d" }} {{ months_fr[_month_idx] }} {{ latest_post.date | date: "%Y" }}</p>
-          <a class="velo-home-hero__right-link" href="{{ latest_post.url }}">{{ t.home.last_race_link }}</a>
-        {% endif %}
-      </div>
-    </div>
-    <img class="velo-home-hero__bike"
-         src="{{ 'assets/imgs/bike.png' | relative_url }}"
-         alt="Vélo Team Specialized Lille"
-         loading="lazy">
+  <div class="a-home-hero__bar">
+    <p class="a-label" style="color: var(--a-ink)">{{ coureurs_count }} coureurs · {{ s.team.disciplines }} · {{ s.team.founded }}</p>
+    <a class="a-btn a-btn--primary" href="#roster">Rencontrer l'équipe ↓</a>
   </div>
 </header>
 
-<!-- TEAM PHOTO -->
-<section class="velo-home-photo">
-  <img src="{{ 'assets/imgs/team/team_2026.png' | relative_url }}"
-       alt="Team Specialized Lille"
-       class="velo-home-photo__img"
-       loading="lazy">
-</section>
+<!-- Dernières courses -->
+<nav class="a-race-strip" aria-label="Dernières courses">
+  {%- for post in site.posts limit: 6 -%}
+    {%- assign title_parts = post.title | split: " - " -%}
+    {%- assign race_raw = title_parts[1] -%}
+    {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
+    {%- assign _best = 9999 -%}{%- assign _best_name = "" -%}
+    {%- assign _lis = post.content | split: "<li>" -%}
+    {%- for _li in _lis offset: 1 -%}
+      {%- assign _numstr = _li | split: " : " | last | split: "<" | first | strip -%}
+      {%- assign _num = _numstr | plus: 0 -%}
+      {%- if _num > 0 and _num < _best -%}
+        {%- assign _best = _num -%}
+        {%- assign _best_name = _li | split: '">' | slice: 1 | first | split: "</a>" | first | strip -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign _m = post.date | date: "%-m" | minus: 1 -%}
+    {%- assign _cat = post.category | first | default: post.category -%}
+    {%- assign _short = "Route" -%}
+    {%- if _cat contains "Cyclo" -%}{%- assign _short = "CX" -%}{%- elsif _cat contains "VTT" -%}{%- assign _short = "VTT" -%}{%- endif -%}
+    <a class="a-race-card{% if _best == 1 %} is-win{% endif %}" href="{{ post.url }}">
+      <span class="a-label">{{ post.date | date: "%-d" }} {{ months_short[_m] }} · {{ _short }}</span>
+      <b class="a-race-card__name">{{ race_name | default: post.title }}</b>
+      {%- if _best < 9999 -%}
+        <span class="a-race-card__pos">{% if _best == 1 %}<span class="velo-rank">1<sup>er</sup></span>{% elsif _best <= 3 %}<span class="velo-rank velo-rank--{{ _best }}">{{ _best }}<sup>e</sup></span>{% else %}{{ _best }}<sup>e</sup>{% endif %}</span>
+        {%- if _best == 1 and _best_name != "" -%}<span style="font-size: 13px; font-weight: 700">{{ _best_name }}</span>{%- endif -%}
+      {%- else -%}
+        <span class="a-muted" style="font-size: 14px">non classé</span>
+      {%- endif -%}
+    </a>
+  {%- endfor -%}
+  <a class="a-race-card a-race-card--all" href="/blog/">TOUTES LES COURSES →</a>
+</nav>
 
-<!-- ROSTER -->
-<section class="velo-home-roster" id="roster">
-  <div class="velo-home-roster__header">
-    <div>
-      <span class="velo-home-roster__label">{{ t.home.roster_section_label }}</span>
-      <h2 class="velo-home-roster__title">{{ t.home.roster_section_title }}</h2>
-    </div>
-    <div class="velo-home-roster__filters">
-      <button class="velo-home-roster__filter is-active" data-filter="all">{{ t.all }}</button>
-      <button class="velo-home-roster__filter" data-filter="1ère">1ÈRE</button>
-      <button class="velo-home-roster__filter" data-filter="2ème">2ÈME</button>
-      <button class="velo-home-roster__filter" data-filter="3ème">3ÈME</button>
-      <button class="velo-home-roster__filter" data-filter="4ème">4ÈME</button>
-    </div>
-  </div>
-
-  <div class="velo-home-roster__grid" id="roster-grid">
-    {% assign idx = 0 %}
-    {% for coureur in site.coureurs %}
-      {% assign idx = idx | plus: 1 %}
-      <a class="velo-home-rider-card" href="{{ coureur.url }}"
-         data-sport="{{ coureur.category }}">
-        <div class="velo-home-rider-card__img-wrap">
-          {% if coureur.image %}
-            {% assign fun_src = coureur.image | replace: 'nobg', 'fun' %}
-            <img class="velo-home-rider-card__img"
-                 src="{{ coureur.image | relative_url }}"
-                 alt="{{ coureur.name }}"
-                 loading="lazy">
-            <img class="velo-home-rider-card__img velo-home-rider-card__img--fun"
-                 src="{{ fun_src | relative_url }}"
-                 alt=""
-                 loading="lazy"
-                 aria-hidden="true">
-          {% else %}
-            <div class="velo-home-rider-card__img-placeholder"></div>
-          {% endif %}
-          {% if coureur.category %}<span class="velo-home-rider-card__cat">{{ coureur.category }}</span>{% endif %}
-        </div>
-        <div class="velo-home-rider-card__info">
-          <div class="velo-home-rider-card__top">
-            <span class="velo-home-rider-card__num">#{{ idx | prepend: "00" | slice: -2, 2 }}</span>
-          </div>
-          <h4 class="velo-home-rider-card__name">{{ coureur.name | split: " " | first }}<br>{{ coureur.name | split: " " | last }}</h4>
-          <div class="velo-home-rider-card__meta">
-            <div class="velo-home-rider-card__meta-row">
-              <span>DISCIPLINE</span>
-              <span>{{ coureur.sports | upcase }}</span>
-            </div>
-          </div>
-        </div>
-      </a>
-    {% endfor %}
-    {% comment %} Filler card — span updated dynamically by JS {% endcomment %}
-    <div class="velo-home-rider-card velo-home-rider-card--filler" id="roster-filler">
-      <div class="velo-home-rider-card__img-wrap velo-home-rider-card__img-filler">
-        <img src="{{ 'assets/images/specialized.webp' | relative_url }}"
-             alt="Specialized" class="velo-home-rider-card__filler-logo">
+<!-- L'équipe -->
+<section class="a-section" id="roster" style="background: var(--a-bg-000)">
+  <div class="a-wrap">
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
+      <h2 class="a-h2" style="font-size: clamp(36px, 4vw, 56px); font-weight: 800; font-style: italic; letter-spacing: -0.03em">L'ÉQUIPE</h2>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filtrer par discipline">
+        <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Tous ({{ coureurs_count }})</button>
+        <button type="button" class="a-pill" data-filter="route" aria-pressed="false">Route</button>
+        <button type="button" class="a-pill" data-filter="cx" aria-pressed="false">Cyclo-cross</button>
+        <button type="button" class="a-pill" data-filter="vtt" aria-pressed="false">VTT</button>
       </div>
     </div>
+    <div class="a-roster" id="a-roster">
+      {%- for coureur in site.coureurs -%}
+        {%- assign _sp = coureur.sports | default: "" -%}
+        {%- assign _spd = _sp | downcase -%}
+        {%- assign _discs = "" -%}
+        {%- if _spd contains "route" -%}{%- assign _discs = _discs | append: " route" -%}{%- endif -%}
+        {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- endif -%}
+        {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- endif -%}
+        {%- assign _np = coureur.name | split: " " -%}
+        <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}">
+          {%- if coureur.image -%}
+            <img src="{{ coureur.image | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
+          {%- else -%}
+            <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
+          {%- endif -%}
+          <div class="a-rider__meta">
+            <p class="a-label">{{ _sp }}{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
+            <p class="a-rider__name">{{ coureur.name }}</p>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
   </div>
 </section>
 
-<!-- RECENT RESULTS TABLE -->
-<section class="velo-home-results">
-  <div class="velo-home-results__intro">
-    <div>
-      <span class="velo-home-results__label">{{ t.home.results_section_label }}</span>
-      <h2 class="velo-home-results__title">{{ t.home.results_section_title | replace: " ", "<br>" }}</h2>
-      <p class="velo-home-results__sub">{{ t.home.results_section_sub }}</p>
-    </div>
-    <a class="velo-home-results__cta" href="/blog/">
-      {{ t.home.results_cta }} <span>→</span>
-    </a>
+<!-- Challenges et statistiques -->
+<section class="a-teasers">
+  <div>
+    <p class="a-label">Challenges</p>
+    <p style="font-size: 32px; font-weight: 800; font-style: italic; margin: 0; letter-spacing: -0.02em">LE CLASSEMENT INTERNE</p>
+    <p class="a-muted" style="font-size: 16px; line-height: 1.5; margin: 0; max-width: 460px">Route et boue : les points de chaque course, recalculés à chaque mise à jour des résultats.</p>
+    <a class="a-btn" href="/challenge/">Voir les challenges →</a>
   </div>
-
-  <div class="velo-home-results__table-wrap">
-    <table class="velo-home-results__table">
-      <thead>
-        <tr>
-          <th>{{ t.race_col }}</th>
-          <th>{{ t.date_col }}</th>
-          <th>{{ t.discipline_col }}</th>
-          <th class="text-right">{{ t.best_result_col }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for post in site.posts limit:8 %}
-          {% assign title_parts = post.title | split: " - " %}
-          {% assign _best = 9999 %}
-          {% assign _parts = post.content | split: " : " %}
-          {% for _part in _parts offset:1 %}
-            {% assign _numstr = _part | split: "<" | first | strip %}
-            {% assign _num = _numstr | plus: 0 %}
-            {% if _num > 0 and _num < _best %}{% assign _best = _num %}{% endif %}
-          {% endfor %}
-          {% assign _month_idx = post.date | date: "%-m" | minus: 1 %}
-          {% assign _cat = post.category | first | default: post.category %}
-          <tr class="velo-home-results__row" onclick="window.location='{{ post.url }}'">
-            <td class="velo-home-results__name">{{ title_parts[1] | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
-            <td class="velo-home-results__date">{{ post.date | date: "%-d" }} {{ months_fr[_month_idx] }}</td>
-            <td class="velo-home-results__disc">
-              {% if _cat %}<span class="velo-chip">{{ _cat }}</span>{% endif %}
-            </td>
-            <td class="velo-home-results__pos">
-              {% if _best < 9999 %}
-                {% if _best == 1 %}<span class="velo-rank velo-rank--1">1<sup>er</sup></span>
-                {% elsif _best == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
-                {% elsif _best == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
-                {% else %}<span class="velo-rank">{{ _best }}<sup>e</sup></span>{% endif %}
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <div>
+    <p class="a-label">Statistiques{% if route_stats %} · route {{ route_year }}{% endif %}</p>
+    {%- if route_stats -%}
+      {%- assign _pc = route_stats.summary.place_counts -%}
+      {%- assign _pod = _pc[0] | plus: _pc[1] | plus: _pc[2] -%}
+      <div style="display: flex; gap: 40px; flex-wrap: wrap">
+        <div><b class="a-big" style="color: var(--a-gold)">{{ _pc[0] }}</b><p class="a-label">victoires</p></div>
+        <div><b class="a-big">{{ _pod }}</b><p class="a-label">podiums</p></div>
+        <div><b class="a-big" style="color: var(--a-teal)">{{ route_stats.summary.top_10_finishes }}</b><p class="a-label">top 10</p></div>
+      </div>
+    {%- endif -%}
+    <a class="a-btn" href="/statistiques/">Toutes les stats →</a>
   </div>
 </section>
 
 {%- include sponsors.html -%}
 
-<!-- JS: roster filter -->
 <script>
-(function(){
-  var btns = document.querySelectorAll('.velo-home-roster__filter');
-  var cards = document.querySelectorAll('.velo-home-rider-card:not(.velo-home-rider-card--filler)');
-  var filler = document.getElementById('roster-filler');
-
-  function updateFiller() {
-    var visible = 0;
-    cards.forEach(function(c){ if(c.style.display !== 'none') visible++; });
-    var remainder = visible % 4;
-    if (remainder === 0) {
-      filler.style.display = 'none';
-    } else {
-      var span = 4 - remainder;
-      filler.style.display = '';
-      filler.style.gridColumn = 'span ' + span;
-    }
-  }
-
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var f = btn.dataset.filter;
-      btns.forEach(function(b){ b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      cards.forEach(function(card){
-        card.style.display = (f === 'all' || card.dataset.sport === f) ? '' : 'none';
-      });
-      updateFiller();
+(function () {
+  var pills = document.querySelectorAll('#roster .a-pill');
+  var cards = document.querySelectorAll('#a-roster .a-rider');
+  pills.forEach(function (pill) {
+    pill.addEventListener('click', function () {
+      var f = pill.dataset.filter;
+      pills.forEach(function (p) { var on = p === pill; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      cards.forEach(function (c) { c.hidden = !(f === 'all' || (' ' + c.dataset.discs + ' ').indexOf(' ' + f + ' ') >= 0); });
     });
   });
-
-  updateFiller();
 })();
 </script>
-
-<!-- ==================== END HOME ==================== -->

@@ -5,46 +5,68 @@ layout: default
 {% assign t = site.data.settings.text %}
 {% assign title_parts = page.title | split: " - " %}
 {% assign race_discipline = title_parts[0] | strip %}
-{% assign race_name = title_parts[1] | strip %}
-{% assign race_year = title_parts[2] | strip %}
+{% assign race_raw = title_parts[1] | strip %}
+{%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
+{%- assign race_name = race_name | strip | default: page.title -%}
+{%- assign race_year = page.date | date: "%Y" -%}
+{%- assign fr_months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign month_index = page.date | date: "%-m" | minus: 1 -%}
+{%- assign date_fr = page.date | date: "%-d" | append: " " | append: fr_months[month_index] | append: " " | append: race_year -%}
+{%- assign disc_class = "d-route" -%}{%- assign disc_key = "route" -%}
+{%- assign _dl = race_discipline | downcase -%}
+{%- if _dl contains "cyclo" -%}{%- assign disc_class = "d-cx" -%}{%- assign disc_key = "cx" -%}{%- elsif _dl contains "vtt" -%}{%- assign disc_class = "d-vtt" -%}{%- assign disc_key = "vtt" -%}{%- endif -%}
 
-{% assign fr_months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
-{% assign month_index = page.date | date: "%-m" | minus: 1 %}
-{% assign date_fr = page.date | date: "%-d" | append: " " | append: fr_months[month_index] | append: " " | append: race_year %}
+{%- comment -%} Coureurs de l'équipe présents sur la course : ceux dont la fiche est liée dans les résultats {%- endcomment -%}
+{%- assign team_here = "" | split: "" -%}
+{%- for c in site.coureurs -%}
+  {%- assign _u = c.url | remove: ".html" -%}
+  {%- assign _u2 = _u | append: "/" | replace: "//", "/" -%}
+  {%- assign _u1 = _u2 | remove_last: "/" -%}
+  {%- capture _href1 -%}href="{{ _u1 }}"{%- endcapture -%}
+  {%- capture _href2 -%}href="{{ _u2 }}"{%- endcapture -%}
+  {%- if content contains _href1 or content contains _href2 -%}{%- assign team_here = team_here | push: c -%}{%- endif -%}
+{%- endfor -%}
+{%- assign team_n = team_here.size -%}
 
 <div class="velo-post">
 
-  <!-- ==================== Header ==================== -->
-  <header class="velo-post__header">
-    <div class="velo-post__header-inner">
-
-      <div class="velo-post__title-col">
-        <div class="velo-post__meta-tag">
-          {{ race_discipline | upcase }} &bull; {{ date_fr | upcase }}
+  <!-- ==================== En-tête studio ==================== -->
+  <header class="a-studio">
+    <div class="a-studio__stage">
+      <p class="a-studio__watermark" aria-hidden="true">{{ race_name }}</p>
+      {%- if team_n > 0 and team_n <= 5 -%}
+        <div class="a-studio__figure a-studio__figure--group{% if team_n > 3 %} is-many{% endif %}">
+          {%- for c in team_here -%}{%- if c.image -%}<img src="{{ c.image | relative_url }}" alt="{{ c.name }}">{%- endif -%}{%- endfor -%}
         </div>
-        <h1 class="velo-post__race-name">{{ race_name | upcase }}</h1>
-        {% include championship-badge.html label=page.championship %}
-      </div>
-
-      <div class="velo-post__stats-col">
-        <div class="velo-post__stats-box">
-          <div class="velo-post__stats-box-title">Résultats équipe</div>
-          <div class="velo-post__stats-divider"></div>
-          <div class="velo-post__stats-grid">
-            <div>
-              <span class="velo-post__stat-label">Coureurs engagés</span>
-              <span class="velo-post__stat-value" id="stat-riders">—</span>
-            </div>
-            <div>
-              <span class="velo-post__stat-label">Meilleur résultat</span>
-              <span class="velo-post__stat-value" id="stat-best">—</span>
-            </div>
-          </div>
+      {%- else -%}
+        <div class="a-studio__figure a-studio__figure--team">
+          <img src="{{ 'assets/imgs/team/team_2026.png' | relative_url }}" alt="L'équipe Team Specialized Lille">
         </div>
-      </div>
-
+      {%- endif -%}
+    </div>
+    <div class="a-studio__text">
+      <p class="a-crumb"><a href="/blog/">Résultats</a> / <span class="{{ disc_class }}">{{ race_discipline }}</span> · {{ date_fr }}</p>
+      <h1>{{ race_name }}</h1>
+      {% include championship-badge.html label=page.championship %}
+      {%- if team_n > 0 -%}<p class="a-lead a-muted">{{ team_n }} coureur{% if team_n > 1 %}s{% endif %} de l'équipe au départ</p>{%- endif -%}
     </div>
   </header>
+
+  <div class="a-stats" id="a-race-stats" hidden>
+    <div><b id="stat-riders">—</b><span>coureurs engagés</span></div>
+    <div><b id="stat-best">—</b><span>meilleure place</span></div>
+    <div><b id="stat-podiums" class="is-gold">—</b><span>podiums</span></div>
+    <div><b id="stat-top10" class="is-teal">—</b><span>top 10</span></div>
+  </div>
+
+  <script type="application/json" id="a-team-riders">
+    { {%- for c in team_here -%}{%- assign _u = c.url | remove: ".html" | append: "/" | replace: "//", "/" | remove_last: "/" -%}{{ _u | jsonify }}: { "name": {{ c.name | jsonify }}, "image": {{ c.image | default: "" | relative_url | jsonify }}, "cat": {{ c.category | default: "" | jsonify }} }{% unless forloop.last %},{% endunless %}{%- endfor -%} }
+  </script>
+
+  <section class="a-wrap a-section" id="a-team-section" hidden>
+    <h2 class="a-h2">L'équipe sur la course</h2>
+    <div id="a-team-groups" style="margin-top: 24px"></div>
+  </section>
 
   <!-- ==================== Photo Gallery ==================== -->
   {% assign image_count = page.images | size %}
@@ -78,97 +100,124 @@ layout: default
   {% endif %}
 
   <!-- ==================== Content ==================== -->
-  <div class="velo-post__content-wrap">
+  <div class="velo-post__content-wrap a-wrap a-section" id="a-scratch-section">
     <div class="velo-post__content">
       {{ content }}
     </div>
   </div>
 
+  <nav class="a-wrap a-section a-race-nav" aria-label="Courses voisines" style="padding-top: 0">
+    {%- if page.previous -%}{%- assign _pp = page.previous.title | split: " - " -%}{%- assign _ppn = _pp[1] -%}{%- capture _pn -%}{% include race-name.html name=_ppn %}{%- endcapture -%}
+    <a href="{{ page.previous.url }}"><span class="a-label">← Course précédente</span><b>{{ _pn | default: page.previous.title }}</b><span class="a-muted">{{ page.previous.date | date: "%d/%m/%Y" }}</span></a>
+    {%- endif -%}
+    {%- if page.next -%}{%- assign _np = page.next.title | split: " - " -%}{%- assign _npn = _np[1] -%}{%- capture _nn -%}{% include race-name.html name=_npn %}{%- endcapture -%}
+    <a href="{{ page.next.url }}" style="text-align: right"><span class="a-label">Course suivante →</span><b>{{ _nn | default: page.next.title }}</b><span class="a-muted">{{ page.next.date | date: "%d/%m/%Y" }}</span></a>
+    {%- endif -%}
+  </nav>
+
 </div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-  const content = document.querySelector('.velo-post__content');
+  var content = document.querySelector('.velo-post__content');
   if (!content) return;
+  var riders = {};
+  try { riders = JSON.parse(document.getElementById('a-team-riders').textContent); } catch (e) {}
 
-  /* --- Transform ul lists after h3 into tables --- */
+  function pathOf(a) { try { return new URL(a.href, location.href).pathname.replace(/\.html$/, '').replace(/\/$/, ''); } catch (e) { return ''; } }
+  function rankHtml(n) {
+    if (isNaN(n)) return '';
+    var cls = n <= 3 ? ' velo-rank--' + n : '';
+    return '<span class="velo-rank' + cls + '">' + n + '<sup>' + (n === 1 ? 'er' : 'e') + '</sup></span>';
+  }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function padTime(t) {
+    var m = t.match(/^(\d+):(\d{1,2}):(\d{1,2})$/);
+    if (!m) return t;
+    return m[1] + ':' + ('0' + m[2]).slice(-2) + ':' + ('0' + m[3]).slice(-2);
+  }
+
+  var all = [];          // places de l'équipe, toutes catégories
+  var groups = [];       // {title, count, items:[{name,url,img,res,num}]}
+
   content.querySelectorAll('h3').forEach(function (h3) {
-    // Find next sibling ul (possibly after a p)
-    let sibling = h3.nextElementSibling;
-    // skip the participant count paragraph
-    let countP = null;
-    if (sibling && sibling.tagName === 'P') { countP = sibling; sibling = sibling.nextElementSibling; }
-    if (!sibling || sibling.tagName !== 'UL') return;
+    var title = h3.textContent.trim();
+    var sib = h3.nextElementSibling, countP = null;
+    if (sib && sib.tagName === 'P') { countP = sib; sib = sib.nextElementSibling; }
 
-    const ul = sibling;
-    const table = document.createElement('table');
-    table.className = 'velo-post__cat-table';
-
-    // thead
-    table.innerHTML = '<thead><tr><th>Coureur</th><th>Résultat</th></tr></thead><tbody></tbody>';
-    const tbody = table.querySelector('tbody');
-
-    let idx = 0;
-    ul.querySelectorAll('li').forEach(function (li) {
-      idx++;
-      const text = li.textContent;
-      const colonIdx = text.lastIndexOf(' : ');
-      const result = colonIdx >= 0 ? text.slice(colonIdx + 3).trim() : '';
-      const nameRaw = colonIdx >= 0 ? text.slice(0, colonIdx).trim() : text.trim();
-      const link = li.querySelector('a');
-      const isTeam = li.querySelector('strong') !== null;
-
-      const tr = document.createElement('tr');
-      if (isTeam) tr.classList.add('is-team');
-
-      // Name cell
-      const tdName = document.createElement('td');
-      if (link) {
-        const a = document.createElement('a');
-        a.href = link.href;
-        a.textContent = link.textContent;
-        tdName.appendChild(a);
-      } else {
-        tdName.textContent = nameRaw;
+    /* Classement scratch : tableau markdown complet, lignes de l'équipe en gras */
+    if (sib && sib.tagName === 'TABLE') {
+      var table = sib;
+      table.classList.add('a-scratch');
+      var rows = table.querySelectorAll('tbody tr');
+      var others = 0;
+      rows.forEach(function (tr) {
+        if (tr.querySelector('strong')) tr.classList.add('is-team'); else others++;
+        tr.querySelectorAll('td').forEach(function (td) {
+          var t = td.textContent.trim();
+          if (/^\d+:\d{1,2}:\d{1,2}$/.test(t)) td.textContent = padTime(t);
+        });
+      });
+      h3.classList.add('a-h2');
+      if (countP) countP.classList.add('a-label');
+      if (others > 0) {
+        var btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'a-more';
+        btn.textContent = 'Voir les ' + others + ' autres coureurs ↓';
+        btn.addEventListener('click', function () {
+          var open = table.classList.toggle('is-open');
+          btn.textContent = open ? 'Masquer les autres coureurs ↑' : 'Voir les ' + others + ' autres coureurs ↓';
+        });
+        table.parentNode.insertBefore(btn, table.nextSibling);
       }
-      tr.appendChild(tdName);
-
-      // Result cell
-      const tdResult = document.createElement('td');
-      const resNum = parseInt(result);
-      if (!isNaN(resNum) && resNum <= 3) {
-        tdResult.innerHTML = '<span class="velo-rank velo-rank--' + resNum + '">' + resNum + '<sup>' + (resNum === 1 ? 'er' : 'e') + '</sup></span>';
-      } else {
-        tdResult.textContent = result;
-      }
-      tr.appendChild(tdResult);
-
-      tbody.appendChild(tr);
-    });
-
-    ul.parentNode.insertBefore(table, ul);
-    ul.style.display = 'none';
-  });
-
-  /* --- Stats: count visible li items --- */
-  const raceItems = document.querySelectorAll('.velo-post__content ul li');
-  let best = Infinity;
-  raceItems.forEach(function (li) {
-    const match = li.textContent.match(/:\s*(\d+)\s*$/);
-    if (match) {
-      const pos = parseInt(match[1], 10);
-      if (pos < best) best = pos;
+      return;
     }
+
+    /* Catégorie : liste « NOM : place » */
+    if (!sib || sib.tagName !== 'UL') return;
+    var g = { title: title, count: countP ? countP.textContent.trim() : '', items: [] };
+    sib.querySelectorAll('li').forEach(function (li) {
+      var text = li.textContent;
+      var i = text.lastIndexOf(' : ');
+      var res = i >= 0 ? text.slice(i + 3).trim() : '';
+      var link = li.querySelector('a');
+      var url = link ? pathOf(link) : '';
+      var r = riders[url] || {};
+      var num = parseInt(res, 10);
+      g.items.push({ name: link ? link.textContent.trim() : (i >= 0 ? text.slice(0, i).trim() : text.trim()), url: link ? link.getAttribute('href') : '', img: r.image || '', res: res, num: num });
+      all.push(isNaN(num) ? null : num);
+    });
+    [h3, countP, sib].forEach(function (el) { if (el) el.classList.add('a-src'); });
+    groups.push(g);
   });
-  document.getElementById('stat-riders').textContent = raceItems.length || '—';
-  const bestEl = document.getElementById('stat-best');
-  if (best < Infinity) {
-    bestEl.textContent = best + 'e';
-    if (best === 1) bestEl.style.color = '#C9962A';
-    else if (best === 2) bestEl.style.color = '#8A9BA8';
-    else if (best === 3) bestEl.style.color = '#A0522D';
-  } else {
-    bestEl.textContent = '—';
+  content.classList.add('is-enhanced');
+
+  /* Cartes de l'équipe par catégorie */
+  if (groups.length) {
+    var best = Math.min.apply(null, all.filter(function (n) { return n !== null; }).concat([Infinity]));
+    var html = '';
+    groups.forEach(function (g) {
+      html += '<div class="a-team-group"><div class="a-team-group__head"><b>' + esc(g.title) + '</b><span class="a-label">' + esc(g.count) + '</span></div><div class="a-team-cards">';
+      g.items.forEach(function (it) {
+        var cls = 'a-mc';
+        if (it.num >= 1 && it.num <= 3) cls += ' is-podium-' + it.num; else if (it.num === best) cls += ' is-best';
+        var ini = it.name.split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('');
+        var img = it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : '<span class="a-rider__ini" aria-hidden="true">' + esc(ini) + '</span>';
+        var pos = isNaN(it.num) ? '<span class="a-ab">' + esc(it.res) + '</span>' : rankHtml(it.num);
+        var tag = it.url ? 'a href="' + it.url + '"' : 'div';
+        html += '<' + tag + ' class="' + cls + '">' + img + '<div><div class="a-mc__name">' + esc(it.name) + '</div><p class="a-mc__sub">' + esc(g.title) + '</p></div><div class="a-mc__pos">' + pos + '</div></' + (it.url ? 'a' : 'div') + '>';
+      });
+      html += '</div></div>';
+    });
+    document.getElementById('a-team-groups').innerHTML = html;
+    document.getElementById('a-team-section').hidden = false;
+
+    var places = all.filter(function (n) { return n !== null; });
+    document.getElementById('stat-riders').textContent = all.length;
+    document.getElementById('stat-best').innerHTML = places.length ? rankHtml(best) : '—';
+    document.getElementById('stat-podiums').textContent = places.filter(function (n) { return n <= 3; }).length;
+    document.getElementById('stat-top10').textContent = places.filter(function (n) { return n <= 10; }).length;
+    document.getElementById('a-race-stats').hidden = false;
   }
 });
 
@@ -265,4 +314,3 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 {%- include sponsors.html -%}
-{%- include recent-races.html limit=5 -%}

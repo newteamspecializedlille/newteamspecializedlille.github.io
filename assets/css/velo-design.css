@@ -1,5 +1,6 @@
 /* ================================================================
-   MONOCHROME VELO — Design System
+   MONOCHROME VELO — recoloré pour le système Atelier (sombre, Barlow)
+   Couleurs via les variables --a-* définies dans atelier.css
    High-Contrast / Bold Minimalist editorial framework
    Applied over Geekfolio base theme
    ================================================================ */
@@ -16,7 +17,7 @@
   --v-section-gap: 128px;
   --v-margin: clamp(24px, 5vw, 64px);
   --v-gutter: 24px;
-  --v-font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --v-font: 'Barlow', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --v-nav-h: 72px;
   /* Brand accents */
   --v-spe:    #E8002D;   /* Specialized red */
@@ -30,15 +31,13 @@
 
 /* ---- Global Reset Overrides ---- */
 *, *::before, *::after {
-  border-radius: 0 !important;
-  box-shadow: none !important;
   text-shadow: none !important;
 }
 
 /* Coureurs-single: override the dark background image on the wrapper */
 body.vcard #smooth-wrapper {
   background-image: none !important;
-  background-color: var(--v-background) !important;
+  background-color: var(--a-bg-100) !important;
 }
 
 /* Hide old coureur header elements now replaced */
@@ -55,14 +54,14 @@ html {
 
 body {
   font-family: var(--v-font) !important;
-  background-color: var(--v-background) !important;
-  color: var(--v-primary) !important;
+  background-color: var(--a-bg-100) !important;
+  color: var(--a-ink) !important;
   -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--v-font) !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 p, span, a, li, td, th, label, input, textarea, button {
@@ -70,20 +69,20 @@ p, span, a, li, td, th, label, input, textarea, button {
 }
 
 a {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-decoration: none;
 }
 a:hover {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Remove green accent color used in old theme */
-.main-color { color: var(--v-gray) !important; }
-.sub-bg { background-color: var(--v-surface) !important; }
+.main-color { color: var(--a-ink-muted) !important; }
+.sub-bg { background-color: var(--a-bg-200) !important; }
 
 /* ---- Loader / Scroll Progress ---- */
 .loader-wrap {
-  background-color: var(--v-primary) !important;
+  background-color: var(--a-bg-000) !important;
 }
 .loader-wrap svg path {
   fill: var(--v-primary) !important;
@@ -92,11 +91,11 @@ a:hover {
   stroke: var(--v-primary) !important;
 }
 .progress-wrap {
-  background-color: var(--v-background) !important;
-  border: 1px solid var(--v-primary) !important;
+  background-color: var(--a-bg-100) !important;
+  border: 1px solid var(--a-line) !important;
 }
 .progress-wrap::after {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* ================================================================
@@ -116,8 +115,8 @@ nav.navbar,
   left: 0;
   right: 0;
   z-index: 9999;
-  background: rgba(255,255,255,0.96);
-  border-bottom: 1px solid var(--v-primary);
+  background: rgba(0,0,0,0.94);
+  border-bottom: 1px solid var(--a-line);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -132,7 +131,7 @@ nav.navbar,
   font-weight: 900;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   white-space: nowrap;
 }
 
@@ -156,7 +155,7 @@ nav.navbar,
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
   transition: border-color 0.15s;
@@ -164,7 +163,7 @@ nav.navbar,
 .velo-nav__links a:hover,
 .velo-nav__links a.active {
   border-bottom-color: var(--v-teal);
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-nav__burger {
@@ -185,7 +184,7 @@ nav.navbar,
   display: block;
   width: 24px;
   height: 1.5px;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   transition: transform 0.2s;
 }
 
@@ -195,7 +194,7 @@ nav.navbar,
   position: fixed;
   inset: 0;
   z-index: 9998;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   padding: calc(var(--v-nav-h) + 2rem) var(--v-margin) 2rem;
   flex-direction: column;
   gap: 0;
@@ -208,7 +207,7 @@ nav.navbar,
   font-weight: 900;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
   padding: 1rem 0;
   border-bottom: 1px solid rgba(255,255,255,0.15);
   display: block;
@@ -247,7 +246,7 @@ nav.navbar,
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   padding: 0;
   padding-bottom: 2px;
   border-bottom: 1px solid transparent;
@@ -262,8 +261,8 @@ nav.navbar,
   position: absolute;
   top: calc(100% + 1rem);
   right: 0;
-  background: #fff;
-  border: 1px solid var(--v-primary);
+  background: var(--a-bg-100);
+  border: 1px solid var(--a-line);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -280,8 +279,8 @@ nav.navbar,
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
-  border-bottom: 1px solid rgba(0,0,0,0.08);
+  color: var(--a-ink) !important;
+  border-bottom: 1px solid var(--a-bg-400);
   white-space: nowrap;
 }
 .velo-nav__dropdown-menu li:last-child a {
@@ -289,7 +288,7 @@ nav.navbar,
 }
 .velo-nav__dropdown-menu li a:hover {
   background: var(--v-teal);
-  color: #000 !important;
+  color: var(--a-ink) !important;
 }
 
 /* ================================================================
@@ -298,11 +297,11 @@ nav.navbar,
 
 #smooth-wrapper {
   padding-top: var(--v-nav-h) !important;
-  background-color: var(--v-background) !important;
+  background-color: var(--a-bg-100) !important;
 }
 
 main.main-bg {
-  background-color: var(--v-background) !important;
+  background-color: var(--a-bg-100) !important;
 }
 
 /* ================================================================
@@ -316,7 +315,7 @@ main.main-bg {
   justify-content: flex-end;
   padding: var(--v-section-gap) var(--v-margin) calc(var(--v-section-gap) * 0.5);
   position: relative;
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
   overflow: hidden;
 }
 
@@ -342,7 +341,7 @@ main.main-bg {
   line-height: 0.92;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0 0 2rem;
 }
 
@@ -351,7 +350,7 @@ main.main-bg {
   flex-wrap: wrap;
   gap: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(0,0,0,0.15);
+  border-top: 1px solid var(--a-bg-400);
   width: fit-content;
 }
 
@@ -366,7 +365,7 @@ main.main-bg {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
 }
 
 .velo-hero__stat-value {
@@ -374,7 +373,7 @@ main.main-bg {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Override old hero styles */
@@ -390,7 +389,7 @@ header.freelancer {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
   padding-bottom: 1rem;
   margin-bottom: 3rem;
 }
@@ -401,7 +400,7 @@ header.freelancer {
   font-weight: 900;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   line-height: 1;
   margin: 0;
 }
@@ -411,7 +410,7 @@ header.freelancer {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
 }
 
 /* ================================================================
@@ -420,7 +419,7 @@ header.freelancer {
 
 .velo-about {
   padding: var(--v-section-gap) var(--v-margin);
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-about__grid {
@@ -440,7 +439,7 @@ header.freelancer {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin-bottom: 1rem;
 }
 
@@ -451,7 +450,7 @@ header.freelancer {
   letter-spacing: -0.02em;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin-bottom: 2rem;
 }
 
@@ -460,7 +459,7 @@ header.freelancer {
   grid-template-columns: 1fr 1fr;
   gap: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--v-outline);
+  border-top: 1px solid var(--a-bg-400);
 }
 
 .velo-about__stat-num {
@@ -469,7 +468,7 @@ header.freelancer {
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-about__stat-label {
@@ -477,7 +476,7 @@ header.freelancer {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin-top: 4px;
 }
 
@@ -486,7 +485,7 @@ header.freelancer {
   aspect-ratio: 4/3;
   object-fit: cover;
   filter: grayscale(100%);
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   display: block;
 }
 
@@ -495,10 +494,10 @@ header.freelancer {
    ================================================================ */
 
 .velo-marquee {
-  border-top: 1px solid var(--v-primary);
-  border-bottom: 1px solid var(--v-primary);
+  border-top: 1px solid var(--a-line);
+  border-bottom: 1px solid var(--a-line);
   overflow: hidden;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   padding: 1.25rem 0;
 }
 
@@ -518,7 +517,7 @@ header.freelancer {
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
   flex-shrink: 0;
 }
 
@@ -539,7 +538,7 @@ header.freelancer {
 
 .velo-team {
   padding: var(--v-section-gap) var(--v-margin);
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-team__filters {
@@ -554,7 +553,7 @@ header.freelancer {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   background: none;
   border: none;
   padding: 0 0 2px;
@@ -564,8 +563,8 @@ header.freelancer {
 }
 .velo-team__filter-btn:hover,
 .velo-team__filter-btn.is-active {
-  color: var(--v-primary) !important;
-  border-bottom-color: var(--v-primary);
+  color: var(--a-ink) !important;
+  border-bottom-color: var(--a-line);
 }
 
 .velo-team__grid {
@@ -595,8 +594,8 @@ header.freelancer {
   position: relative;
   aspect-ratio: 3/4;
   overflow: hidden;
-  background: var(--v-surface);
-  border: 1px solid var(--v-primary);
+  background: var(--a-bg-200);
+  border: 1px solid var(--a-line);
 }
 
 .velo-rider-card__img {
@@ -616,7 +615,7 @@ header.freelancer {
   justify-content: space-between;
   align-items: flex-start;
   padding-top: 1rem;
-  border-top: 1px solid var(--v-primary);
+  border-top: 1px solid var(--a-line);
 }
 
 .velo-rider-card__name {
@@ -626,18 +625,18 @@ header.freelancer {
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0;
 }
 
 .velo-rider-card__tag {
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   padding: 3px 8px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   white-space: nowrap;
   flex-shrink: 0;
 }
@@ -650,17 +649,17 @@ header.freelancer {
 
 .velo-rider-card__socials a {
   font-size: 13px;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   transition: color 0.15s;
 }
 .velo-rider-card__socials a:hover {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-recent-races {
   padding: var(--v-section-gap) var(--v-margin);
-  border-top: 1px solid var(--v-primary);
-  background: var(--v-background);
+  border-top: 1px solid var(--a-line);
+  background: var(--a-bg-100);
 }
 
 /* ================================================================
@@ -669,8 +668,8 @@ header.freelancer {
 
 .velo-results {
   padding: var(--v-section-gap) var(--v-margin);
-  background: var(--v-surface);
-  border-bottom: 1px solid var(--v-primary);
+  background: var(--a-bg-200);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-results__list {
@@ -684,12 +683,12 @@ header.freelancer {
   align-items: center;
   gap: 1rem;
   padding: 1.5rem 1rem;
-  border-bottom: 1px solid rgba(0,0,0,0.12);
+  border-bottom: 1px solid var(--a-bg-400);
   transition: background 0.15s;
   text-decoration: none;
 }
 .velo-result-row:hover {
-  background: var(--v-background);
+  background: var(--a-bg-100);
 }
 
 .velo-result-row__inner {
@@ -704,7 +703,7 @@ header.freelancer {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   min-width: 5rem;
 }
 
@@ -714,7 +713,7 @@ header.freelancer {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0;
   transition: padding-left 0.25s;
 }
@@ -723,13 +722,13 @@ header.freelancer {
 }
 
 .velo-result-row__category {
-  border: 1px solid var(--v-outline);
+  border: 1px solid var(--a-bg-400);
   padding: 2px 8px;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
 }
 
 .velo-result-row__best {
@@ -738,7 +737,7 @@ header.freelancer {
   font-weight: 900;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-align: right;
   white-space: nowrap;
   flex-shrink: 0;
@@ -750,7 +749,7 @@ header.freelancer {
 
 .velo-partners {
   padding: var(--v-section-gap) var(--v-margin);
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-partners__label {
@@ -758,9 +757,9 @@ header.freelancer {
   font-weight: 400;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--v-outline);
+  border-bottom: 1px solid var(--a-bg-400);
   margin-bottom: 3rem;
 }
 
@@ -778,7 +777,7 @@ header.freelancer {
   font-style: italic;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   opacity: 0.55;
   text-decoration: none !important;
   line-height: 1;
@@ -793,9 +792,9 @@ header.freelancer {
    ================================================================ */
 
 .velo-footer {
-  background: var(--v-primary) !important;
-  color: var(--v-on-primary) !important;
-  border-top: 1px solid var(--v-primary);
+  background: var(--a-bg-000) !important;
+  color: var(--a-ink) !important;
+  border-top: 1px solid var(--a-line);
   padding: 3rem var(--v-margin);
   display: grid;
   grid-template-columns: 1fr;
@@ -814,7 +813,7 @@ header.freelancer {
   font-weight: 900;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-footer__copy {
@@ -842,7 +841,7 @@ header.freelancer {
   transition: color 0.15s;
 }
 .velo-footer__links a:hover {
-  color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Hide old footer */
@@ -855,11 +854,11 @@ footer.min-footer {
    ================================================================ */
 
 body.vcard {
-  background: var(--v-background) !important;
+  background: var(--a-bg-100) !important;
 }
 
 .velo-coureur {
-  padding: calc(var(--v-nav-h) + clamp(2rem, 5vw, var(--v-section-gap))) var(--v-margin) var(--v-section-gap);
+  padding: 0 0 var(--v-section-gap); /* décalage du menu : main (atelier.css) */
 }
 
 /* --- Hero: portrait + identity --- */
@@ -883,7 +882,7 @@ body.vcard {
   position: relative;
   width: 100%;
   flex-shrink: 0;
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   overflow: hidden;
 }
 @media (min-width: 900px) {
@@ -895,7 +894,7 @@ body.vcard {
 .velo-coureur__portrait-inner {
   aspect-ratio: 4/5;
   overflow: hidden;
-  background: var(--v-surface-gray);
+  background: var(--a-bg-200);
   position: relative;
 }
 
@@ -930,7 +929,7 @@ body.vcard {
   bottom: 1rem;
   left: 1rem;
   background: var(--v-spe);
-  color: #fff !important;
+  color: var(--a-ink) !important;
   padding: 4px 10px;
   font-size: 11px;
   font-weight: 700;
@@ -960,7 +959,7 @@ body.vcard {
   font-weight: 900;
   letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   line-height: 0.95;
   margin: 0 0 2rem;
 }
@@ -970,7 +969,7 @@ body.vcard {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem 2rem;
-  border-top: 1px solid var(--v-primary);
+  border-top: 1px solid var(--a-line);
   padding-top: 1.5rem;
   margin-bottom: 2rem;
 }
@@ -980,18 +979,18 @@ body.vcard {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin: 0 0 4px;
 }
 
 .velo-coureur__challenge-link {
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: color 0.15s, border-color 0.15s;
 }
 .velo-coureur__challenge-link:hover {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   border-bottom-color: var(--v-teal);
 }
 
@@ -1004,7 +1003,7 @@ body.vcard {
   font-weight: 900;
   letter-spacing: -0.03em;
   line-height: 1;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-rank sup {
   font-size: 0.45em;
@@ -1022,7 +1021,7 @@ body.vcard {
   font-size: 0.7rem;
   font-weight: 400;
   letter-spacing: 0.05em;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   vertical-align: middle;
 }
 
@@ -1033,7 +1032,7 @@ body.vcard {
   letter-spacing: -0.02em;
   line-height: 1.1;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0;
 }
 
@@ -1042,7 +1041,7 @@ body.vcard {
   display: flex;
   align-items: center;
   gap: 2rem;
-  border-top: 1px solid var(--v-primary);
+  border-top: 1px solid var(--a-line);
   padding-top: 1.5rem;
 }
 
@@ -1054,13 +1053,13 @@ body.vcard {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   border-bottom: 1px solid transparent;
   padding-bottom: 1px;
   transition: border-color 0.15s;
 }
 .velo-coureur__social-link:hover {
-  border-bottom-color: var(--v-primary);
+  border-bottom-color: var(--a-line);
 }
 
 .velo-coureur__social-icon {
@@ -1080,7 +1079,7 @@ body.vcard {
   align-items: flex-end;
   justify-content: space-between;
   margin-bottom: 2rem;
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
   padding-bottom: 1rem;
 }
 
@@ -1092,7 +1091,7 @@ body.vcard {
 }
 
 .velo-disc-filter {
-  background: #fff;
+  background: var(--a-bg-100);
   border: none;
   border-left: 1px solid var(--v-spe);
   padding: 0.5rem 1.2rem;
@@ -1101,7 +1100,7 @@ body.vcard {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
 }
@@ -1109,7 +1108,7 @@ body.vcard {
 .velo-disc-filter:hover,
 .velo-disc-filter.is-active {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
   border-color: var(--v-spe) !important;
 }
 
@@ -1138,7 +1137,7 @@ body.vcard {
 }
 
 .velo-accordion__year {
-  border-bottom: 1px solid var(--v-outline);
+  border-bottom: 1px solid var(--a-bg-400);
 }
 
 .velo-accordion__trigger {
@@ -1152,7 +1151,7 @@ body.vcard {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   background: none;
   border: none;
   width: 100%;
@@ -1193,9 +1192,9 @@ body.vcard {
   font-weight: 400 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   border: none !important;
-  border-bottom: 1px solid var(--v-primary) !important;
+  border-bottom: 1px solid var(--a-line) !important;
   white-space: nowrap;
 }
 
@@ -1205,24 +1204,24 @@ body.vcard {
 }
 
 .velo-race-table__row {
-  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+  border-bottom: 1px solid var(--a-bg-400) !important;
 }
 .velo-race-table__row:hover {
-  background: var(--v-surface-gray);
+  background: var(--a-bg-200);
 }
 
 .velo-race-table td {
   padding: 1rem 1rem 1rem 0 !important;
   vertical-align: middle;
   border: none !important;
-  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+  border-bottom: 1px solid var(--a-bg-400) !important;
 }
 
 .velo-race-table__date {
   font-size: 11px !important;
   font-weight: 400 !important;
   letter-spacing: 0.1em !important;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   white-space: nowrap;
   min-width: 6rem;
 }
@@ -1232,10 +1231,10 @@ body.vcard {
   font-weight: 700 !important;
   letter-spacing: -0.01em !important;
   text-transform: uppercase !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-race-table__name a {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-race-table__name a:hover {
   text-decoration: underline;
@@ -1246,7 +1245,7 @@ body.vcard {
   font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.05em;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin-left: 0.5rem;
 }
 
@@ -1262,7 +1261,7 @@ body.vcard {
   font-weight: 700 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   white-space: nowrap;
   background: rgba(20, 207, 147, 0.07);
 }
@@ -1272,7 +1271,7 @@ body.vcard {
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   text-align: right !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   white-space: nowrap;
 }
 
@@ -1294,7 +1293,7 @@ body.vcard {
   font-weight: 800;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* --- Gallery --- */
@@ -1312,7 +1311,7 @@ body.vcard {
 .velo-gallery-img {
   width: 100%;
   display: block;
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   filter: grayscale(100%);
 }
 
@@ -1322,7 +1321,7 @@ body.vcard {
 
 .velo-blog-hero {
   padding: clamp(3rem, 6vw, 5rem) var(--v-margin) 2rem;
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-blog-hero__title {
@@ -1332,7 +1331,7 @@ body.vcard {
   letter-spacing: -0.04em;
   line-height: 0.95;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0 0 1rem;
 }
 
@@ -1341,7 +1340,7 @@ body.vcard {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   max-width: 48rem;
   margin: 0;
 }
@@ -1353,7 +1352,7 @@ body.vcard {
   align-items: center;
   gap: 0.75rem;
   padding: 1.25rem var(--v-margin);
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
 }
 
 .velo-blog-filters__label {
@@ -1361,28 +1360,28 @@ body.vcard {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin-right: 0.5rem;
 }
 
 .velo-blog-filters__group {
   display: flex;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
   overflow: hidden;
 }
 
 .velo-blog-filter {
   display: inline-block;
-  background: #fff;
+  background: var(--a-bg-100);
   border: none;
-  border-left: 1px solid var(--v-primary);
+  border-left: 1px solid var(--a-line);
   padding: 0.5rem 1.2rem;
   font-family: var(--v-font) !important;
   font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   cursor: pointer;
   text-decoration: none !important;
   transition: background 0.12s, color 0.12s;
@@ -1391,7 +1390,7 @@ body.vcard {
 .velo-blog-filter:hover,
 .velo-blog-filter.is-active {
   background: var(--v-teal) !important;
-  color: #000 !important;
+  color: var(--a-ink) !important;
   border-color: var(--v-teal) !important;
 }
 
@@ -1416,9 +1415,9 @@ body.vcard {
   font-weight: 400 !important;
   letter-spacing: 0.1em !important;
   text-transform: uppercase !important;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   border: none !important;
-  border-bottom: 1px solid var(--v-primary) !important;
+  border-bottom: 1px solid var(--a-line) !important;
   white-space: nowrap;
 }
 
@@ -1431,22 +1430,22 @@ body.vcard {
   transition: background 0.12s;
 }
 .velo-blog-table__row:hover {
-  background: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
 }
 .velo-blog-table__row:hover td {
-  background: var(--v-primary) !important;
-  color: var(--v-on-primary) !important;
+  background: var(--a-bg-000) !important;
+  color: var(--a-ink) !important;
   border-color: rgba(255,255,255,0.15) !important;
 }
 .velo-blog-table__row:hover td a,
 .velo-blog-table__row:hover td span,
 .velo-blog-table__row:hover .velo-rank {
-  color: var(--v-on-primary) !important;
-  border-color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
+  border-color: var(--a-ink) !important;
 }
 .velo-blog-table__row:hover .velo-chip {
-  border-color: var(--v-on-primary) !important;
-  color: var(--v-on-primary) !important;
+  border-color: var(--a-ink) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-blog-table td {
@@ -1454,7 +1453,7 @@ body.vcard {
   vertical-align: middle;
   text-align: left !important;
   border: none !important;
-  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+  border-bottom: 1px solid var(--a-bg-400) !important;
   transition: color 0.12s;
 }
 
@@ -1462,7 +1461,7 @@ body.vcard {
   font-size: 11px !important;
   font-weight: 400 !important;
   letter-spacing: 0.1em !important;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   white-space: nowrap;
   min-width: 9rem;
 }
@@ -1473,7 +1472,7 @@ body.vcard {
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
   text-transform: uppercase !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-blog-table__disc {
@@ -1486,7 +1485,7 @@ body.vcard {
   font-weight: 900 !important;
   letter-spacing: -0.03em !important;
   text-align: right !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   white-space: nowrap;
 }
 
@@ -1495,7 +1494,7 @@ body.vcard {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   padding: 2rem 0;
   text-align: center;
 }
@@ -1511,7 +1510,7 @@ body.vcard {
   align-items: center;
   gap: 1rem;
   padding-top: 2rem;
-  border-top: 1px solid var(--v-primary);
+  border-top: 1px solid var(--a-line);
   flex-wrap: wrap;
 }
 
@@ -1524,7 +1523,7 @@ body.vcard {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-decoration: none;
   transition: opacity 0.15s;
 }
@@ -1549,21 +1548,21 @@ body.vcard {
   font-size: clamp(14px, 1.5vw, 18px);
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   text-decoration: none;
   padding: 0.2em 0.4em;
   transition: color 0.15s;
 }
 .velo-blog-pagination__num:hover {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-blog-pagination__num.is-active {
-  color: var(--v-primary) !important;
-  border-bottom: 2px solid var(--v-primary);
+  color: var(--a-ink) !important;
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-blog-pagination__ellipsis {
   font-size: 1rem;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   padding: 0 0.2em;
   user-select: none;
 }
@@ -1572,7 +1571,7 @@ body.vcard {
   font-size: 0.7rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   margin: 1rem 0 0;
 }
 
@@ -1586,19 +1585,19 @@ body.vcard {
 }
 
 .bord-thin-top {
-  border-top: 1px solid var(--v-outline) !important;
+  border-top: 1px solid var(--a-bg-400) !important;
 }
 
 /* Clean up any leftover dark backgrounds */
 .sub-bg,
 .main-bg {
-  background-color: var(--v-background) !important;
+  background-color: var(--a-bg-100) !important;
 }
 
 /* Blog post cards */
 .blog-crev .item {
-  border: 1px solid var(--v-primary);
-  background: var(--v-background) !important;
+  border: 1px solid var(--a-line);
+  background: var(--a-bg-100) !important;
 }
 
 .blog-crev .item .cont h5,
@@ -1607,15 +1606,15 @@ body.vcard {
   font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .blog-crev .item .tag {
-  background: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
 }
 
 .blog-crev .item .tag span {
-  color: var(--v-on-primary) !important;
+  color: var(--a-ink) !important;
   font-size: 10px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1629,7 +1628,7 @@ body.vcard {
   font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
 }
 
 .sec-head h2 {
@@ -1637,13 +1636,13 @@ body.vcard {
   font-weight: 900;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Accordion in single rider page */
 .accordion.bord .item {
   border: none;
-  border-bottom: 1px solid var(--v-outline) !important;
+  border-bottom: 1px solid var(--a-bg-400) !important;
 }
 
 .accordion.bord .item .title {
@@ -1657,16 +1656,16 @@ body.vcard {
   font-size: 18px;
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .accordion.bord .item .accordion-info p {
   font-size: 13px;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .accordion.bord .item .accordion-info a {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-decoration: underline;
 }
 
@@ -1682,25 +1681,25 @@ table th {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
-  background: var(--v-surface) !important;
+  color: var(--a-ink-muted) !important;
+  background: var(--a-bg-200) !important;
   border: none !important;
-  border-bottom: 1px solid var(--v-primary) !important;
+  border-bottom: 1px solid var(--a-line) !important;
   padding: 0.75rem !important;
 }
 
 table td {
   font-family: var(--v-font) !important;
   font-size: 13px;
-  color: var(--v-primary) !important;
-  background: var(--v-background) !important;
+  color: var(--a-ink) !important;
+  background: var(--a-bg-100) !important;
   border: none !important;
-  border-bottom: 1px solid rgba(0,0,0,0.08) !important;
+  border-bottom: 1px solid var(--a-bg-400) !important;
   padding: 0.75rem !important;
 }
 
 table tr:hover td {
-  background: var(--v-surface) !important;
+  background: var(--a-bg-200) !important;
 }
 
 /* Pagination */
@@ -1720,15 +1719,15 @@ table tr:hover td {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.5rem 1rem;
-  border: 1px solid var(--v-primary);
-  color: var(--v-primary) !important;
+  border: 1px solid var(--a-line);
+  color: var(--a-ink) !important;
   transition: background 0.15s, color 0.15s;
 }
 
 .pagination a:hover,
 .pagination .current {
-  background: var(--v-primary) !important;
-  color: var(--v-on-primary) !important;
+  background: var(--a-bg-000) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Search */
@@ -1736,9 +1735,9 @@ table tr:hover td {
   font-family: var(--v-font) !important;
   font-size: 16px;
   border: none;
-  border-bottom: 1px solid var(--v-primary);
+  border-bottom: 1px solid var(--a-line);
   background: transparent;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   width: 100%;
   padding: 0.75rem 0;
   outline: none;
@@ -1773,55 +1772,55 @@ table tr:hover td {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   background: rgba(20, 207, 147, 0.07);
 }
 
 .velo-divider {
   border: none;
-  border-top: 1px solid var(--v-outline);
+  border-top: 1px solid var(--a-bg-400);
   margin: 2rem 0;
 }
 
 /* Buttons */
 .velo-btn-primary {
   display: inline-block;
-  background: var(--v-primary);
-  color: var(--v-on-primary) !important;
+  background: var(--a-bg-000);
+  color: var(--a-ink) !important;
   font-family: var(--v-font) !important;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.75rem 2rem;
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
   text-decoration: none;
 }
 .velo-btn-primary:hover {
-  background: var(--v-on-primary) !important;
-  color: var(--v-primary) !important;
+  background: var(--a-bg-100) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-btn-secondary {
   display: inline-block;
   background: transparent;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   font-family: var(--v-font) !important;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   padding: 0.75rem 2rem;
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
   text-decoration: none;
 }
 .velo-btn-secondary:hover {
-  background: var(--v-primary) !important;
-  color: var(--v-on-primary) !important;
+  background: var(--a-bg-000) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Responsive adjustments */
@@ -1843,9 +1842,9 @@ table tr:hover td {
   justify-content: space-between;
   gap: 2rem;
   padding: clamp(4rem, 8vw, 7rem) var(--v-margin) 3rem;
-  border-bottom: 3px solid var(--v-primary);
-  background: var(--v-primary);
-  color: var(--v-on-primary);
+  border-bottom: 3px solid var(--a-line);
+  background: var(--a-bg-000);
+  color: var(--a-ink);
 }
 .velo-challenge-hero__title {
   font-size: clamp(2.5rem, 6vw, 5rem);
@@ -1854,7 +1853,7 @@ table tr:hover td {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin: 0;
-  color: #fff !important;
+  color: var(--a-ink) !important;
 }
 .velo-challenge-hero__right {
   text-align: right;
@@ -1880,26 +1879,26 @@ table tr:hover td {
 .velo-challenge-podium {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
 }
 .velo-podium-card {
   position: relative;
-  border-right: 2px solid var(--v-primary);
+  border-right: 2px solid var(--a-line);
   padding: 2rem var(--v-margin) 2rem;
-  background: #fff;
-  color: var(--v-primary);
+  background: var(--a-bg-100);
+  color: var(--a-ink);
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 .velo-podium-card:last-child { border-right: none; }
 .velo-podium-card--first {
-  background: #fff !important;
-  color: var(--v-primary) !important;
+  background: var(--a-bg-100) !important;
+  color: var(--a-ink) !important;
 }
 .velo-podium-card--first .velo-podium-card__name,
 .velo-podium-card--first .velo-podium-card__name a {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-podium-card--first .velo-podium-card__num {
   color: var(--v-medal-gold) !important;
@@ -1957,7 +1956,7 @@ table tr:hover td {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   background: var(--v-spe);
-  color: #000;
+  color: var(--a-ink);
   mix-blend-mode: screen;
   padding: 0.3em 0.8em;
   z-index: 2;
@@ -1984,7 +1983,7 @@ table tr:hover td {
   opacity: 0.85;
 }
 .velo-podium-card--first .velo-podium-card__pts-row {
-  border-top-color: rgba(0,0,0,0.15);
+  border-top-color: var(--a-bg-400);
   opacity: 1;
 }
 .velo-podium-card__pts-label {
@@ -2006,20 +2005,20 @@ table tr:hover td {
   gap: 0;
   padding: 0 var(--v-margin);
   align-items: start;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
 }
 
 /* Table wrap */
 .velo-challenge-table-wrap {
   padding: 3rem 3rem 3rem 0;
-  border-right: 2px solid var(--v-primary);
+  border-right: 2px solid var(--a-line);
 }
 .velo-challenge-table-header {
   display: flex;
   align-items: baseline;
   gap: 1.5rem;
   margin-bottom: 2rem;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
   padding-bottom: 1rem;
 }
 .velo-challenge-table-title {
@@ -2033,7 +2032,7 @@ table tr:hover td {
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   margin: 0;
 }
 .velo-challenge-table {
@@ -2045,22 +2044,22 @@ table tr:hover td {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   padding: 0.5rem 1rem 0.5rem 0;
-  border-bottom: 1px solid #e0e0e0;
+  border-bottom: 1px solid var(--a-bg-400);
   text-align: left !important;
 }
 .velo-challenge-table__pts-col { text-align: right; padding-right: 0; }
 .velo-challenge-table__row {
   cursor: pointer;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--a-bg-400);
   transition: background 0.12s;
 }
-.velo-challenge-table__row:hover { background: #f8f8f8; }
+.velo-challenge-table__row:hover { background: var(--a-bg-200); }
 .velo-challenge-table__pos {
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   padding: 0.85rem 1.5rem 0.85rem 0;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -2078,7 +2077,7 @@ table tr:hover td {
   border-radius: 50%;
   overflow: hidden;
   flex-shrink: 0;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   clip-path: circle(50%);
   -webkit-clip-path: circle(50%);
   box-shadow: 0 0 0 2px var(--v-primary);
@@ -2115,7 +2114,7 @@ table tr:hover td {
   top: 1rem;
 }
 .velo-challenge-rules__box {
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
   padding: 2rem;
 }
 .velo-challenge-rules__title {
@@ -2125,7 +2124,7 @@ table tr:hover td {
   text-transform: uppercase;
   margin: 0 0 1.5rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-challenge-rules__list { display: flex; flex-direction: column; }
 .velo-challenge-rules__item {
@@ -2140,7 +2139,7 @@ table tr:hover td {
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
 }
 .velo-challenge-rules__val {
   font-size: 1rem;
@@ -2151,7 +2150,7 @@ table tr:hover td {
   margin-top: 1.5rem;
   font-size: 0.72rem;
   line-height: 1.5;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   font-style: italic;
 }
 .velo-challenge-rules__update {
@@ -2159,7 +2158,7 @@ table tr:hover td {
   font-size: 0.65rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
 }
 
 /* Responsive */
@@ -2167,7 +2166,7 @@ table tr:hover td {
   .velo-challenge-hero { flex-direction: column; align-items: flex-start; }
   .velo-challenge-hero__right { text-align: left; }
   .velo-challenge-podium { grid-template-columns: 1fr; }
-  .velo-podium-card { border-right: none; border-bottom: 2px solid var(--v-primary); min-height: 260px; }
+  .velo-podium-card { border-right: none; border-bottom: 2px solid var(--a-line); min-height: 260px; }
   .velo-challenge-main { grid-template-columns: 1fr; }
   .velo-challenge-table-wrap { border-right: none; padding: 2rem 0; }
   .velo-challenge-rules { position: static; padding: 0 0 2rem; }
@@ -2181,12 +2180,12 @@ table tr:hover td {
 .velo-home-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
   min-height: 420px;
 }
 .velo-home-hero__left {
   padding: calc(var(--v-nav-h) + var(--v-margin)) var(--v-margin) var(--v-margin);
-  border-right: 2px solid var(--v-primary);
+  border-right: 2px solid var(--a-line);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2199,7 +2198,7 @@ table tr:hover td {
   letter-spacing: -0.04em;
   text-transform: uppercase;
   margin: 0;
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-home-hero__stats {
   display: flex;
@@ -2215,17 +2214,17 @@ table tr:hover td {
   font-size: 0.65rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
 }
 .velo-home-hero__stat-val {
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 .velo-home-hero__right {
-  background: var(--v-primary);
-  color: #fff;
+  background: var(--a-bg-000);
+  color: var(--a-ink);
   padding: calc(var(--v-nav-h) + var(--v-margin)) var(--v-margin) var(--v-margin);
   display: flex;
   flex-direction: column;
@@ -2262,14 +2261,14 @@ table tr:hover td {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin: 0;
-  color: #fff !important;
+  color: var(--a-ink) !important;
   line-height: 1.1;
 }
 .velo-home-hero__right-date {
   font-size: 0.8rem;
   opacity: 0.65;
   margin: 0;
-  color: #fff;
+  color: var(--a-ink);
 }
 .velo-home-hero__right-link {
   font-size: 0.7rem;
@@ -2330,9 +2329,9 @@ table tr:hover td {
   width: 100%;
   max-height: 480px;
   overflow: hidden;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
   position: relative;
-  background-color: #000;
+  background-color: var(--a-bg-000);
 }
 .velo-home-photo__img {
   width: 100%;
@@ -2341,7 +2340,7 @@ table tr:hover td {
   object-fit: contain;
   object-position: center center;
   filter: contrast(1.05) brightness(0.95);
-  background-color: #000;
+  background-color: var(--a-bg-000);
   background-attachment: fixed;
   background-image: repeating-linear-gradient(
     135deg,
@@ -2362,7 +2361,7 @@ table tr:hover td {
 /* Roster section */
 .velo-home-roster {
   padding: var(--v-margin);
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
 }
 .velo-home-roster__header {
   display: flex;
@@ -2371,14 +2370,14 @@ table tr:hover td {
   gap: 1rem;
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
   flex-wrap: wrap;
 }
 .velo-home-roster__label {
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   display: block;
   margin-bottom: 0.4rem;
 }
@@ -2388,11 +2387,11 @@ table tr:hover td {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin: 0;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-home-roster__filters {
   display: flex;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
   overflow: hidden;
 }
 .velo-home-roster__filter {
@@ -2401,10 +2400,10 @@ table tr:hover td {
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  background: #fff;
-  color: var(--v-primary);
+  background: var(--a-bg-100);
+  color: var(--a-ink);
   border: none;
-  border-left: 1px solid var(--v-primary);
+  border-left: 1px solid var(--a-line);
   cursor: pointer;
   transition: background 0.12s, color 0.12s;
 }
@@ -2412,7 +2411,7 @@ table tr:hover td {
 .velo-home-roster__filter:hover,
 .velo-home-roster__filter.is-active {
   background: var(--v-teal);
-  color: #000;
+  color: var(--a-ink);
   border-color: var(--v-teal);
 }
 
@@ -2421,8 +2420,8 @@ table tr:hover td {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 1px;
-  background: var(--v-primary);
-  border: 2px solid var(--v-primary);
+  background: var(--a-bg-000);
+  border: 2px solid var(--a-line);
 }
 @media (min-width: 600px) {
   .velo-home-roster__grid { grid-template-columns: repeat(3, 1fr); }
@@ -2432,20 +2431,20 @@ table tr:hover td {
 }
 
 .velo-home-rider-card {
-  background: #fff;
+  background: var(--a-bg-100);
   display: flex;
   flex-direction: column;
   text-decoration: none;
-  color: var(--v-primary);
+  color: var(--a-ink);
   overflow: hidden;
   transition: background 0.15s;
   cursor: pointer;
 }
-.velo-home-rider-card:hover { background: #f8f8f8; }
+.velo-home-rider-card:hover { background: var(--a-bg-200); }
 .velo-home-rider-card__img-wrap {
   aspect-ratio: 3/4;
   overflow: hidden;
-  background: #000;
+  background: var(--a-bg-000);
   position: relative;
 }
 .velo-home-rider-card__img {
@@ -2475,7 +2474,7 @@ table tr:hover td {
   background: #ddd;
 }
 .velo-home-rider-card--filler {
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   pointer-events: none;
   display: flex;
   flex-direction: column;
@@ -2486,7 +2485,7 @@ table tr:hover td {
   min-height: 0;
 }
 .velo-home-rider-card__img-filler {
-  background: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2501,7 +2500,7 @@ table tr:hover td {
 }
 .velo-home-rider-card__info {
   padding: 1rem;
-  border-top: 2px solid var(--v-primary);
+  border-top: 2px solid var(--a-line);
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -2516,7 +2515,7 @@ table tr:hover td {
   font-size: 0.6rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
 }
 .velo-home-rider-card__cat {
   position: absolute;
@@ -2527,7 +2526,7 @@ table tr:hover td {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   background: var(--v-spe);
-  color: #fff;
+  color: var(--a-ink);
   padding: 0.3em 0.7em;
   z-index: 2;
 }
@@ -2538,7 +2537,7 @@ table tr:hover td {
   letter-spacing: 0.02em;
   line-height: 1.1;
   margin: 0.2rem 0 0;
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-home-rider-card__meta {
   margin-top: auto;
@@ -2551,22 +2550,22 @@ table tr:hover td {
   font-size: 0.6rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
 }
 .velo-home-rider-card__meta-row span:last-child {
   font-weight: 700;
-  color: var(--v-primary);
+  color: var(--a-ink);
 }
 
 /* Recent results section */
 .velo-home-results {
   display: grid;
   grid-template-columns: 280px 1fr;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
 }
 .velo-home-results__intro {
   padding: var(--v-margin);
-  border-right: 2px solid var(--v-primary);
+  border-right: 2px solid var(--a-line);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -2576,7 +2575,7 @@ table tr:hover td {
   font-size: 0.65rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   display: block;
   margin-bottom: 0.4rem;
 }
@@ -2586,13 +2585,13 @@ table tr:hover td {
   text-transform: uppercase;
   letter-spacing: -0.02em;
   margin: 0;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   line-height: 1;
 }
 .velo-home-results__sub {
   font-size: 0.85rem;
   line-height: 1.5;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   margin: 0.75rem 0 0;
 }
 .velo-home-results__cta {
@@ -2600,18 +2599,18 @@ table tr:hover td {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 1.25rem;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
   font-size: 0.65rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-decoration: none;
   transition: background 0.15s, color 0.15s;
 }
 .velo-home-results__cta:hover {
-  background: var(--v-primary);
-  color: #fff !important;
+  background: var(--a-bg-000);
+  color: var(--a-ink) !important;
 }
 .velo-home-results__table-wrap {
   overflow-x: auto;
@@ -2622,7 +2621,7 @@ table tr:hover td {
   table-layout: fixed;
 }
 .velo-home-results__table thead tr {
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-home-results__table th {
   padding: 1rem 1.5rem;
@@ -2630,7 +2629,7 @@ table tr:hover td {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   text-align: left !important;
 }
 .velo-home-results__table th:nth-child(1) { width: 40%; }
@@ -2638,11 +2637,11 @@ table tr:hover td {
 .velo-home-results__table th:nth-child(3) { width: 22%; }
 .velo-home-results__table th:nth-child(4) { width: 18%; text-align: right; }
 .velo-home-results__row {
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--a-bg-400);
   cursor: pointer;
   transition: background 0.1s;
 }
-.velo-home-results__row:hover { background: #f8f8f8; }
+.velo-home-results__row:hover { background: var(--a-bg-200); }
 .velo-home-results__name {
   padding: 1rem 1.5rem;
   font-size: 0.9rem;
@@ -2657,7 +2656,7 @@ table tr:hover td {
 .velo-home-results__date {
   padding: 1rem 1.5rem;
   font-size: 0.75rem;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   white-space: nowrap;
   text-align: left !important;
 }
@@ -2678,7 +2677,7 @@ table tr:hover td {
   justify-content: space-around;
   gap: 2rem;
   padding: 3rem var(--v-margin);
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
   filter: grayscale(1);
   opacity: 0.35;
   transition: opacity 0.3s;
@@ -2689,7 +2688,7 @@ table tr:hover td {
   font-weight: 900;
   letter-spacing: -0.03em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   transition: color 0.15s;
   text-decoration: none;
   cursor: default;
@@ -2701,9 +2700,9 @@ a.velo-home-partners__item {
 /* Responsive */
 @media (max-width: 768px) {
   .velo-home-hero { grid-template-columns: 1fr; }
-  .velo-home-hero__left { border-right: none; border-bottom: 2px solid var(--v-primary); }
+  .velo-home-hero__left { border-right: none; border-bottom: 2px solid var(--a-line); }
   .velo-home-results { grid-template-columns: 1fr; }
-  .velo-home-results__intro { border-right: none; border-bottom: 2px solid var(--v-primary); }
+  .velo-home-results__intro { border-right: none; border-bottom: 2px solid var(--a-line); }
   .velo-home-roster__header { flex-direction: column; align-items: flex-start; }
 }
 
@@ -2715,20 +2714,20 @@ a.velo-home-partners__item {
   align-items: center;
   gap: 3rem;
   padding: 2rem clamp(1.5rem, 6vw, 6rem);
-  border-top: 2px solid var(--v-primary);
-  border-bottom: 2px solid var(--v-primary);
-  background: #fff;
+  border-top: 2px solid var(--a-line);
+  border-bottom: 2px solid var(--a-line);
+  background: var(--a-bg-100);
 }
 .velo-sponsors__label {
   font-size: 0.6rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   white-space: nowrap;
   flex-shrink: 0;
   padding-right: 2rem;
-  border-right: 1px solid #e0e0e0;
+  border-right: 1px solid var(--a-bg-400);
 }
 .velo-sponsors__list {
   display: flex;
@@ -2742,7 +2741,7 @@ a.velo-home-partners__item {
   font-weight: 900 !important;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   opacity: 0.25;
   transition: opacity 0.2s;
 }
@@ -2751,7 +2750,7 @@ a.velo-home-partners__item {
 }
 @media (max-width: 600px) {
   .velo-sponsors { flex-direction: column; align-items: flex-start; gap: 1rem; }
-  .velo-sponsors__label { border-right: none; padding-right: 0; border-bottom: 1px solid #e0e0e0; padding-bottom: 0.75rem; width: 100%; }
+  .velo-sponsors__label { border-right: none; padding-right: 0; border-bottom: 1px solid var(--a-bg-400); padding-bottom: 0.75rem; width: 100%; }
 }
 
 /* ==========================================================================
@@ -2759,14 +2758,14 @@ a.velo-home-partners__item {
    ========================================================================== */
 
 .velo-post {
-  background: #fff;
+  background: var(--a-bg-100);
 }
 
 /* ---- Header ---- */
 .velo-post__header {
   padding: clamp(4rem, 8vw, 7rem) clamp(1.5rem, 6vw, 6rem) clamp(2.5rem, 4vw, 4rem);
-  background: #fff;
-  border-bottom: 2px solid var(--v-primary);
+  background: var(--a-bg-100);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__header-inner {
   display: grid;
@@ -2786,7 +2785,7 @@ a.velo-home-partners__item {
   font-weight: 700 !important;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   border-left: 4px solid var(--v-teal);
   padding-left: 0.75rem;
   margin-bottom: 1.25rem;
@@ -2798,7 +2797,7 @@ a.velo-home-partners__item {
   line-height: 0.88 !important;
   letter-spacing: -0.04em !important;
   text-transform: uppercase !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   word-break: break-word;
   margin: 0 !important;
 }
@@ -2806,7 +2805,7 @@ a.velo-home-partners__item {
   flex-shrink: 0;
 }
 .velo-post__stats-box {
-  border: 3px solid var(--v-primary);
+  border: 3px solid var(--a-line);
   padding: 1.5rem 2rem;
   min-width: 220px;
 }
@@ -2815,12 +2814,12 @@ a.velo-home-partners__item {
   font-weight: 700 !important;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin-bottom: 0.75rem !important;
 }
 .velo-post__stats-divider {
   height: 3px;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   margin-bottom: 1.25rem;
 }
 .velo-post__stats-grid {
@@ -2834,7 +2833,7 @@ a.velo-home-partners__item {
   font-weight: 700 !important;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin-bottom: 0.25rem;
 }
 .velo-post__stat-value {
@@ -2843,7 +2842,7 @@ a.velo-home-partners__item {
   font-weight: 900 !important;
   line-height: 1 !important;
   letter-spacing: -0.03em;
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 
 /* ---- Hero Image ---- */
@@ -2851,7 +2850,7 @@ a.velo-home-partners__item {
   width: 100%;
   max-height: 520px;
   overflow: hidden;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__hero-img img {
   width: 100%;
@@ -2876,10 +2875,10 @@ a.velo-home-partners__item {
   font-weight: 700 !important;
   letter-spacing: 0.2em !important;
   text-transform: uppercase !important;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   margin: 2.5rem 0 0.4rem !important;
   padding-bottom: 0.5rem;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__content h3:first-child {
   margin-top: 0 !important;
@@ -2891,7 +2890,7 @@ a.velo-home-partners__item {
   font-weight: 900 !important;
   letter-spacing: -0.03em;
   line-height: 1 !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   margin: 0.25rem 0 0.75rem !important;
 }
 
@@ -2914,7 +2913,7 @@ a.velo-home-partners__item {
   font-size: 0.8rem;
 }
 .velo-post__cat-table thead tr {
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__cat-table thead th {
   padding: 0.5rem 1rem 0.5rem 0;
@@ -2922,35 +2921,35 @@ a.velo-home-partners__item {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   text-align: left !important;
 }
 .velo-post__cat-table thead th:last-child { text-align: right; }
 .velo-post__cat-table tbody tr {
-  border-bottom: 1px solid rgba(0,0,0,0.07);
+  border-bottom: 1px solid var(--a-bg-400);
   transition: background 0.12s;
 }
-.velo-post__cat-table tbody tr:hover { background: var(--v-surface-gray); }
+.velo-post__cat-table tbody tr:hover { background: var(--a-bg-200); }
 .velo-post__cat-table td {
   padding: 0.7rem 1rem 0.7rem 0;
   vertical-align: middle;
   text-align: left !important;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-post__cat-table td:first-child {
   padding-left: 1rem;
 }
 .velo-post__cat-table td:last-child { text-align: right; font-weight: 800; }
 .velo-post__cat-table a {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   text-decoration: none;
   font-weight: 700;
 }
 .velo-post__cat-table a:hover { text-decoration: underline; }
 /* Team rows highlight */
-.velo-post__cat-table tr.is-team td { background: var(--v-primary); }
+.velo-post__cat-table tr.is-team td { background: var(--a-bg-000); }
 .velo-post__cat-table tr.is-team td,
-.velo-post__cat-table tr.is-team a { color: #fff !important; }
+.velo-post__cat-table tr.is-team a { color: var(--a-ink) !important; }
 
 .velo-post__cat-table .velo-rank {
   font-size: inherit;
@@ -2966,7 +2965,7 @@ a.velo-home-partners__item {
   font-size: 0.8rem;
 }
 .velo-post__content table thead tr {
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__content table th {
   padding: 0.6rem 0.75rem;
@@ -2974,14 +2973,14 @@ a.velo-home-partners__item {
   font-weight: 700 !important;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   text-align: left !important;
   white-space: nowrap;
 }
 .velo-post__content table td {
   padding: 0.55rem 0.75rem;
-  border-bottom: 1px solid #f0f0f0;
-  color: var(--v-primary) !important;
+  border-bottom: 1px solid var(--a-bg-400);
+  color: var(--a-ink) !important;
   font-size: 0.8rem !important;
   vertical-align: middle;
   text-align: left !important;
@@ -2994,17 +2993,17 @@ a.velo-home-partners__item {
 }
 /* Team rider row highlight (bold in markdown) */
 .velo-post__content table tr:has(strong) {
-  background: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
 }
 .velo-post__content table tr:has(strong) td,
 .velo-post__content table tr:has(strong) td strong,
 .velo-post__content table tr:has(strong) td a,
 .velo-post__content table tr:has(strong) td a strong {
-  color: #fff !important;
+  color: var(--a-ink) !important;
   background: transparent !important;
 }
 .velo-post__content table tr:hover:not(:has(strong)) {
-  background: #f8f8f8;
+  background: var(--a-bg-200);
 }
 /* Overflow scroll on mobile */
 .velo-post__content {
@@ -3016,7 +3015,7 @@ a.velo-home-partners__item {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 2px;
-  border-bottom: 2px solid var(--v-primary);
+  border-bottom: 2px solid var(--a-line);
 }
 .velo-post__gallery-item {
   aspect-ratio: 4/3;
@@ -3039,7 +3038,7 @@ a.velo-home-partners__item {
   left: 0;
   right: 0;
   background: linear-gradient(transparent, rgba(0,0,0,0.65));
-  color: #fff;
+  color: var(--a-ink);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   padding: 1.2rem 0.75rem 0.5rem;
@@ -3055,7 +3054,7 @@ a.velo-home-partners__item {
 }
 
 .velo-post__gallery-filler {
-  background: var(--v-primary);
+  background: var(--a-bg-000);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3097,7 +3096,7 @@ a.velo-home-partners__item {
   max-height: 80vh;
   object-fit: contain;
   display: block;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
 }
 .velo-lightbox__caption {
   color: #e0e0e0;
@@ -3111,7 +3110,7 @@ a.velo-home-partners__item {
   right: 1.5rem;
   background: none;
   border: none;
-  color: #fff;
+  color: var(--a-ink);
   font-size: 2rem;
   cursor: pointer;
   line-height: 1;
@@ -3125,7 +3124,7 @@ a.velo-home-partners__item {
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: #fff;
+  color: var(--a-ink);
   font-size: 4rem;
   cursor: pointer;
   line-height: 1;
@@ -3163,7 +3162,7 @@ a.velo-home-partners__item {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #fff;
+  background: var(--a-bg-100);
   padding: 4rem 1.5rem;
 }
 
@@ -3176,7 +3175,7 @@ a.velo-home-partners__item {
 
 .velo-404__grid-line {
   position: absolute;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
 }
 
 .velo-404__grid-line--v {
@@ -3209,14 +3208,14 @@ a.velo-home-partners__item {
   line-height: 0.85;
   letter-spacing: -0.04em;
   font-style: italic;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   user-select: none;
 }
 
 .velo-404__divider {
   width: 6rem;
   height: 1px;
-  background: var(--v-primary);
+  background: var(--a-bg-000);
 }
 
 .velo-404__content {
@@ -3232,7 +3231,7 @@ a.velo-home-partners__item {
   font-weight: 800;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
   line-height: 1.2;
 }
 
@@ -3244,7 +3243,7 @@ a.velo-home-partners__item {
 }
 
 .velo-404__data-block {
-  border: 1px solid var(--v-primary);
+  border: 1px solid var(--a-line);
   padding: 1rem 1.5rem;
   display: flex;
   align-items: center;
@@ -3252,7 +3251,7 @@ a.velo-home-partners__item {
   gap: 2rem;
   width: 100%;
   max-width: 320px;
-  background: #fff;
+  background: var(--a-bg-100);
 }
 
 .velo-404__data-block-left {
@@ -3274,20 +3273,20 @@ a.velo-home-partners__item {
   font-size: 1.5rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-404__data-icon {
   font-size: 2rem;
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 
 .velo-404__cta {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--v-primary);
-  color: #fff !important;
+  background: var(--a-bg-000);
+  color: var(--a-ink) !important;
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -3298,9 +3297,9 @@ a.velo-home-partners__item {
 }
 
 .velo-404__cta:hover {
-  background: #fff;
-  color: var(--v-primary) !important;
-  outline: 2px solid var(--v-primary);
+  background: var(--a-bg-100);
+  color: var(--a-ink) !important;
+  outline: 2px solid var(--a-line);
 }
 
 /* ==========================================================================
@@ -3330,17 +3329,17 @@ a.velo-home-partners__item {
   border: none;
   padding: 0;
   display: inline-block;
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Stats : valeurs en teal */
 .velo-home-hero__stat-val {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 
 /* Panneau droit : fond noir (inchangé) */
 .velo-home-hero__right {
-  background: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
   background-image: repeating-linear-gradient(
     135deg,
     rgba(255,255,255,0.05) 0px,
@@ -3374,7 +3373,7 @@ a.velo-home-partners__item {
 .velo-home-roster__filter:hover,
 .velo-home-roster__filter.is-active {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
   border-color: var(--v-spe) !important;
 }
 .velo-home-roster__grid {
@@ -3385,21 +3384,21 @@ a.velo-home-partners__item {
 /* Titres de section en bleu */
 .velo-home-roster__title,
 .velo-home-results__title {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 
 /* Labels de section en teal */
 .velo-home-roster__label,
 .velo-home-results__label {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   font-weight: 700;
 }
 
 .velo-home-rider-card:hover {
-  background: rgb(47, 74, 141) !important;
+  background: var(--a-red) !important;
 }
 .velo-home-rider-card:hover .velo-home-rider-card__name {
-  color: #fff !important;
+  color: var(--a-ink) !important;
 }
 .velo-home-rider-card:hover .velo-home-rider-card__num {
   color: var(--v-teal) !important;
@@ -3414,17 +3413,17 @@ a.velo-home-partners__item {
 .velo-home-rider-card__img--fun {
   filter: contrast(1.05) brightness(0.97) !important;
 }
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   font-weight: 700;
 }
 /* Discipline en teal */
 .velo-home-rider-card__meta-row span:last-child {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 /* Filler : fond rouge */
 .velo-home-rider-card--filler,
 .velo-home-rider-card__img-filler {
-  background: black !important;
+  background: var(--a-bg-000) !important;
 }
 /* Infos cartes : bordure rouge */
 .velo-home-rider-card__info {
@@ -3443,7 +3442,7 @@ a.velo-home-partners__item {
 }
 /* Hover ligne résultat : fond teal très léger + trait rouge à gauche */
 .velo-home-results__row:hover {
-  background: #f0fdf8 !important;
+  background: var(--a-bg-300) !important;
   box-shadow: inset 3px 0 0 var(--v-spe) !important;
 }
 /* CTA "Voir tous les résultats" : rouge */
@@ -3453,7 +3452,7 @@ a.velo-home-partners__item {
 }
 .velo-home-results__cta:hover {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
 }
 
 /* --- Marquee : fond rouge Specialized --- */
@@ -3470,11 +3469,11 @@ a.velo-home-partners__item {
   border-bottom-color: var(--v-spe) !important;
 }
 .velo-home-partners__item {
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
   transition: color 0.15s;
 }
 .velo-home-partners:hover .velo-home-partners__item {
-  color: var(--v-primary) !important;
+  color: var(--a-ink) !important;
 }
 .velo-home-partners:hover .velo-home-partners__item:hover {
   color: var(--v-spe) !important;
@@ -3482,8 +3481,8 @@ a.velo-home-partners__item {
 
 /* --- Footer : noir --- */
 .velo-footer {
-  background: var(--v-primary) !important;
-  border-top-color: var(--v-primary) !important;
+  background: var(--a-bg-000) !important;
+  border-top-color: var(--a-line) !important;
 }
 
 /* --- Liens actifs dans la nav : teal --- */
@@ -3499,13 +3498,13 @@ a.velo-home-partners__item {
 }
 .velo-nav__dropdown-menu li a:hover {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
 }
 
 /* --- Chip catégorie dans les tableaux --- */
 .velo-chip {
   background: var(--v-teal) !important;
-  color: #000 !important;
+  color: var(--a-ink) !important;
   border-color: var(--v-teal) !important;
 }
 
@@ -3515,12 +3514,12 @@ a.velo-home-partners__item {
 
 /* --- Titres de section génériques (palmares, classement…) --- */
 .velo-section-title {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 
 /* --- Page Résultats --- */
 .velo-blog-hero__title {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-blog-filters {
   border-bottom-color: var(--v-spe) !important;
@@ -3531,19 +3530,19 @@ a.velo-home-partners__item {
 .velo-blog-filter:hover,
 .velo-blog-filter.is-active {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
 }
 .velo-blog-table thead tr {
   border-bottom-color: var(--v-spe) !important;
 }
 .velo-blog-table__row:hover {
-  background: #f0fdf8 !important;
+  background: var(--a-bg-300) !important;
   box-shadow: inset 3px 0 0 var(--v-spe) !important;
 }
 .velo-blog-pagination__num.is-active {
-  background: rgb(47, 74, 141) !important;
-  color: #fff !important;
-  border-color: rgb(47, 74, 141) !important;
+  background: var(--a-red) !important;
+  color: var(--a-ink) !important;
+  border-color: var(--a-red) !important;
 }
 .velo-blog-pagination__num:hover {
   border-color: var(--v-spe) !important;
@@ -3552,43 +3551,43 @@ a.velo-home-partners__item {
 
 /* --- Page Challenge --- */
 .velo-challenge-hero__title {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-challenge-hero__label {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   font-weight: 700;
 }
 .velo-challenge-table-title {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-challenge-table thead tr {
   border-bottom-color: var(--v-spe) !important;
 }
 .velo-challenge-table__row:hover {
-  background: #f0fdf8 !important;
+  background: var(--a-bg-300) !important;
   box-shadow: inset 3px 0 0 var(--v-spe) !important;
 }
 .velo-podium-card__name a {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-podium-card--first .velo-podium-card__name a {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-podium-card__pts {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 .velo-challenge-rules__val {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
   font-weight: 800;
 }
 
 /* --- Page Coureur --- */
 .velo-coureur__name {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
 }
 .velo-coureur__tag {
   background: var(--v-spe) !important;
-  color: #fff !important;
+  color: var(--a-ink) !important;
   border-color: var(--v-spe) !important;
   position: absolute !important;
   bottom: 1rem !important;
@@ -3596,13 +3595,13 @@ a.velo-home-partners__item {
   z-index: 3 !important;
 }
 .velo-coureur__stat-label {
-  color: var(--v-teal-dk) !important;
+  color: var(--a-teal) !important;
 }
 .velo-accordion__trigger {
   border-bottom-color: var(--v-spe) !important;
 }
 .velo-accordion__year.is-open .velo-accordion__trigger {
-  color: rgb(47, 74, 141) !important;
+  color: var(--a-ink) !important;
   background: transparent !important;
 }
 
@@ -3625,29 +3624,29 @@ a.velo-home-partners__item {
   flex-direction: column;
   gap: 0.5rem;
   padding: 1.25rem;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
 }
 .velo-road-stats__label {
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .velo-road-stats__value {
-  color: var(--v-primary);
+  color: var(--a-ink);
   font-size: clamp(1.5rem, 3vw, 2.25rem);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
 .velo-road-stats__note {
   margin: 1.5rem 0;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   font-size: 0.85rem;
 }
 .velo-road-stats__table-wrap {
   overflow-x: auto;
-  border-bottom: 3px solid var(--v-primary);
+  border-bottom: 3px solid var(--a-line);
 }
 .velo-road-stats__table {
   width: 100%;
@@ -3657,7 +3656,7 @@ a.velo-home-partners__item {
 }
 .velo-road-stats__table caption {
   padding: 0 0 1rem;
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   font-size: 0.75rem;
   text-align: left;
 }
@@ -3669,7 +3668,7 @@ a.velo-home-partners__item {
   white-space: nowrap;
 }
 .velo-road-stats__table thead th {
-  color: var(--v-gray);
+  color: var(--a-ink-muted);
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -3691,14 +3690,14 @@ a.velo-home-partners__item {
   cursor: pointer;
 }
 .velo-road-stats__sort:hover {
-  color: var(--v-primary);
+  color: var(--a-ink);
 }
 .velo-road-stats__sort:focus-visible {
-  outline: 2px solid var(--v-primary);
+  outline: 2px solid var(--a-line);
   outline-offset: 3px;
 }
 .velo-road-stats__table [aria-sort] .velo-road-stats__sort {
-  color: var(--v-primary);
+  color: var(--a-ink);
   font-weight: 800;
 }
 .velo-road-stats__table tbody th {
@@ -3710,12 +3709,12 @@ a.velo-home-partners__item {
 }
 .velo-road-stats__table tfoot th,
 .velo-road-stats__table tfoot td {
-  border-top: 2px solid var(--v-primary);
+  border-top: 2px solid var(--a-line);
   border-bottom: 0;
   font-weight: 800;
 }
 .velo-road-stats__table .velo-road-stats__points {
-  color: var(--v-teal-dk);
+  color: var(--a-teal);
   font-weight: 800;
 }
 
@@ -3745,11 +3744,11 @@ a.velo-home-partners__item {
   border: 1px solid transparent;
   border-radius: 2px;
 }
-.velo-championship--nord           { background: #1d4ed8; color: #fff !important; }                 /* bleu */
-.velo-championship--pas-de-calais  { background: #15803d; color: #fff !important; }                 /* vert */
-.velo-championship--departement    { background: #facc15; color: #1a1a1a !important; }              /* jaune */
-.velo-championship--national       { background: #fff; color: #1a1a1a !important; border-color: #1a1a1a; } /* blanc */
-.velo-championship--autre          { background: #e5e7eb; color: #1a1a1a !important; }
+.velo-championship--nord           { background: #1d4ed8; color: var(--a-ink) !important; }                 /* bleu */
+.velo-championship--pas-de-calais  { background: #15803d; color: var(--a-ink) !important; }                 /* vert */
+.velo-championship--departement    { background: #facc15; color: var(--a-ink) !important; }              /* jaune */
+.velo-championship--national       { background: var(--a-bg-100); color: var(--a-ink) !important; border-color: #1a1a1a; } /* blanc */
+.velo-championship--autre          { background: #e5e7eb; color: var(--a-ink) !important; }
 .velo-post__header .velo-championship { margin: 0 0 1rem 0; display: block; width: fit-content; font-size: 11px !important; padding: 4px 10px; }
 
 /* Palmarès : nombre de partants de la catégorie (« 7e / 20 ») */
@@ -3758,7 +3757,7 @@ a.velo-home-partners__item {
   margin-left: 0.35rem;
   font-size: 11px;
   font-weight: 400;
-  color: var(--v-gray) !important;
+  color: var(--a-ink-muted) !important;
 }
 
 /* Page challenge : sélecteur de type et de saison */
@@ -3767,10 +3766,10 @@ a.velo-home-partners__item {
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 2rem;
-  padding: calc(var(--v-nav-h) + 1.25rem) var(--v-margin) 1.25rem; /* le menu du site est fixe en haut */
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  padding: 0;
+  border-bottom: 1px solid var(--a-bg-400);
 }
-.velo-challenge-picker__group { display: inline-flex; border: 2px solid var(--v-primary); }
+.velo-challenge-picker__group { display: inline-flex; border: 2px solid var(--a-line); }
 .velo-challenge-picker__btn {
   padding: 0.6rem 1.25rem;
   font-size: 0.75rem;
@@ -3778,21 +3777,21 @@ a.velo-home-partners__item {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   background: transparent;
-  color: var(--v-primary);
+  color: var(--a-ink);
   border: 0;
   cursor: pointer;
 }
-.velo-challenge-picker__btn + .velo-challenge-picker__btn { border-left: 2px solid var(--v-primary); }
-.velo-challenge-picker__btn.is-active { background: var(--v-primary); color: var(--v-on-primary); }
+.velo-challenge-picker__btn + .velo-challenge-picker__btn { border-left: 2px solid var(--a-line); }
+.velo-challenge-picker__btn.is-active { background: var(--a-bg-000); color: var(--a-ink); }
 .velo-challenge-picker__btn:disabled { opacity: 0.35; cursor: not-allowed; }
 .velo-challenge-picker__year { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; }
 .velo-challenge-picker__year select {
   padding: 0.55rem 2rem 0.55rem 0.9rem;
   font-size: 0.9rem;
   font-weight: 700;
-  border: 2px solid var(--v-primary);
+  border: 2px solid var(--a-line);
   background: transparent;
-  color: var(--v-primary);
+  color: var(--a-ink);
   cursor: pointer;
 }
 .velo-challenge-view[hidden] { display: none; }
