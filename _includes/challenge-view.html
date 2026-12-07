@@ -67,15 +67,14 @@
         {% endif %}
       </div>
 
-      <div class="velo-podium-card__meta">
-        <h3 class="velo-podium-card__name">
-          <a href="{{ pc.url | default: '#' }}">{{ pp[0] }}</a>
-        </h3>
-        <div class="velo-podium-card__pts-row">
-          <span class="velo-podium-card__pts-label">{% if slot == '1' %}{{ t.challenge.leader_pts_label }}{% else %}{{ t.challenge.rank_pts_label }}{% endif %}</span>
-          <span class="velo-podium-card__pts">{{ pp[1] }} PTS</span>
-        </div>
-      </div>
+      {%- comment -%} Dossard : bandeau au nom du coureur, place en grand, points en bas {%- endcomment -%}
+      <a class="a-bib a-bib--{{ pi }}" href="{{ pc.url | default: '#' }}" aria-label="{{ pi }}{% if pi == 1 %}er{% else %}e{% endif %} : {{ pp[0] }}, {{ pp[1] }} points">
+        <span class="a-bib__pin a-bib__pin--tl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--tr" aria-hidden="true"></span>
+        <span class="a-bib__pin a-bib__pin--bl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--br" aria-hidden="true"></span>
+        <span class="a-bib__top"><span class="a-bib__name">{{ pp[0] }}</span><span class="a-bib__event">{{ include.heading }}</span></span>
+        <span class="a-bib__num" aria-hidden="true">{{ pi }}</span>
+        <span class="a-bib__bottom"><span>{{ pp[1] }} pts</span><span class="a-bib__team">Team Specialized Lille</span></span>
+      </a>
     </div>
 
   {% endfor %}
