@@ -342,9 +342,9 @@ a { color: inherit; }
 /* Mini-dossard : places 1 à 3 dans les tableaux */
 td .velo-rank--1, td .velo-rank--2, td .velo-rank--3 {
   position: relative; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle;
-  min-width: 30px; height: 32px; padding: 6px 6px 3px; box-sizing: border-box;
-  background: #f4f2ec; color: #1a1a1a !important; font-size: 17px; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
-  border-radius: 3px; border-top: 6px solid var(--a-gold); box-shadow: inset 0 -4px 0 var(--a-red), 0 2px 6px rgba(0,0,0,.45);
+  min-width: 34px; height: 42px; padding: 0 7px 5px; box-sizing: border-box;
+  background: #f4f2ec; color: #1a1a1a !important; font-size: 20px; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
+  border-radius: 3px; border-top: 6px solid var(--a-gold); box-shadow: inset 0 -5px 0 var(--a-red), 0 2px 6px rgba(0,0,0,.45);
   transform: rotate(-3deg);
 }
 td .velo-rank--2 { border-top-color: var(--a-silver); transform: rotate(2deg); }
