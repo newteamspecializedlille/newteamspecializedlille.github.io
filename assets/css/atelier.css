@@ -126,6 +126,10 @@ a { color: inherit; }
 .a-tag--cx, .velo-chip[data-disc="cx"] { color: var(--a-red-text) !important; border-color: var(--a-red) !important; }
 .a-tag--vtt, .velo-chip[data-disc="vtt"] { color: var(--a-teal) !important; border-color: var(--a-teal) !important; }
 
+.velo-disc-filters { display: flex !important; flex-wrap: wrap; gap: 8px; border: 0 !important; overflow: visible !important; background: transparent !important; }
+.velo-disc-filter { min-height: 40px !important; padding: 0 16px !important; font-size: 15px !important; }
+.velo-coureur__results-header { align-items: center !important; gap: 16px; flex-wrap: wrap; border-bottom: 0 !important; }
+
 /* ---------- Places et médailles ---------- */
 .velo-rank { font-family: var(--a-font) !important; font-weight: 700 !important; color: var(--a-ink) !important; }
 .velo-rank--1 { color: var(--a-gold) !important; }

@@ -126,18 +126,25 @@ layout: default
   <section class="velo-coureur__results-section a-wrap a-section">
     <div class="velo-coureur__results-header">
       <h2 class="velo-section-title">{{ t.coureur.palmares_title }}</h2>
-      <div class="velo-disc-filters" id="velo-disc-filters">
-        <button class="velo-disc-filter is-active" data-filter="all" data-track="filter_rider_results" data-track-discipline="all" data-track-rider="{{ page.url | split: '/' | last }}">{{ t.all }}</button>
+      {%- assign _nd = 0 -%}
+      {%- if team_people.road.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
+      {%- if team_people.cx.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
+      {%- if team_people.vtt.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
+      {%- if _nd > 1 -%}
+      {%- assign _slug = page.url | split: '/' | last -%}
+      <div class="velo-disc-filters" id="velo-disc-filters" role="group" aria-label="Filtrer par discipline">
+        <button type="button" class="velo-disc-filter is-active" data-filter="all" data-track="filter_rider_results" data-track-discipline="all" data-track-rider="{{ _slug }}">Tous</button>
         {%- if team_people.road.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="route" data-track="filter_rider_results" data-track-discipline="ROAD" data-track-rider="{{ page.url | split: '/' | last }}">ROAD</button>
+        <button type="button" class="velo-disc-filter" data-filter="route" data-track="filter_rider_results" data-track-discipline="ROAD" data-track-rider="{{ _slug }}">Route</button>
         {%- endif -%}
         {%- if team_people.cx.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="cx" data-track="filter_rider_results" data-track-discipline="CX" data-track-rider="{{ page.url | split: '/' | last }}">CX</button>
+        <button type="button" class="velo-disc-filter" data-filter="cx" data-track="filter_rider_results" data-track-discipline="CX" data-track-rider="{{ _slug }}">Cyclo-cross</button>
         {%- endif -%}
         {%- if team_people.vtt.size > 0 -%}
-        <button class="velo-disc-filter" data-filter="vtt" data-track="filter_rider_results" data-track-discipline="VTT" data-track-rider="{{ page.url | split: '/' | last }}">VTT</button>
+        <button type="button" class="velo-disc-filter" data-filter="vtt" data-track="filter_rider_results" data-track-discipline="VTT" data-track-rider="{{ _slug }}">VTT</button>
         {%- endif -%}
       </div>
+      {%- endif -%}
     </div>
 
     <div class="velo-accordion" id="velo-accordion">
