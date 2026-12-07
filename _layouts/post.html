@@ -153,6 +153,9 @@ document.addEventListener('DOMContentLoaded', function () {
       var others = 0;
       rows.forEach(function (tr) {
         if (tr.querySelector('strong')) tr.classList.add('is-team'); else others++;
+        var first = tr.querySelector('td');
+        var place = first ? parseInt(first.textContent.trim(), 10) : NaN;
+        if (place >= 1 && place <= 3 && /^\d+$/.test(first.textContent.trim())) first.innerHTML = rankHtml(place);
         tr.querySelectorAll('td').forEach(function (td) {
           var t = td.textContent.trim();
           if (/^\d+:\d{1,2}:\d{1,2}$/.test(t)) td.textContent = padTime(t);
