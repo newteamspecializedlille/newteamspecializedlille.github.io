@@ -126,7 +126,16 @@ a { color: inherit; }
 .a-tag--cx, .velo-chip[data-disc="cx"] { color: var(--a-red-text) !important; border-color: var(--a-red) !important; }
 .a-tag--vtt, .velo-chip[data-disc="vtt"] { color: var(--a-teal) !important; border-color: var(--a-teal) !important; }
 
-.velo-disc-filters { display: flex !important; flex-wrap: wrap; gap: 8px; border: 0 !important; overflow: visible !important; background: transparent !important; }
+/* Groupes de pastilles : l'ancien thème les enfermait dans un cadre et les collait */
+.velo-disc-filters, .velo-challenge-picker__group, .velo-blog-filters__group, .velo-home-roster__filters, .velo-team__filters {
+  display: flex !important; flex-wrap: wrap; gap: 8px !important; border: 0 !important; overflow: visible !important; background: transparent !important; box-shadow: none !important;
+}
+.velo-challenge-picker__btn + .velo-challenge-picker__btn, .velo-blog-filter + .velo-blog-filter, .velo-blog-filter:first-child { border-left: 1px solid var(--a-line) !important; }
+.a-pill:hover, .velo-blog-filter:hover, .velo-disc-filter:hover, .velo-challenge-picker__btn:hover, .velo-home-roster__filter:hover { background: var(--a-bg-300) !important; color: var(--a-ink) !important; border-color: var(--a-ink-muted) !important; }
+.a-pill.is-active:hover, .velo-blog-filter.is-active:hover, .velo-disc-filter.is-active:hover, .velo-challenge-picker__btn.is-active:hover, .velo-home-roster__filter.is-active:hover { background: var(--a-ink) !important; color: var(--a-ink-inverse) !important; border-color: var(--a-ink) !important; }
+.velo-challenge-picker__btn:disabled { opacity: .35; cursor: not-allowed; }
+.velo-challenge-picker__year { font-size: 13px !important; letter-spacing: .06em !important; }
+.velo-challenge-picker__year select { border-radius: var(--a-radius) !important; border-width: 1px !important; }
 .velo-disc-filter { min-height: 40px !important; padding: 0 16px !important; font-size: 15px !important; }
 .velo-coureur__results-header { align-items: center !important; gap: 16px; flex-wrap: wrap; border-bottom: 0 !important; }
 
