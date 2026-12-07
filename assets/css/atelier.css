@@ -344,11 +344,15 @@ td .velo-rank--1, td .velo-rank--2, td .velo-rank--3 {
   display: inline-flex; align-items: flex-end; justify-content: center; vertical-align: middle;
   min-width: 30px; height: 30px; padding: 0 5px 3px; box-sizing: border-box;
   background: #f4f2ec; color: #1a1a1a !important; font-size: 17px; font-weight: 800; line-height: 1;
-  border-top: 7px solid var(--a-gold); border-radius: 3px;
+  border: 0 !important; border-top: 7px solid var(--a-gold) !important; border-radius: 3px; box-shadow: none !important;
 }
-td .velo-rank--2 { border-top-color: var(--a-silver); }
-td .velo-rank--3 { border-top-color: var(--a-bronze); }
+td .velo-rank--2 { border-top-color: var(--a-silver) !important; }
+td .velo-rank--3 { border-top-color: var(--a-bronze) !important; }
 td .velo-rank--1 sup, td .velo-rank--2 sup, td .velo-rank--3 sup { display: none; }
+tr:hover td .velo-rank--1, tr:hover td .velo-rank--2, tr:hover td .velo-rank--3 { color: #1a1a1a !important; border-color: transparent !important; }
+tr:hover td .velo-rank--1 { border-top-color: var(--a-gold) !important; }
+tr:hover td .velo-rank--2 { border-top-color: var(--a-silver) !important; }
+tr:hover td .velo-rank--3 { border-top-color: var(--a-bronze) !important; }
 
 /* ---------- Résultats (archive) ---------- */
 .velo-blog-hero { display: none !important; }
