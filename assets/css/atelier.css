@@ -859,3 +859,17 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 .a-stat-tile__nums { display: flex; gap: clamp(20px, 4vw, 40px); flex-wrap: wrap; }
 .a-stat-tile__nums p { margin: 4px 0 0; }
 @media (max-width: 767px) { .a-stat-tile__nums { gap: 18px; } .a-teasers .a-stat-tile b.a-big { font-size: 40px; } }
+
+/* Home, Challenges + Statistiques : plus de place pour les challenges, colonnes alignées sur le même titre */
+@media (min-width: 1024px) {
+  .a-teasers--home { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+.a-teasers--home > div { gap: 18px; }
+.a-teasers--home .a-leaders { max-width: 640px; margin-top: 12px; }
+.a-teasers--home .a-stat-tile { margin-top: 12px; padding: 20px 22px; }
+.a-teasers--home .a-stat-tile + .a-stat-tile { margin-top: 0; }
+.a-stat-tile__title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; display: flex; justify-content: space-between; }
+.a-stat-tile__title span { color: var(--a-ink-muted); transition: transform .15s; }
+.a-stat-tile:hover .a-stat-tile__title span { transform: translateX(3px); color: var(--a-ink); }
+.a-teasers--home .a-stat-tile__nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.a-teasers--home .a-stat-tile b.a-big { font-size: clamp(34px, 3.4vw, 48px); }
