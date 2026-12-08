@@ -42,6 +42,8 @@ layout: default
       <tbody>
         {% for post in page.posts %}
           {% assign title_parts = post.title | split: " - " %}
+          {% assign race_raw = title_parts[1] %}
+          {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
 
           {% assign _best = 9999 %}{% assign _status = "" %}
           {% assign _parts = post.content | split: " : " %}
@@ -59,7 +61,7 @@ layout: default
 
           <tr class="velo-blog-table__row" data-category="{{ _cat }}" onclick="window.location='{{ post.url }}'">
             <td class="velo-blog-table__date">{{ post.date | date: "%-d" }} {{ months_fr[_month_idx] }} {{ post.date | date: "%Y" }}</td>
-            <td class="velo-blog-table__name">{{ title_parts[1] | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
+            <td class="velo-blog-table__name">{{ race_name | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
             <td class="velo-blog-table__disc">
               {% if _cat %}<span class="velo-chip">{{ _cat }}</span>{% endif %}
             </td>
