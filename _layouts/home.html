@@ -87,7 +87,11 @@ layout: default
         {%- assign _np = coureur.name | split: " " -%}
         <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}">
           {%- if coureur.image -%}
-            <img src="{{ coureur.image | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
+            {%- assign fun_src = coureur.image | replace: "nobg", "fun" -%}
+            <span class="a-rider__media">
+              <img src="{{ coureur.image | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
+              {%- if fun_src != coureur.image -%}<img class="a-rider__fun" src="{{ fun_src | relative_url }}" alt="" aria-hidden="true" loading="lazy">{%- endif -%}
+            </span>
           {%- else -%}
             <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
           {%- endif -%}

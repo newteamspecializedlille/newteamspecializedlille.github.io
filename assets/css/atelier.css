@@ -257,6 +257,11 @@ a { color: inherit; }
 .a-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); gap: 12px; margin-top: 32px; }
 .a-rider { display: block; text-decoration: none !important; color: var(--a-ink) !important; border: 1px solid #333; background: var(--a-bg-000); }
 .a-rider img, .a-rider__ini { width: 100%; height: 260px; object-fit: cover; object-position: top; display: block; background: #1a1a1a; }
+.a-rider__media { position: relative; display: block; overflow: hidden; }
+.a-rider__media img { transition: opacity .35s ease, transform .35s ease; }
+.a-rider__media .a-rider__fun { position: absolute; inset: 0; opacity: 0; }
+.a-rider:hover .a-rider__media img:not(.a-rider__fun), .a-rider:focus-visible .a-rider__media img:not(.a-rider__fun) { opacity: 0; transform: scale(1.04); }
+.a-rider:hover .a-rider__fun, .a-rider:focus-visible .a-rider__fun { opacity: 1; transform: scale(1.04); }
 .a-rider__ini { display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 800; color: #444; }
 .a-rider__meta { padding: 12px 14px 14px; }
 .a-rider__name { font-weight: 800; font-size: 16px; margin: 6px 0 0; text-transform: uppercase; }
