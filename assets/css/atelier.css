@@ -371,7 +371,18 @@ a { color: inherit; }
 }
 
 /* ---------- Fiche coureur ---------- */
-.a-rider-page .a-studio__figure img { height: clamp(300px, 40vw, 560px); }
+.a-rider-page .a-studio__figure img { height: clamp(300px, 44vw, 620px); }
+/* Mobile : le coureur (ou le groupe) occupe tout l'espace entre le filigrane et le titre.
+   Les détourages ont ~20 % de transparence en haut : l'image peut passer sous le filigrane. */
+@media (max-width: 767px) {
+  .a-studio:not(.a-home-hero) .a-studio__stage { height: 470px; }
+  .a-studio:not(.a-home-hero) .a-studio__figure:not(.a-studio__figure--team) img,
+  .a-rider-page .a-studio__figure img { height: 450px; }
+  .a-studio:not(.a-home-hero) .a-studio__figure.a-studio__figure--group img { height: 340px; }
+  .a-studio:not(.a-home-hero) .a-studio__figure.a-studio__figure--group img + img { margin-left: -178px; }
+  .a-studio:not(.a-home-hero):has(.a-studio__figure--group) .a-studio__stage { height: 380px; }
+  .a-studio:not(.a-home-hero) .a-studio__figure--team { bottom: 0; }
+}
 .a-rider-page .a-studio__watermark { color: var(--a-ink); }
 .a-rider-page .a-studio__figure { z-index: 2; }
 .a-rider-tag { display: inline-block; background: var(--a-red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .1em; padding: 6px 12px; margin-bottom: 8px; }
