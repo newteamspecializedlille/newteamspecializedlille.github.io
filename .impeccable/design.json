@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T00:00:00Z",
+  "title": "Design System: Team Specialized Lille",
+  "extensions": {
+    "colorMeta": {
+      "ink": { "role": "primary", "displayName": "Encre", "canonical": "#000000", "tonalRamp": ["#000000","#1a1a1a","#333333","#4d4d4d","#666666","#999999","#cccccc","#f5f5f5"] },
+      "specialized-red": { "role": "secondary", "displayName": "Rouge Specialized", "canonical": "#E8002D", "tonalRamp": ["#4d000f","#7a0019","#a60023","#E8002D","#ee4d6c","#f47f95","#f9b3c0","#fde6ea"] },
+      "jersey-teal": { "role": "secondary", "displayName": "Vert maillot", "canonical": "#14cf93", "tonalRamp": ["#04372a","#07604a","#0da878","#14cf93","#4ddcb0","#80e7c8","#b3f0df","#e6faf4"] },
+      "medal-gold": { "role": "tertiary", "displayName": "Or", "canonical": "#C9962A", "tonalRamp": ["#3f2f0d","#6b5016","#97721f","#C9962A","#d9b258","#e5c98a","#f0ddb7","#faf3e3"] },
+      "paper": { "role": "neutral", "displayName": "Papier", "canonical": "#ffffff", "tonalRamp": ["#ffffff","#fcfcfc","#f9f9f9","#f5f5f5","#eeeeee","#e5e5e5","#d9d9d9","#cccccc"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Titre du hero, capitales 900." },
+      "label": { "displayName": "Label", "purpose": "Boutons, filtres, en-têtes de tableau." }
+    },
+    "shadows": [
+      { "name": "focus-ring", "value": "0 0 0 2px #000000", "purpose": "Anneau de focus, seule ombre autorisée." },
+      { "name": "highlight-bar", "value": "inset 3px 0 0 #E8002D", "purpose": "Marqueur latéral rouge sur les lignes mises en avant." }
+    ],
+    "motion": [
+      { "name": "swap-fast", "value": "0.15s", "purpose": "Inversion de couleurs des boutons au survol." }
+    ],
+    "breakpoints": [
+      { "name": "mobile", "value": "768px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Action principale, fond encre.",
+      "html": "<button class=\"ds-btn-primary\">Voir les résultats</button>",
+      "css": ".ds-btn-primary{display:inline-block;background:#000;color:#fff;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 2rem;border:1px solid #000;border-radius:0;cursor:pointer;transition:background .15s,color .15s}.ds-btn-primary:hover,.ds-btn-primary:focus-visible{background:#fff;color:#000}.ds-btn-primary:focus-visible{box-shadow:0 0 0 2px #000}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Action secondaire, contour encre.",
+      "html": "<button class=\"ds-btn-secondary\">Palmarès</button>",
+      "css": ".ds-btn-secondary{display:inline-block;background:transparent;color:#000;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 2rem;border:1px solid #000;border-radius:0;cursor:pointer;transition:background .15s,color .15s}.ds-btn-secondary:hover,.ds-btn-secondary:focus-visible{background:#000;color:#fff}.ds-btn-secondary:focus-visible{box-shadow:0 0 0 2px #000}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "description": "Barre fixe avec logo en capitales et filet bas.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-nav-logo\">Team Specialized Lille</span></nav>",
+      "css": ".ds-nav{display:flex;align-items:center;height:72px;padding:0 24px;background:rgba(255,255,255,.96);border-bottom:1px solid #000}.ds-nav-logo{font-size:14px;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;color:#000}"
+    },
+    {
+      "name": "Result Row",
+      "kind": "custom",
+      "description": "Ligne de classement avec barre rouge de mise en avant.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-pos\">1</span><span class=\"ds-name\">Coureur</span></div>",
+      "css": ".ds-row{display:flex;gap:16px;align-items:center;padding:12px 16px;border-bottom:1px solid #ccc;box-shadow:inset 3px 0 0 #E8002D;font-size:14px}.ds-pos{font-weight:900;color:#C9962A;min-width:24px}.ds-name{font-weight:400;color:#000}"
+    },
+    {
+      "name": "Filter Chip",
+      "kind": "chip",
+      "description": "Filtre de discipline en étiquette capitale.",
+      "html": "<button class=\"ds-chip\">CX</button>",
+      "css": ".ds-chip{background:#fff;color:#000;border:1px solid #000;border-radius:0;padding:6px 14px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}.ds-chip:hover,.ds-chip:focus-visible{background:#000;color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Maillot Monochrome",
+    "overview": "Le site se porte comme un maillot : une base noire et blanche franche, des lettres massives, et quelques couleurs d'équipe qui marquent l'appartenance. Tout est à angle droit, plat, séparé par des filets de 1px.",
+    "keyCharacteristics": ["Noir sur blanc, contraste maximal.", "Inter seule famille, du 400 au 900.", "Zéro arrondi et zéro ombre par défaut, avec exceptions assumées.", "Filets 1px pour structurer.", "Mobile d'abord."],
+    "rules": [
+      { "name": "The Jersey Pair Rule", "body": "Rouge et vert partagent le rang d'accent ; aucun n'est la couleur principale.", "section": "colors" },
+      { "name": "The Medal Reserve Rule", "body": "Or, argent et bronze ne servent qu'aux podiums.", "section": "colors" },
+      { "name": "The Heavy-Light Rule", "body": "Titres en 900 ou 400, le milieu de gamme réservé aux étiquettes en 700.", "section": "typography" },
+      { "name": "The Flat Unless Marked Rule", "body": "Aucune ombre décorative ; seuls focus et marqueur rouge.", "section": "elevation" }
+    ],
+    "dos": ["Do utiliser Inter uniquement, en 900 pour les titres et 400 pour la lecture.", "Do structurer par des filets 1px plutôt que par des ombres ou des fonds colorés.", "Do garder border-radius: 0, sauf éléments circulaires (50 %).", "Do utiliser #0da878 pour le texte vert.", "Do tester chaque tableau sans scroll horizontal à 375px."],
+    "donts": ["Don't ajouter d'arrondis, d'ombres portées ou de dégradés décoratifs.", "Don't utiliser or, argent ou bronze hors podiums.", "Don't introduire une deuxième famille typographique.", "Don't faire dépendre la lecture d'un survol."]
+  }
+}
