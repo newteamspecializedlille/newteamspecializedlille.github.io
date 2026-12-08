@@ -785,3 +785,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* Coureur sans photo : logo Specialized par défaut agrandi lui aussi */
 .a-rider__media.is-default img { padding: 14px !important; }
 @media (max-width: 767px) { .a-rider__media.is-default img { padding: 10px !important; } }
+/* Le fichier specialized.webp a le logo placé haut (plus de vide en bas) : on le recentre en hauteur */
+.a-rider__media.is-default img { transform: translateY(19px); }
+@media (max-width: 767px) { .a-rider__media.is-default img { transform: translateY(15px); } }
