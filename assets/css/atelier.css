@@ -232,6 +232,22 @@ a { color: inherit; }
 .velo-race-table__result, .velo-blog-table__result { text-align: right; font-weight: 700; white-space: nowrap; }
 .a-more { display: inline-flex; align-items: center; min-height: var(--a-target); color: var(--a-sky) !important; font-weight: 700; text-decoration: none !important; background: none; border: 0; padding: 0 8px; font-family: var(--a-font); font-size: 16px; cursor: pointer; }
 
+/* Palmarès sur mobile : date courte, pas de catégorie, résultat sur une ligne */
+.a-date-short { display: none; }
+@media (max-width: 767px) {
+  .a-date-full { display: none; }
+  .a-date-short { display: inline; }
+  .velo-race-table__date { font-size: 14px !important; white-space: nowrap; }
+  .velo-race-table__name { font-size: 15px !important; }
+  .velo-race-table__cat { display: none !important; }
+  .velo-race-table__result { white-space: nowrap; }
+  .velo-race-table__of { display: inline !important; font-size: 13px !important; margin-left: 2px !important; }
+  .velo-race-table .velo-rank sup { text-transform: none; vertical-align: super; font-size: .55em; }
+  .velo-race-table__name, .velo-race-table__name a { overflow-wrap: normal !important; word-break: normal !important; hyphens: auto; }
+  .velo-disc-filters { width: auto !important; }
+  .velo-disc-filter { flex: none !important; padding: 0 !important; }
+  .velo-race-table th, .velo-race-table td { padding-left: 6px !important; padding-right: 6px !important; }
+}
 /* Blocs d'année repliables (palmarès) */
 .velo-accordion__year { border-bottom: 1px solid var(--a-line) !important; background: transparent !important; }
 .velo-accordion__year:first-child { border-top: 1px solid var(--a-ink) !important; }

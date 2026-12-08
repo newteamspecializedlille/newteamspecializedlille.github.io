@@ -4,6 +4,7 @@
   ou, pour une liste mélangée, road / cx / vtt (listes d'origine) pour retrouver la discipline de chaque ligne.
   Chaque résultat : {date AAAA-MM-JJ, raceName, category, rank, status, participants} (voir _data/team.json).
 {%- endcomment -%}
+{%- assign _months_short = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
 {%- for res in include.results -%}
   {%- assign date_parts = res.date | split: "-" -%}
   {%- assign _m_idx = date_parts[1] | plus: 0 | minus: 1 -%}
@@ -21,7 +22,7 @@
   {%- assign _post_url = nil -%}
   {%- if site.data.post_urls[_candidate_url] -%}{%- assign _post_url = _candidate_url -%}{%- endif -%}
   <tr class="velo-race-table__row" data-disc="{{ _dd }}">
-    <td class="velo-race-table__date">{{ date_parts[2] | plus: 0 }} {{ months_fr[_m_idx] }} {{ date_parts[0] }}</td>
+    <td class="velo-race-table__date"><span class="a-date-full">{{ date_parts[2] | plus: 0 }} {{ months_fr[_m_idx] }} {{ date_parts[0] }}</span><span class="a-date-short">{{ date_parts[2] | plus: 0 }} {{ _months_short[_m_idx] }}</span></td>
     <td class="velo-race-table__name">
       {% if _post_url %}<a href="{{ _post_url }}">{{ res.raceName }}</a>{% else %}{{ res.raceName }}{% endif %}
       {% if res.category != "" %}<span class="velo-race-table__cat">{{ res.category }}</span>{% endif %}
