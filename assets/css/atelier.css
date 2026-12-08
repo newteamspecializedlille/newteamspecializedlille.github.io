@@ -135,7 +135,7 @@ a { color: inherit; }
   background: transparent !important; color: var(--a-ink-muted) !important; white-space: nowrap;
 }
 .a-tag--route, .velo-chip[data-disc="route"] { color: var(--a-sky) !important; border-color: var(--a-sky) !important; }
-.a-tag--cx, .velo-chip[data-disc="cx"] { color: var(--a-red-text) !important; border-color: var(--a-red) !important; }
+.a-tag--cx, .velo-chip[data-disc="cx"] { color: var(--a-red) !important; border-color: var(--a-red) !important; }
 .a-tag--vtt, .velo-chip[data-disc="vtt"] { color: var(--a-teal) !important; border-color: var(--a-teal) !important; }
 
 /* Groupes de filtres : un seul bloc encadré de rouge, segments séparés par un filet rouge */
