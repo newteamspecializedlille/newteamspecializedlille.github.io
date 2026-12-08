@@ -22,6 +22,8 @@
   --a-gold-wash: #2a2418;
   --a-danger: #ff4d6d;
   --a-red: #E8002D;
+  --a-red-on-light: #C8002A; /* rouge pour du texte sur fond clair (bande du maillot, papier) : contraste ≥ 4,5:1 */
+  --a-gold-on-paper: #946a1c; /* or lisible sur le papier des dossards (4,3:1) */
   --a-red-text: #ff8098;
   --a-sky: #a9d8f2;
   --a-teal: #14cf93;
@@ -489,12 +491,12 @@ a.a-mc:hover .a-mc__go { color: var(--a-ink); transform: translateX(4px); }
 .a-bib2__share:hover, .a-bib2__share:focus-visible { background: #e4e1d8; color: #1a1a1a; }
 @media (max-width: 767px) { .a-bib2__body { padding: 18px 56px 12px 18px; min-height: 88px; } .a-bib2__name { font-size: 16px; } .a-bib2__num { font-size: 54px; } .a-bib2__team { font-size: 14px; } }
 .a-bib2__band { display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding: 0 14px; background: linear-gradient(60deg, #ade8ea 0 19%, #83b1c0 19% 24%, #233647 24% 29%, #232a35 29% 33%, #233647 33% 37%, #427b73 37% 41%, #98cfb4 41% 45%, #a8f5a2 45% 100%); }
-.a-bib2__team { color: var(--a-red); font-size: 17px; font-weight: 800; font-style: italic; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
+.a-bib2__team { color: var(--a-red-on-light); font-size: 17px; font-weight: 800; font-style: italic; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
 .a-bib2__ctx { display: none; } /* la catégorie est déjà en titre du groupe ; elle reste dans l’image exportée */
 .a-bib2__num { font-size: 64px; font-weight: 800; font-style: italic; line-height: .9; letter-spacing: -0.04em; }
 .a-bib2__num--ab { font-size: 28px; color: #c4002a; font-style: normal; letter-spacing: .04em; }
 .a-bib2__of { font-size: 13px; font-weight: 700; line-height: 1.25; color: #555; }
-.a-bib2.is-podium-1 .a-bib2__num { color: #b8862a; } .a-bib2.is-podium-2 .a-bib2__num { color: #6f7d88; } .a-bib2.is-podium-3 .a-bib2__num { color: #a8683a; }
+.a-bib2.is-podium-1 .a-bib2__num { color: var(--a-gold-on-paper); } .a-bib2.is-podium-2 .a-bib2__num { color: #6f7d88; } .a-bib2.is-podium-3 .a-bib2__num { color: #a8683a; }
 @media (max-width: 767px) {
   .a-bib2__num { font-size: 54px; }
 }

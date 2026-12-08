@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', function () {
     /* Export d'un dossard en image (partage natif sur mobile, téléchargement sinon) */
     var RACE = {{ race_name | jsonify }}, DATE = {{ date_fr | jsonify }};
     var JERSEY = [['#ade8ea', 0, .19], ['#83b1c0', .19, .24], ['#233647', .24, .29], ['#232a35', .29, .33], ['#233647', .33, .37], ['#427b73', .37, .41], ['#98cfb4', .41, .45], ['#a8f5a2', .45, 1]];
-    var MEDAL = { 1: '#b8862a', 2: '#6f7d88', 3: '#a8683a' };
+    var MEDAL = { 1: '#946a1c', 2: '#6f7d88', 3: '#a8683a' };
     function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function drawBib(d) {
       /* Fond transparent : l'image ne contient que le dossard (1080 × 720 px) */
@@ -326,7 +326,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (d.field) x.fillText('/' + d.field, sx, base - asc + 104);
       }
       x.textBaseline = 'middle';
-      x.font = 'italic 800 36px Barlow, Arial, sans-serif'; x.textAlign = 'right'; x.fillStyle = '#E8002D'; x.fillText('TEAM SPECIALIZED LILLE', bx + bw - 34, by2 + band / 2 + 3);
+      x.font = 'italic 800 36px Barlow, Arial, sans-serif'; x.textAlign = 'right'; x.fillStyle = '#C8002A'; x.fillText('TEAM SPECIALIZED LILLE', bx + bw - 34, by2 + band / 2 + 3);
       return c;
     }
     document.querySelectorAll('.a-bib2__share').forEach(function (btn) {

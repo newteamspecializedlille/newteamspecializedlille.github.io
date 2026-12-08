@@ -13,6 +13,8 @@ colors:
   ink-muted: "#a3a3a3"
   ink-inverse: "#2c2c2c"
   specialized-red: "#E8002D"
+  red-on-light: "#C8002A"
+  gold-on-paper: "#946a1c"
   red-text: "#ff8098"
   jersey-sky: "#a9d8f2"
   jersey-teal: "#14cf93"
@@ -55,7 +57,7 @@ Code : `assets/css/atelier.css` (variables `--a-*` et composants `a-*`), chargé
 
 Le menu porte la bande du maillot sur toute sa hauteur : bleu ciel à gauche, rayures obliques bleu nuit puis vert d'eau, vert clair à droite ; logo et liens en noir, rubrique active soulignée de rouge, logo rouge au survol. Sur mobile, les rayures passent entre le logo et le bouton menu.
 
-Le rouge `#E8002D` n'est jamais utilisé pour du texte courant sur fond sombre : on prend `#ff8098`.
+Le rouge `#E8002D` n'est jamais utilisé pour du texte courant sur fond sombre : on prend `#ff8098`. Sur fond clair (bande du maillot, papier des dossards), le texte rouge passe en `#C8002A` (4,7:1 sur le vert) et l'or des places en `#946a1c` (4,3:1 sur le papier).
 
 ## Règles
 
