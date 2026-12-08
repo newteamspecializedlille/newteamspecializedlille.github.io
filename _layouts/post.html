@@ -296,14 +296,11 @@ document.addEventListener('DOMContentLoaded', function () {
     var MEDAL = { 1: '#b8862a', 2: '#6f7d88', 3: '#a8683a' };
     function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
     function drawBib(d) {
-      var W = 1080, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
-      var x = c.getContext('2d');
-      x.fillStyle = '#111111'; x.fillRect(0, 0, W, H);
-      var g0 = x.createRadialGradient(W / 2, H * .55, 40, W / 2, H * .55, 700); g0.addColorStop(0, '#3b3b3b'); g0.addColorStop(1, '#111111');
-      x.fillStyle = g0; x.fillRect(0, 0, W, H);
-      var bw = 900, bh = 600, band = 110, top = 130, bx = (W - bw) / 2, by = (H - bh) / 2, by2 = by + bh - band;
-      x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
-      roundRect(x, bx, by, bw, bh, 14); x.fillStyle = '#f4f2ec'; x.fill(); x.restore();
+      /* Fond transparent : l'image ne contient que le dossard (1080 × 720 px) */
+      var S = 1.2, bw = 900, bh = 600, band = 110, top = 130, bx = 0, by = 0, by2 = by + bh - band;
+      var c = document.createElement('canvas'); c.width = bw * S; c.height = bh * S;
+      var x = c.getContext('2d'); x.scale(S, S);
+      roundRect(x, bx, by, bw, bh, 14); x.fillStyle = '#f4f2ec'; x.fill();
       x.save(); roundRect(x, bx, by, bw, bh, 14); x.clip();
       x.fillStyle = '#111111'; x.fillRect(bx, by, bw, top);
       x.save(); x.translate(bx, by2); x.transform(1, 0, -Math.tan(Math.PI / 6), 1, 0, 0);
