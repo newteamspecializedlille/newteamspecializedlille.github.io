@@ -185,7 +185,8 @@ a { color: inherit; }
 .a-studio__text .a-lead { font-size: clamp(17px, 1.5vw, 20px); line-height: 1.4; margin: 14px 0 0; }
 .a-crumb { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--a-ink-muted); margin: 0; }
 .a-crumb a { color: var(--a-ink-muted); text-decoration: none; }
-.a-crumb .d-route { color: var(--a-sky); } .a-crumb .d-cx { color: var(--a-red-text); } .a-crumb .d-vtt { color: var(--a-teal); }
+.a-crumb a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.a-crumb .d-route { color: var(--a-sky) !important; } .a-crumb .d-cx { color: var(--a-red-text) !important; } .a-crumb .d-vtt { color: var(--a-teal) !important; }
 .a-studio--plain { min-height: 0; padding: 72px var(--a-margin) 48px; }
 .a-studio--plain .a-studio__watermark { top: 8px; }
 .a-studio--plain .a-studio__text { position: relative; left: 0; bottom: 0; max-width: var(--a-max); margin: 0 auto; }

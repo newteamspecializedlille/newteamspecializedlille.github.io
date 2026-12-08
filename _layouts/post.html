@@ -46,7 +46,7 @@ layout: default
       {%- endif -%}
     </div>
     <div class="a-studio__text">
-      <p class="a-crumb"><a href="/blog/">Résultats</a> / <span class="{{ disc_class }}">{{ race_discipline }}</span> · {{ date_fr }}</p>
+      <p class="a-crumb"><a href="/blog/">Résultats</a> / {% assign disc_url = "/categories/route/" -%}{%- if disc_key == "cx" -%}{%- assign disc_url = "/categories/cyclo-cross/" -%}{%- elsif disc_key == "vtt" -%}{%- assign disc_url = "/categories/vtt/" -%}{%- endif -%}<a class="{{ disc_class }}" href="{{ disc_url }}">{{ race_discipline }}</a> · {{ date_fr }}</p>
       <h1>{{ race_name }}</h1>
       {% include championship-badge.html label=page.championship %}
       {%- if team_n > 0 -%}<p class="a-lead a-muted">{{ team_n }} coureur{% if team_n > 1 %}s{% endif %} de l'équipe au départ</p>{%- endif -%}
