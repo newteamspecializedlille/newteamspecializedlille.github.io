@@ -280,10 +280,9 @@ document.addEventListener('DOMContentLoaded', function () {
         var left = hasPlace && field > 1 ? 'Top ' + Math.max(1, Math.round(it.num / field * 100)) + ' %' : 'Non classé';
         html += '<div class="' + cls + '" data-name="' + esc(it.name) + '" data-cat="' + esc(g.title) + '" data-place="' + esc(hasPlace ? String(it.num) : it.res) + '" data-field="' + (field || '') + '" data-left="' + esc(left) + '">' +
           '<span class="a-bib2__pin" aria-hidden="true"></span><span class="a-bib2__pin a-bib2__pin--r" aria-hidden="true"></span>' +
-          '<div class="a-bib2__top"><span class="a-bib2__name">' + nameHtml + '</span>' +
+          '<div class="a-bib2__body"><span class="a-bib2__name">' + nameHtml + '</span><div class="a-bib2__place">' + placeHtml + '</div>' +
           '<button type="button" class="a-bib2__share" aria-label="Partager le dossard de ' + esc(it.name) + '">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>' +
-          '<div class="a-bib2__body"><div class="a-bib2__place">' + placeHtml + '</div></div>' +
           '<div class="a-bib2__band"><span class="a-bib2__team">Team Specialized Lille</span></div></div>';
       });
       html += '</div></div>';
