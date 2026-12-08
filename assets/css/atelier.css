@@ -272,10 +272,10 @@ a { color: inherit; }
 .a-team-group__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--a-line); }
 .a-team-group__head b { font-size: 22px; font-style: italic; font-weight: 800; }
 .a-team-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
-.a-mc { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--a-bg-200); border: 1px solid var(--a-line); border-radius: var(--a-radius); padding-right: 16px; overflow: hidden; text-decoration: none !important; color: var(--a-ink) !important; }
+.a-mc { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--a-bg-200); border: 1px solid var(--a-line); border-radius: var(--a-radius); padding: 14px 16px; overflow: hidden; text-decoration: none !important; color: var(--a-ink) !important; }
 .a-mc.is-best { border-color: var(--a-red); }
 .a-mc.is-podium-1 { border-color: var(--a-gold); } .a-mc.is-podium-2 { border-color: var(--a-silver); } .a-mc.is-podium-3 { border-color: var(--a-bronze); }
-.a-mc img, .a-mc .a-rider__ini { width: 96px; height: 112px; object-fit: cover; object-position: top; background: linear-gradient(#333, #151515); font-size: 30px; }
+.a-mc img, .a-mc .a-rider__ini { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--a-bg-400); font-size: 24px; filter: none !important; }
 .a-mc__name { font-size: 18px; font-weight: 700; }
 .a-mc__sub { margin: 4px 0 0; font-size: 14px; color: var(--a-ink-muted); }
 .a-mc__pos { font-size: 30px; font-weight: 700; text-align: right; }
@@ -290,8 +290,8 @@ a { color: inherit; }
 .a-race-nav a { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border: 1px solid var(--a-line); border-radius: var(--a-radius); background: var(--a-bg-200); text-decoration: none !important; color: var(--a-ink) !important; }
 .a-race-nav a b { font-size: 22px; }
 @media (max-width: 767px) {
-  .a-mc { grid-template-columns: 72px minmax(0, 1fr) auto; gap: 12px; padding-right: 12px; }
-  .a-mc img, .a-mc .a-rider__ini { width: 72px; height: 84px; }
+  .a-mc { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
+  .a-mc img, .a-mc .a-rider__ini { width: 56px; height: 56px; font-size: 20px; }
   .a-mc__pos { font-size: 24px; }
   .a-scratch th:nth-child(n+3), .a-scratch td:nth-child(n+3) { display: none; }
 }
