@@ -271,30 +271,82 @@ document.addEventListener('DOMContentLoaded', function () {
       html += '<div class="a-team-group"><div class="a-team-group__head"><b>' + esc(g.title) + '</b><span class="a-label">' + esc(g.count) + '</span></div><div class="a-team-cards">';
       var field = parseInt(g.count, 10);
       g.items.forEach(function (it) {
-        var cls = 'a-mc';
-        if (it.num >= 1 && it.num <= 3) cls += ' is-podium is-podium-' + it.num;
-        var ini = it.name.split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('');
-        var img = it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : '<span class="a-rider__ini" aria-hidden="true">' + esc(ini) + '</span>';
         var hasPlace = !isNaN(it.num);
-        var place = hasPlace ? (it.num <= 3 ? rankHtml(it.num) : '<b class="a-mc__num">' + it.num + '</b>') : '<span class="a-ab">' + esc(it.res) + '</span>';
-        var of = hasPlace && field ? '<span class="a-mc__of">sur ' + field + '</span>' : '';
-        var meta = '';
-        if (hasPlace && field > 1) {
-          var pct = Math.max(1, Math.round(it.num / field * 100));
-          var beat = Math.round((field - it.num) / (field - 1) * 100);
-          meta = '<span class="a-mc__meta">Top ' + pct + ' %</span><span class="a-mc__bar" aria-hidden="true"><i style="width:' + beat + '%"></i></span>';
-        } else if (!hasPlace) {
-          meta = '<span class="a-mc__meta">Non classé</span>';
-        }
-        var tag = it.url ? 'a href="' + it.url + '"' : 'div';
-        html += '<' + tag + ' class="' + cls + '"><span class="a-mc__place">' + place + of + '</span>' + img +
-          '<span class="a-mc__body"><span class="a-mc__name">' + esc(it.name) + '</span>' + meta + '</span>' +
-          (it.url ? '<span class="a-mc__go" aria-hidden="true">→</span>' : '') + '</' + (it.url ? 'a' : 'div') + '>';
+        var cls = 'a-bib2' + (hasPlace && it.num <= 3 ? ' is-podium-' + it.num : '');
+        var nameHtml = it.url ? '<a href="' + it.url + '">' + esc(it.name) + '</a>' : esc(it.name);
+        var placeHtml = hasPlace
+          ? '<b class="a-bib2__num">' + it.num + '</b><span class="a-bib2__of">' + (it.num === 1 ? 'er' : 'e') + (field ? '<br>/' + field : '') + '</span>'
+          : '<b class="a-bib2__num a-bib2__num--ab">' + esc(it.res) + '</b>';
+        var left = hasPlace && field > 1 ? 'Top ' + Math.max(1, Math.round(it.num / field * 100)) + ' %' : 'Non classé';
+        html += '<div class="' + cls + '" data-name="' + esc(it.name) + '" data-cat="' + esc(g.title) + '" data-place="' + esc(hasPlace ? String(it.num) : it.res) + '" data-field="' + (field || '') + '" data-left="' + esc(left) + '">' +
+          '<span class="a-bib2__pin" aria-hidden="true"></span><span class="a-bib2__pin a-bib2__pin--r" aria-hidden="true"></span>' +
+          '<div class="a-bib2__body"><div class="a-bib2__who"><span class="a-bib2__name">' + nameHtml + '</span><span class="a-bib2__ctx">' + esc(g.title) + '</span></div>' +
+          '<div class="a-bib2__place">' + placeHtml + '</div></div>' +
+          '<div class="a-bib2__band"><span>' + esc(left) + '</span><span>Team Specialized Lille</span></div>' +
+          '<button type="button" class="a-bib2__share" aria-label="Partager le dossard de ' + esc(it.name) + '">' +
+          '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
       });
       html += '</div></div>';
     });
     document.getElementById('a-team-groups').innerHTML = html;
     document.getElementById('a-team-section').hidden = false;
+
+    /* Export d'un dossard en image (partage natif sur mobile, téléchargement sinon) */
+    var RACE = {{ race_name | jsonify }}, DATE = {{ date_fr | jsonify }};
+    var JERSEY = [['#ade8ea', 0, .19], ['#83b1c0', .19, .24], ['#233647', .24, .29], ['#232a35', .29, .33], ['#233647', .33, .37], ['#427b73', .37, .41], ['#98cfb4', .41, .45], ['#a8f5a2', .45, 1]];
+    var MEDAL = { 1: '#b8862a', 2: '#6f7d88', 3: '#a8683a' };
+    function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+    function drawBib(d) {
+      var W = 1080, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var x = c.getContext('2d');
+      x.fillStyle = '#111111'; x.fillRect(0, 0, W, H);
+      var g0 = x.createRadialGradient(W / 2, H * .62, 40, W / 2, H * .62, 700); g0.addColorStop(0, '#3b3b3b'); g0.addColorStop(1, '#111111');
+      x.fillStyle = g0; x.fillRect(0, 0, W, H);
+      x.fillStyle = '#f8f8f8'; x.textAlign = 'center';
+      x.font = 'italic 800 84px Barlow, Arial, sans-serif'; x.fillText(RACE.toUpperCase(), W / 2, 190);
+      x.fillStyle = '#a3a3a3'; x.font = '700 30px Barlow, Arial, sans-serif'; x.fillText((DATE + ' · ' + d.cat).toUpperCase(), W / 2, 245);
+      var bx = 90, by = 320, bw = 900, bh = 600, band = 110;
+      x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
+      roundRect(x, bx, by, bw, bh, 14); x.fillStyle = '#f4f2ec'; x.fill(); x.restore();
+      x.save(); roundRect(x, bx, by, bw, bh, 14); x.clip();
+      var by2 = by + bh - band;
+      x.save(); x.translate(bx, by2); x.transform(1, 0, -Math.tan(Math.PI / 6) * band / band, 1, 0, 0);
+      JERSEY.forEach(function (s) { x.fillStyle = s[0]; x.fillRect(s[1] * (bw + band), 0, (s[2] - s[1]) * (bw + band) + 1, band); });
+      x.restore(); x.restore();
+      [[bx + 26, by + 26], [bx + bw - 26, by + 26]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 10, 0, Math.PI * 2); x.fillStyle = '#111'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#888'; x.stroke(); });
+      x.textAlign = 'left'; x.fillStyle = '#1a1a1a'; x.font = '800 54px Barlow, Arial, sans-serif';
+      x.fillText(d.name, bx + 60, by + 120);
+      var num = d.place, isNum = /^\d+$/.test(num);
+      x.fillStyle = isNum && MEDAL[num] ? MEDAL[num] : '#1a1a1a';
+      x.font = 'italic 800 ' + (isNum ? 300 : 160) + 'px Barlow, Arial, sans-serif'; x.textAlign = 'center';
+      var nx = bx + bw / 2 - 40; x.fillText(num, nx, by2 - 60);
+      if (isNum) {
+        var tw = x.measureText(num).width; x.textAlign = 'left'; x.fillStyle = '#555'; x.font = '700 44px Barlow, Arial, sans-serif';
+        x.fillText(num === '1' ? 'er' : 'e', nx + tw / 2 + 16, by2 - 210); if (d.field) x.fillText('/' + d.field, nx + tw / 2 + 16, by2 - 150);
+      }
+      x.font = '800 30px Barlow, Arial, sans-serif'; x.textBaseline = 'middle';
+      function tag(txt, tx, align) { var w = x.measureText(txt).width + 32; var X = align === 'right' ? tx - w : tx; roundRect(x, X, by2 + band / 2 - 26, w, 52, 6); x.fillStyle = 'rgba(244,242,236,.94)'; x.fill(); x.fillStyle = '#1a1a1a'; x.textAlign = 'left'; x.fillText(txt, X + 16, by2 + band / 2 + 2); }
+      tag(d.left.toUpperCase(), bx + 30, 'left'); tag('TEAM SPECIALIZED LILLE', bx + bw - 30, 'right');
+      return c;
+    }
+    document.querySelectorAll('.a-bib2__share').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var d = btn.closest('.a-bib2').dataset;
+        var fname = ('dossard-' + RACE + '-' + d.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-') + '.png';
+        (document.fonts ? document.fonts.load('italic 800 100px Barlow') : Promise.resolve()).then(function () {
+          drawBib(d).toBlob(function (blob) {
+            var file = new File([blob], fname, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              navigator.share({ files: [file], title: d.name + ' · ' + RACE }).catch(function () {});
+            } else {
+              var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname;
+              document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+            }
+            if (window.track) { window.track('share_bib', { race_name: RACE, rider: d.name }); }
+          }, 'image/png');
+        });
+      });
+    });
 
     var places = all.filter(function (n) { return n !== null; });
     document.getElementById('stat-riders').textContent = all.length;

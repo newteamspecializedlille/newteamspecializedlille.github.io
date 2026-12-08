@@ -475,6 +475,33 @@ a.a-mc:hover .a-mc__go { color: var(--a-ink); transform: translateX(4px); }
   .a-mc__name { font-size: 16px; }
 }
 
+/* Dossard de résultat (page course) : papier, place en grand, bande du maillot avec « Team Specialized Lille » */
+.a-team-cards { gap: 16px; }
+.a-bib2 { position: relative; display: flex; flex-direction: column; background: #f4f2ec; color: #1a1a1a; border-radius: 6px; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,.45); }
+.a-bib2__pin { position: absolute; top: 10px; left: 10px; width: 8px; height: 8px; border-radius: 50%; background: #111; box-shadow: inset 0 0 0 2px #888; }
+.a-bib2__pin--r { left: auto; right: 10px; }
+.a-bib2__body { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 22px 14px 24px; min-height: 104px; }
+.a-bib2__who { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.a-bib2__name { font-size: 17px; font-weight: 800; letter-spacing: .02em; line-height: 1.15; }
+.a-bib2__name a { color: #1a1a1a !important; text-decoration: none; }
+.a-bib2__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.a-bib2__ctx { display: none; } /* la catégorie est déjà en titre du groupe ; elle reste dans l’image exportée */
+.a-bib2__place { display: flex; align-items: center; gap: 6px; flex: none; margin-right: 26px; }
+.a-bib2__num { font-size: 64px; font-weight: 800; font-style: italic; line-height: .9; letter-spacing: -0.04em; }
+.a-bib2__num--ab { font-size: 28px; color: #c4002a; font-style: normal; letter-spacing: .04em; }
+.a-bib2__of { font-size: 13px; font-weight: 700; line-height: 1.25; color: #555; }
+.a-bib2.is-podium-1 .a-bib2__num { color: #b8862a; } .a-bib2.is-podium-2 .a-bib2__num { color: #6f7d88; } .a-bib2.is-podium-3 .a-bib2__num { color: #a8683a; }
+.a-bib2__band { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 12px; background: linear-gradient(60deg, #ade8ea 0 19%, #83b1c0 19% 24%, #233647 24% 29%, #232a35 29% 33%, #233647 33% 37%, #427b73 37% 41%, #98cfb4 41% 45%, #a8f5a2 45% 100%); }
+.a-bib2__band span { background: rgba(244,242,236,.94); padding: 3px 8px; border-radius: 3px; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #1a1a1a; white-space: nowrap; }
+.a-bib2__share { position: absolute; top: 18px; right: 12px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: #6b6b6b; cursor: pointer; }
+.a-bib2__share:hover, .a-bib2__share:focus-visible { background: #e4e1d8; color: #1a1a1a; }
+@media (max-width: 767px) {
+  .a-bib2__body { padding: 20px 16px 12px 18px; min-height: 92px; }
+  .a-bib2__num { font-size: 54px; }
+  .a-bib2__name { font-size: 16px; }
+  .a-bib2__place { margin-right: 30px; }
+}
+
 .a-race-nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--a-bg-000); border-top: 1px solid var(--a-line); margin-top: 24px; }
 .a-race-nav__link { display: flex; align-items: center; gap: 24px; min-width: 0; padding: 36px var(--a-margin); text-decoration: none !important; color: var(--a-ink) !important; transition: background .2s ease; }
 .a-race-nav__link--next { justify-content: flex-end; text-align: right; border-left: 1px solid var(--a-line); }
