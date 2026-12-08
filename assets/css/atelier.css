@@ -944,3 +944,14 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
   .a-home-hero .a-studio__figure--team { width: clamp(320px, 60vw, 900px); }
   .a-home-hero__lille { font-size: clamp(80px, 12vw, 190px); bottom: clamp(46px, 5vw, 70px); }
 }
+
+/* Accueil : « TEAM SPECIALIZED » posé juste au-dessus des têtes, quelle que soit la largeur.
+   La photo fait 3:2 et les têtes commencent à 15 % de sa hauteur : le haut des têtes est à 0,85 × hauteur de la photo depuis le bas. */
+@media (min-width: 768px) {
+  .a-home-hero { min-height: clamp(460px, calc(47vw + 90px), 820px); }
+  .a-home-hero .a-studio__watermark { top: auto; bottom: calc(clamp(320px, 60vw, 900px) / 1.5 * 0.85 + 14px); line-height: .8; }
+}
+@media (max-width: 767px) {
+  .a-home-hero .a-studio__stage { height: calc(100vw / 1.5 * 0.85 + 180px); }
+  .a-home-hero .a-studio__watermark { top: auto; bottom: calc((100vw - 10px) / 1.5 * 0.85 + 12px); line-height: .82; }
+}
