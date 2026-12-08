@@ -769,3 +769,16 @@ html body table tr:hover td .a-ab { color: var(--a-danger) !important; }
 html body table tr:hover td .velo-chip[data-disc="route"] { border-color: var(--a-sky) !important; }
 html body table tr:hover td .velo-chip[data-disc="cx"] { border-color: var(--a-red) !important; }
 html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-teal) !important; }
+
+/* Page course, mobile : le bandeau des dernières courses se limite à 3 courses */
+@media (max-width: 767px) {
+  .a-race-strip--post .a-race-card:not(.a-race-card--all):nth-child(n+4) { display: none; }
+}
+
+/* Home, équipe : coureurs agrandis (la photo détourée a beaucoup de vide au-dessus de la tête, on la recadre) */
+.a-rider__media { height: 260px; }
+.a-rider__media:not(.is-default) > img:not(.a-rider__fun) { width: 160%; max-width: none; height: auto !important; margin: -36% 0 0 -30%; object-fit: fill; background: transparent; }
+.a-rider__media:not(.is-default) { background: #1a1a1a; }
+@media (max-width: 767px) { .a-rider__media { height: 200px; } }
+.a-rider__media:not(.is-default) > img.a-rider__fun { inset: auto; top: 0; left: 0; width: 160%; max-width: none; height: auto !important; margin: -36% 0 0 -30%; object-fit: fill; background: transparent; }
+@media (max-width: 767px) { .a-rider__media:not(.is-default) > img { margin-top: -26% !important; } }
