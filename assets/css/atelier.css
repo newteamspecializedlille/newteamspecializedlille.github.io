@@ -929,3 +929,18 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* Avatar (coureur sans photo) : cadré tête et buste, on le réduit pour qu'il ait l'échelle d'un vrai coureur */
 .a-rider-page .a-studio__figure.is-avatar img { height: clamp(240px, 34vw, 480px) !important; }
 @media (max-width: 767px) { .a-rider-page .a-studio__figure.is-avatar img { height: 340px !important; } }
+
+/* Accueil : « TEAM SPECIALIZED » en filigrane derrière la photo, « LILLE » en lettres détourées blanches devant (proposition 3) */
+.a-visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.a-home-hero .a-studio__watermark { white-space: nowrap; }
+.a-home-hero__lille { position: absolute; left: 0; right: 0; bottom: clamp(16px, 3vw, 44px); z-index: 3; margin: 0; text-align: center; text-transform: uppercase;
+  font-family: var(--a-font); font-weight: 900; font-style: italic; line-height: .8; letter-spacing: -0.01em;
+  font-size: clamp(90px, 17vw, 250px); color: transparent; -webkit-text-stroke: clamp(2px, .25vw, 4px) #fff; pointer-events: none; }
+@media (max-width: 767px) {
+  .a-home-hero .a-studio__watermark { white-space: normal; }
+  .a-home-hero__lille { font-size: 96px; bottom: 6px; -webkit-text-stroke: 2px #fff; }
+}
+@media (min-width: 768px) {
+  .a-home-hero .a-studio__figure--team { width: clamp(320px, 60vw, 900px); }
+  .a-home-hero__lille { font-size: clamp(80px, 12vw, 190px); bottom: clamp(46px, 5vw, 70px); }
+}

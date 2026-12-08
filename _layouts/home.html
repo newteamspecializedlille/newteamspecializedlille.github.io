@@ -26,13 +26,14 @@ layout: default
 
 <header class="a-studio a-home-hero">
   <div class="a-studio__stage">
-    <h1 class="a-studio__watermark">Team Specialized<br>Lille</h1>
+    <h1 class="a-studio__watermark">Team Specialized<span class="a-visually-hidden"> Lille</span></h1>
     <div class="a-studio__figure a-studio__figure--team">
       <img src="{{ 'assets/imgs/team/team_2026-1280.webp' | relative_url }}"
            srcset="{{ 'assets/imgs/team/team_2026.webp' | relative_url }} 800w, {{ 'assets/imgs/team/team_2026-1280.webp' | relative_url }} 1280w, {{ 'assets/imgs/team/team_2026-1920.webp' | relative_url }} 1920w"
            sizes="(max-width: 767px) 100vw, min(960px, 92vw)" width="1920" height="1280"
            alt="L'équipe Team Specialized Lille" fetchpriority="high">
     </div>
+    <p class="a-home-hero__lille" aria-hidden="true">Lille</p>
   </div>
   <div class="a-home-hero__bar">
     <p class="a-label" style="color: var(--a-ink)">{{ coureurs_count }} coureurs · {{ s.team.disciplines }} · {{ s.team.founded }}</p>
