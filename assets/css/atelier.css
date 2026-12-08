@@ -193,7 +193,8 @@ a { color: inherit; }
   .a-studio__figure--group img { height: 230px; }
   .a-studio__figure--group img + img { margin-left: -110px; }
   .a-studio__figure--group.is-many img:nth-child(n+4) { display: none; }
-  .a-studio__text { position: relative; left: 0; bottom: 0; padding: 20px 16px 24px; max-width: none; background: var(--a-bg-100); border-bottom: 1px solid var(--a-line); }
+  .a-studio__text { position: relative; left: 0; bottom: 0; padding: 20px 16px 28px; max-width: none; background: transparent; border-bottom: 0; }
+  .a-studio:not(.a-studio--plain):not(.a-home-hero) { background: radial-gradient(ellipse 120% 70% at 50% 62%, #3b3b3b, var(--a-bg-100) 72%); }
 }
 @media (min-width: 768px) { .a-studio__stage { position: absolute; inset: 0; } }
 
