@@ -48,11 +48,12 @@ comments: true
           {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
 
           {% comment %} Best result extraction {% endcomment %}
-          {% assign _best = 9999 %}
+          {% assign _best = 9999 %}{% assign _status = "" %}
           {% assign _parts = post.content | split: " : " %}
           {% for _part in _parts offset:1 %}
             {% assign _numstr = _part | split: "<" | first | strip %}
             {% assign _num = _numstr | plus: 0 %}
+            {% if _num == 0 and _status == "" and _numstr != "" and _numstr.size <= 4 %}{% assign _status = _numstr | upcase %}{% endif %}
             {% if _num > 0 and _num < _best %}
               {% assign _best = _num %}
             {% endif %}
@@ -73,6 +74,7 @@ comments: true
                 {% elsif _best == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
                 {% elsif _best == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
                 {% else %}<span class="velo-rank">{{ _best }}<sup>e</sup></span>{% endif %}
+              {% elsif _status != "" %}<span class="a-ab">{{ _status }}</span>
               {% endif %}
             </td>
           </tr>
