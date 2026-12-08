@@ -417,13 +417,6 @@ a { color: inherit; }
 .a-team-group__head { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--a-line); }
 .a-team-group__head b { font-size: 22px; font-style: italic; font-weight: 800; }
 .a-team-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; }
-.a-mc { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 16px; align-items: center; background: var(--a-bg-200); border: 1px solid var(--a-line); border-radius: var(--a-radius); padding: 14px 16px; overflow: hidden; text-decoration: none !important; color: var(--a-ink) !important; }
-.a-mc.is-best { border-color: var(--a-red); }
-.a-mc.is-podium-1 { border-color: var(--a-gold); } .a-mc.is-podium-2 { border-color: var(--a-silver); } .a-mc.is-podium-3 { border-color: var(--a-bronze); }
-.a-mc img, .a-mc .a-rider__ini { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--a-bg-400); font-size: 24px; filter: none !important; }
-.a-mc__name { font-size: 18px; font-weight: 700; }
-.a-mc__sub { margin: 4px 0 0; font-size: 14px; color: var(--a-ink-muted); }
-.a-mc__pos { font-size: 30px; font-weight: 700; text-align: right; white-space: nowrap; }
 .a-mc__pos sup { text-transform: none; font-size: .5em; }
 .velo-post__content.is-enhanced .a-src { display: none !important; }
 .a-scratch tbody tr:not(.is-team) { display: none; }
@@ -447,6 +440,41 @@ a { color: inherit; }
 .velo-post__header, .velo-post__stats-col { display: none !important; }
 .velo-post__gallery { background: transparent !important; gap: 8px !important; }
 /* Courses voisines : bandeau noir pleine largeur, deux moitiés, grande flèche qui glisse au survol */
+/* Cartes de résultat de l'équipe : place à gauche, visage, nom, jauge de position dans le peloton */
+.a-mc {
+  display: grid; grid-template-columns: 76px 56px minmax(0, 1fr) auto; align-items: center; gap: 0 16px; min-height: 92px;
+  background: var(--a-bg-200); border: 0; border-radius: var(--a-radius); overflow: hidden; padding-right: 18px;
+  text-decoration: none !important; color: var(--a-ink) !important; transition: background .15s ease;
+}
+a.a-mc:hover { background: var(--a-bg-300); }
+.a-mc__place { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: var(--a-bg-000); border-right: 1px solid var(--a-line); }
+.a-mc.is-podium .a-mc__place { background: var(--a-gold-wash); }
+.a-mc__num { font-size: 30px; font-weight: 800; font-style: italic; line-height: 1; letter-spacing: -0.02em; }
+.a-mc__of { font-size: 12px; font-weight: 600; color: var(--a-ink-muted); letter-spacing: .02em; }
+.a-mc img, .a-mc .a-rider__ini { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--a-bg-400); font-size: 20px; filter: none !important; }
+.a-mc__body { display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 0; }
+.a-mc__name { font-size: 17px; font-weight: 700; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-mc__meta { font-size: 13px; color: var(--a-ink-muted); }
+.a-mc__bar { display: block; height: 4px; border-radius: 2px; background: var(--a-bg-400); overflow: hidden; max-width: 220px; }
+.a-mc__bar i { display: block; height: 100%; background: var(--a-teal); border-radius: 2px; }
+.a-mc.is-podium-1 .a-mc__bar i { background: var(--a-gold); } .a-mc.is-podium-2 .a-mc__bar i { background: var(--a-silver); } .a-mc.is-podium-3 .a-mc__bar i { background: var(--a-bronze); }
+.a-mc__go { font-size: 20px; color: var(--a-ink-muted); transition: transform .15s ease, color .15s ease; }
+a.a-mc:hover .a-mc__go { color: var(--a-ink); transform: translateX(4px); }
+.a-mc__place .velo-rank--1, .a-mc__place .velo-rank--2, .a-mc__place .velo-rank--3 {
+  display: inline-flex; align-items: flex-end; justify-content: center; min-width: 38px; height: 40px; padding: 0 6px 4px; box-sizing: border-box;
+  background: #f4f2ec; color: #1a1a1a !important; font-size: 22px !important; font-weight: 800; line-height: 1;
+  border: 0 !important; border-top: 8px solid var(--a-gold) !important; border-radius: 3px;
+}
+.a-mc__place .velo-rank--2 { border-top-color: var(--a-silver) !important; }
+.a-mc__place .velo-rank--3 { border-top-color: var(--a-bronze) !important; }
+.a-mc__place sup { display: none; }
+@media (max-width: 767px) {
+  .a-mc { grid-template-columns: 64px 44px minmax(0, 1fr) auto; gap: 0 12px; min-height: 80px; padding-right: 12px; }
+  .a-mc img, .a-mc .a-rider__ini { width: 44px; height: 44px; font-size: 16px; }
+  .a-mc__num { font-size: 26px; }
+  .a-mc__name { font-size: 16px; }
+}
+
 .a-race-nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--a-bg-000); border-top: 1px solid var(--a-line); margin-top: 24px; }
 .a-race-nav__link { display: flex; align-items: center; gap: 24px; min-width: 0; padding: 36px var(--a-margin); text-decoration: none !important; color: var(--a-ink) !important; transition: background .2s ease; }
 .a-race-nav__link--next { justify-content: flex-end; text-align: right; border-left: 1px solid var(--a-line); }
@@ -466,9 +494,6 @@ a { color: inherit; }
   .a-hide-m { display: none; }
 }
 @media (max-width: 767px) {
-  .a-mc { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
-  .a-mc img, .a-mc .a-rider__ini { width: 56px; height: 56px; font-size: 20px; }
-  .a-mc__pos { font-size: 24px; }
   .a-scratch th:nth-child(n+3), .a-scratch td:nth-child(n+3) { display: none; }
 }
 

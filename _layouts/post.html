@@ -269,14 +269,27 @@ document.addEventListener('DOMContentLoaded', function () {
     var html = '';
     groups.forEach(function (g) {
       html += '<div class="a-team-group"><div class="a-team-group__head"><b>' + esc(g.title) + '</b><span class="a-label">' + esc(g.count) + '</span></div><div class="a-team-cards">';
+      var field = parseInt(g.count, 10);
       g.items.forEach(function (it) {
         var cls = 'a-mc';
-        if (it.num >= 1 && it.num <= 3) cls += ' is-podium-' + it.num; else if (it.num === best) cls += ' is-best';
+        if (it.num >= 1 && it.num <= 3) cls += ' is-podium is-podium-' + it.num;
         var ini = it.name.split(' ').map(function (w) { return w.charAt(0); }).slice(0, 2).join('');
         var img = it.img ? '<img src="' + it.img + '" alt="" loading="lazy">' : '<span class="a-rider__ini" aria-hidden="true">' + esc(ini) + '</span>';
-        var pos = isNaN(it.num) ? '<span class="a-ab">' + esc(it.res) + '</span>' : rankHtml(it.num);
+        var hasPlace = !isNaN(it.num);
+        var place = hasPlace ? (it.num <= 3 ? rankHtml(it.num) : '<b class="a-mc__num">' + it.num + '</b>') : '<span class="a-ab">' + esc(it.res) + '</span>';
+        var of = hasPlace && field ? '<span class="a-mc__of">sur ' + field + '</span>' : '';
+        var meta = '';
+        if (hasPlace && field > 1) {
+          var pct = Math.max(1, Math.round(it.num / field * 100));
+          var beat = Math.round((field - it.num) / (field - 1) * 100);
+          meta = '<span class="a-mc__meta">Top ' + pct + ' %</span><span class="a-mc__bar" aria-hidden="true"><i style="width:' + beat + '%"></i></span>';
+        } else if (!hasPlace) {
+          meta = '<span class="a-mc__meta">Non classé</span>';
+        }
         var tag = it.url ? 'a href="' + it.url + '"' : 'div';
-        html += '<' + tag + ' class="' + cls + '">' + img + '<div><div class="a-mc__name">' + esc(it.name) + '</div><p class="a-mc__sub">' + esc(g.title) + '</p></div><div class="a-mc__pos">' + pos + '</div></' + (it.url ? 'a' : 'div') + '>';
+        html += '<' + tag + ' class="' + cls + '"><span class="a-mc__place">' + place + of + '</span>' + img +
+          '<span class="a-mc__body"><span class="a-mc__name">' + esc(it.name) + '</span>' + meta + '</span>' +
+          (it.url ? '<span class="a-mc__go" aria-hidden="true">→</span>' : '') + '</' + (it.url ? 'a' : 'div') + '>';
       });
       html += '</div></div>';
     });
