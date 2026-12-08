@@ -487,7 +487,7 @@ a.a-mc:hover .a-mc__go { color: var(--a-ink); transform: translateX(4px); }
 .a-bib2__name a { color: #1a1a1a !important; text-decoration: none; }
 .a-bib2__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .a-bib2__place { display: flex; align-items: center; gap: 6px; flex: none; }
-.a-bib2__share { position: absolute; top: 22px; right: 14px; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: #6b6b6b; cursor: pointer; }
+.a-bib2__share { position: absolute; top: 18px; right: 10px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: transparent; color: #6b6b6b; cursor: pointer; }
 .a-bib2__share:hover, .a-bib2__share:focus-visible { background: #e4e1d8; color: #1a1a1a; }
 @media (max-width: 767px) { .a-bib2__body { padding: 18px 56px 12px 18px; min-height: 88px; } .a-bib2__name { font-size: 16px; } .a-bib2__num { font-size: 54px; } .a-bib2__team { font-size: 14px; } }
 .a-bib2__band { display: flex; justify-content: flex-end; align-items: center; min-height: 36px; padding: 0 14px; background: linear-gradient(60deg, #ade8ea 0 19%, #83b1c0 19% 24%, #233647 24% 29%, #232a35 29% 33%, #233647 33% 37%, #427b73 37% 41%, #98cfb4 41% 45%, #a8f5a2 45% 100%); }
@@ -699,3 +699,27 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
   .velo-challenge-podium { display: flex !important; flex-direction: column; }
   .velo-podium-card--first { order: 1; } .velo-podium-card--second { order: 2; } .velo-podium-card--third { order: 3; }
 }
+
+/* ===== Zones de clic (cibles de 44 px minimum) ===== */
+/* Lignes de tableau : le lien du nom couvre toute la ligne (palmarès, scratch d'une course) */
+.velo-race-table__row, .velo-post__content table tbody tr { position: relative; }
+.velo-race-table__name a::after, .velo-post__content table tbody tr a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.velo-race-table__row { cursor: pointer; }
+.velo-race-table__name a:focus-visible { outline: none !important; }
+.velo-race-table__row:focus-within { outline: 2px solid var(--a-ink); outline-offset: -2px; }
+/* Dossards de la page course : le nom couvre tout le dossard, le bouton de partage reste au-dessus */
+.a-bib2 .a-bib2__name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.a-bib2 .a-bib2__share { z-index: 2; }
+.a-bib2:focus-within { outline: 2px solid var(--a-ink); outline-offset: 2px; }
+/* Fil d'Ariane : zone de clic agrandie sans changer la mise en page */
+.a-crumb a { display: inline-block; padding: 12px 0; margin: -12px 0; }
+/* Carrousel de l'en-tête course : points et pause à 44 px (le point visible reste petit) */
+.a-hero-carousel__dots { gap: 0 !important; }
+.a-hero-carousel__dots button { width: 44px !important; height: 44px !important; }
+.a-hero-carousel__dots button::after { left: 17px !important; top: 17px !important; }
+.a-hero-carousel__pause { min-width: 44px !important; height: 44px !important; font-size: 12px !important; }
+/* Logo du menu, partenaires, liens du pied de page */
+.velo-nav__logo { display: inline-flex !important; align-items: center; min-height: 44px; }
+.velo-home-partners__item { display: inline-flex !important; align-items: center; min-height: 44px; }
+/* Dates des tableaux : 13 px au lieu de 11 */
+.velo-blog-table__date, .velo-race-table__date, .a-date-full { font-size: 13px !important; }
