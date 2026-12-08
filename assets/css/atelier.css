@@ -959,3 +959,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 @media (min-width: 768px) {
   .a-home-hero { min-height: calc(clamp(320px, 60vw, 900px) / 1.5 * 0.85 + 14px + clamp(56px, 11.5vw, 170px) * 0.8 + clamp(28px, 3.5vw, 52px)) !important; }
 }
+@media (max-width: 767px) {
+  .a-home-hero .a-studio__stage { height: calc(100vw / 1.5 * 0.85 + 132px) !important; }
+}
