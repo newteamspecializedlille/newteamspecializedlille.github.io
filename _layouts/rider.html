@@ -86,7 +86,7 @@ layout: default
     <div class="a-studio__stage">
       <p class="a-studio__watermark" aria-hidden="true">{{ surname }}</p>
       {%- if page.image -%}
-      <div class="a-studio__figure">
+      <div class="a-studio__figure{% if page.image contains 'specialized.' %} is-default{% endif %}">
         <img src="{{ page.image | replace: ".png", ".webp" | relative_url }}" alt="{{ page.title }}">
       </div>
       {%- endif -%}
