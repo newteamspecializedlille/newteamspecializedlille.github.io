@@ -69,13 +69,25 @@ layout: default
   <div class="a-wrap">
     <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
       <h2 class="a-h2" style="font-size: clamp(36px, 4vw, 56px); font-weight: 800; font-style: italic; letter-spacing: -0.03em">L'ÉQUIPE</h2>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap" role="group" aria-label="Filtrer par discipline">
-        <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Tous ({{ coureurs_count }})</button>
-        <button type="button" class="a-pill" data-filter="route" aria-pressed="false">Route</button>
-        <button type="button" class="a-pill" data-filter="cx" aria-pressed="false">Cyclo-cross</button>
-        <button type="button" class="a-pill" data-filter="vtt" aria-pressed="false">VTT</button>
+      {%- assign roster_cats = site.coureurs | map: "category" | compact | uniq | sort -%}
+      <div class="a-filters">
+        <div class="a-filters__row" role="group" aria-label="Filtrer par discipline" data-group="disc">
+          <span class="a-label">Discipline</span>
+          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="a-pill" data-filter="route" aria-pressed="false">Route</button>
+          <button type="button" class="a-pill" data-filter="cx" aria-pressed="false">Cyclo-cross</button>
+          <button type="button" class="a-pill" data-filter="vtt" aria-pressed="false">VTT</button>
+        </div>
+        <div class="a-filters__row" role="group" aria-label="Filtrer par catégorie" data-group="cat">
+          <span class="a-label">Catégorie</span>
+          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes</button>
+          {%- for _c in roster_cats -%}
+          <button type="button" class="a-pill" data-filter="{{ _c | slugify }}" aria-pressed="false">{{ _c }}</button>
+          {%- endfor -%}
+        </div>
       </div>
     </div>
+    <p class="a-muted" id="a-roster-count" style="margin: 24px 0 0; font-size: 15px" aria-live="polite">{{ coureurs_count }} coureurs</p>
     <div class="a-roster" id="a-roster">
       {%- for coureur in site.coureurs -%}
         {%- assign _sp = coureur.sports | default: "" -%}
@@ -85,7 +97,7 @@ layout: default
         {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- endif -%}
         {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- endif -%}
         {%- assign _np = coureur.name | split: " " -%}
-        <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}">
+        <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}" data-cat="{{ coureur.category | slugify }}">
           {%- if coureur.image -%}
             {%- assign fun_src = coureur.image | replace: "nobg", "fun" -%}
             {%- assign _is_default = false -%}{%- if coureur.image contains "specialized.webp" -%}{%- assign _is_default = true -%}{%- endif -%}
@@ -133,13 +145,27 @@ layout: default
 
 <script>
 (function () {
-  var pills = document.querySelectorAll('#roster .a-pill');
   var cards = document.querySelectorAll('#a-roster .a-rider');
-  pills.forEach(function (pill) {
-    pill.addEventListener('click', function () {
-      var f = pill.dataset.filter;
-      pills.forEach(function (p) { var on = p === pill; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      cards.forEach(function (c) { c.hidden = !(f === 'all' || (' ' + c.dataset.discs + ' ').indexOf(' ' + f + ' ') >= 0); });
+  var count = document.getElementById('a-roster-count');
+  var state = { disc: 'all', cat: 'all' };
+  function apply() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var okDisc = state.disc === 'all' || (' ' + c.dataset.discs + ' ').indexOf(' ' + state.disc + ' ') >= 0;
+      var okCat = state.cat === 'all' || c.dataset.cat === state.cat;
+      c.hidden = !(okDisc && okCat);
+      if (!c.hidden) n++;
+    });
+    count.textContent = n === 0 ? 'Aucun coureur pour ces filtres' : n + ' coureur' + (n > 1 ? 's' : '');
+  }
+  document.querySelectorAll('#roster .a-filters__row').forEach(function (row) {
+    var pills = row.querySelectorAll('.a-pill');
+    pills.forEach(function (pill) {
+      pill.addEventListener('click', function () {
+        state[row.dataset.group] = pill.dataset.filter;
+        pills.forEach(function (p) { var on = p === pill; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        apply();
+      });
     });
   });
 })();
