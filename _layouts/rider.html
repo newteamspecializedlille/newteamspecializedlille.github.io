@@ -134,7 +134,7 @@ layout: default
       {%- if team_people.road.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
       {%- if team_people.cx.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
       {%- if team_people.vtt.size > 0 -%}{%- assign _nd = _nd | plus: 1 -%}{%- endif -%}
-      {%- if _nd > 1 -%}
+      {%- if _nd > 0 -%}
       {%- assign _slug = page.url | split: '/' | last -%}
       <div class="velo-disc-filters" id="velo-disc-filters" role="group" aria-label="Filtrer par discipline">
         <button type="button" class="velo-disc-filter is-active" data-filter="all" data-track="filter_rider_results" data-track-discipline="all" data-track-rider="{{ _slug }}">Tous</button>

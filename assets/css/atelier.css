@@ -248,6 +248,15 @@ a { color: inherit; }
   .velo-disc-filters { width: auto !important; }
   .velo-disc-filter { flex: none !important; padding: 0 !important; }
   .velo-race-table th, .velo-race-table td { padding-left: 6px !important; padding-right: 6px !important; }
+  /* Colonne discipline remplacée par un trait de couleur à gauche de la ligne */
+  .velo-race-table th:nth-child(3), .velo-race-table td.velo-race-table__disc { display: none !important; }
+  .velo-race-table th, .velo-race-table td { text-align: left !important; }
+  .velo-race-table th:last-child, .velo-race-table td.velo-race-table__result { text-align: right !important; }
+  .velo-race-table__row td:first-child { box-shadow: inset 3px 0 0 var(--a-sky); padding-left: 12px !important; }
+  .velo-race-table__row[data-disc="cx"] td:first-child { box-shadow: inset 3px 0 0 var(--a-red); }
+  .velo-race-table__row[data-disc="vtt"] td:first-child { box-shadow: inset 3px 0 0 var(--a-teal); }
+  .velo-race-table-wrap { overflow-x: visible !important; }
+  .velo-race-table { table-layout: auto; width: 100% !important; min-width: 0 !important; }
 }
 /* Blocs d'année repliables (palmarès) */
 .velo-accordion__year { border-bottom: 1px solid var(--a-line) !important; background: transparent !important; }
