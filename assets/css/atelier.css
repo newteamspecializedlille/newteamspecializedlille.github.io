@@ -630,3 +630,20 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
 /* Accessibilité : focus visible, animations réduites */
 :focus-visible { outline: 2px solid var(--a-ink) !important; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+
+
+/* ===== Menu : bande du maillot sur toute la barre (remplace le liseré sous le menu) ===== */
+:root { --a-stripe-h: 0px; }
+.a-stripe { display: none !important; }
+.velo-nav {
+  background: linear-gradient(60deg, #ade8ea 0 30%, #83b1c0 30% 34%, #233647 34% 38%, #232a35 38% 41%, #233647 41% 44%, #427b73 44% 47%, #98cfb4 47% 50%, #a8f5a2 50% 100%) !important;
+  border-bottom: 0 !important; box-shadow: 0 1px 0 rgba(0,0,0,.25) !important;
+}
+.velo-nav__logo { color: #111 !important; transition: color .15s ease; }
+.velo-nav__logo:hover, .velo-nav__logo:focus-visible { color: var(--a-red) !important; }
+.velo-nav__links a, .velo-nav__dropdown-trigger { color: #111 !important; font-weight: 600 !important; }
+.velo-nav__links a.active, .velo-nav__links a[aria-current="page"], .velo-nav__links a:hover { color: #111 !important; box-shadow: inset 0 -3px 0 var(--a-red) !important; }
+.velo-nav__burger span { background: #111 !important; }
+@media (max-width: 767px) {
+  .velo-nav { background: linear-gradient(60deg, #ade8ea 0 66%, #83b1c0 66% 68%, #233647 68% 70%, #232a35 70% 72%, #233647 72% 74%, #427b73 74% 76%, #98cfb4 76% 78%, #a8f5a2 78% 100%) !important; }
+}

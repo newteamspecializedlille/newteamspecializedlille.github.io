@@ -9,8 +9,21 @@
     {% for nav in navigation %}
       {% unless nav.parent == 1 %}
         {% assign nav_url = nav.url | relative_url %}
+        {%- comment -%} Rubrique active : accueil = page d'accueil seule ; sinon l'adresse de la page commence par celle de la rubrique.
+             « Résultats » couvre aussi les pages course (/resultats/) et les pages par discipline (/categories/). {%- endcomment -%}
+        {%- assign _base = nav_url | append: "/" | replace: "//", "/" -%}
+        {%- assign _len = _base | size -%}
+        {%- assign _head = page_url | slice: 0, _len -%}
+        {%- assign _on = false -%}
+        {%- if _base == "/" -%}
+          {%- if page_url == "/" or page_url == "/index.html" -%}{%- assign _on = true -%}{%- endif -%}
+        {%- elsif _head == _base -%}{%- assign _on = true -%}
+        {%- elsif _base == "/blog/" -%}
+          {%- assign _r = page_url | slice: 0, 11 -%}{%- assign _c = page_url | slice: 0, 12 -%}
+          {%- if _r == "/resultats/" or _c == "/categories/" -%}{%- assign _on = true -%}{%- endif -%}
+        {%- endif -%}
         <li>
-          <a href="{{ nav_url }}" {% if page_url == nav_url %}class="active" aria-current="page"{% endif %}>
+          <a href="{{ nav_url }}" {% if _on %}class="active" aria-current="page"{% endif %}>
             {{ nav.title }}
           </a>
         </li>
