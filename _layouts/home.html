@@ -36,11 +36,12 @@ layout: default
     {%- assign title_parts = post.title | split: " - " -%}
     {%- assign race_raw = title_parts[1] -%}
     {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
-    {%- assign _best = 9999 -%}{%- assign _best_name = "" -%}
+    {%- assign _best = 9999 -%}{%- assign _best_name = "" -%}{%- assign _status = "" -%}
     {%- assign _lis = post.content | split: "<li>" -%}
     {%- for _li in _lis offset: 1 -%}
       {%- assign _numstr = _li | split: " : " | last | split: "<" | first | strip -%}
       {%- assign _num = _numstr | plus: 0 -%}
+      {%- if _num == 0 and _status == "" and _numstr != "" -%}{%- assign _status = _numstr | upcase -%}{%- endif -%}
       {%- if _num > 0 and _num < _best -%}
         {%- assign _best = _num -%}
         {%- assign _best_name = _li | split: '">' | slice: 1 | first | split: "</a>" | first | strip -%}
@@ -57,7 +58,7 @@ layout: default
         <span class="a-race-card__pos">{% if _best == 1 %}<span class="velo-rank">1<sup>er</sup></span>{% elsif _best <= 3 %}<span class="velo-rank velo-rank--{{ _best }}">{{ _best }}<sup>e</sup></span>{% else %}{{ _best }}<sup>e</sup>{% endif %}</span>
         {%- if _best == 1 and _best_name != "" -%}<span class="a-race-card__winner" style="font-size: 13px; font-weight: 700">{{ _best_name }}</span>{%- endif -%}
       {%- else -%}
-        <span class="a-race-card__nc a-muted" style="font-size: 14px">non classé</span>
+        {%- if _status != "" -%}<span class="a-race-card__nc a-ab">{{ _status }}</span>{%- else -%}<span class="a-race-card__nc a-muted" style="font-size: 14px">non classé</span>{%- endif -%}
       {%- endif -%}
     </a>
   {%- endfor -%}
