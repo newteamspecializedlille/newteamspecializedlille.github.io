@@ -299,34 +299,36 @@ document.addEventListener('DOMContentLoaded', function () {
       var W = 1080, H = 1080, c = document.createElement('canvas'); c.width = W; c.height = H;
       var x = c.getContext('2d');
       x.fillStyle = '#111111'; x.fillRect(0, 0, W, H);
-      var g0 = x.createRadialGradient(W / 2, H * .62, 40, W / 2, H * .62, 700); g0.addColorStop(0, '#3b3b3b'); g0.addColorStop(1, '#111111');
+      var g0 = x.createRadialGradient(W / 2, H * .55, 40, W / 2, H * .55, 700); g0.addColorStop(0, '#3b3b3b'); g0.addColorStop(1, '#111111');
       x.fillStyle = g0; x.fillRect(0, 0, W, H);
-      x.fillStyle = '#f8f8f8'; x.textAlign = 'center';
-      x.font = 'italic 800 84px Barlow, Arial, sans-serif'; x.fillText(RACE.toUpperCase(), W / 2, 190);
-      x.fillStyle = '#a3a3a3'; x.font = '700 30px Barlow, Arial, sans-serif'; x.fillText((DATE + ' · ' + d.cat).toUpperCase(), W / 2, 245);
-      var bx = 90, by = 320, bw = 900, bh = 600, band = 110;
+      var bw = 900, bh = 600, band = 110, top = 130, bx = (W - bw) / 2, by = (H - bh) / 2, by2 = by + bh - band;
       x.save(); x.shadowColor = 'rgba(0,0,0,.5)'; x.shadowBlur = 40; x.shadowOffsetY = 16;
       roundRect(x, bx, by, bw, bh, 14); x.fillStyle = '#f4f2ec'; x.fill(); x.restore();
       x.save(); roundRect(x, bx, by, bw, bh, 14); x.clip();
-      var by2 = by + bh - band;
-      x.save(); x.translate(bx, by2); x.transform(1, 0, -Math.tan(Math.PI / 6) * band / band, 1, 0, 0);
+      x.fillStyle = '#111111'; x.fillRect(bx, by, bw, top);
+      x.save(); x.translate(bx, by2); x.transform(1, 0, -Math.tan(Math.PI / 6), 1, 0, 0);
       JERSEY.forEach(function (s) { x.fillStyle = s[0]; x.fillRect(s[1] * (bw + band), 0, (s[2] - s[1]) * (bw + band) + 1, band); });
       x.restore(); x.restore();
-      [[bx + 26, by + 26], [bx + bw - 26, by + 26]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 10, 0, Math.PI * 2); x.fillStyle = '#111'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#888'; x.stroke(); });
-      x.save(); roundRect(x, bx, by, bw, bh, 14); x.clip(); x.fillStyle = '#111111'; x.fillRect(bx, by, bw, 130); x.restore();
       [[bx + 26, by + 26], [bx + bw - 26, by + 26]].forEach(function (p) { x.beginPath(); x.arc(p[0], p[1], 10, 0, Math.PI * 2); x.fillStyle = '#f4f2ec'; x.fill(); x.lineWidth = 4; x.strokeStyle = '#888'; x.stroke(); });
+      x.textBaseline = 'alphabetic';
       x.textAlign = 'center'; x.fillStyle = '#f8f8f8'; x.font = '800 56px Barlow, Arial, sans-serif';
-      x.fillText(d.name, bx + bw / 2, by + 86);
-      var num = d.place, isNum = /^\d+$/.test(num);
+      var nm = x.measureText(d.name); x.fillText(d.name, bx + bw / 2, by + top / 2 + (nm.actualBoundingBoxAscent - nm.actualBoundingBoxDescent) / 2);
+      /* Place : centrée en hauteur dans la zone blanche (entre le bandeau noir et la bande du maillot) */
+      var num = d.place, isNum = /^\d+$/.test(num), midY = (by + top + by2) / 2;
       x.fillStyle = isNum && MEDAL[num] ? MEDAL[num] : '#1a1a1a';
-      x.font = 'italic 800 ' + (isNum ? 300 : 160) + 'px Barlow, Arial, sans-serif'; x.textAlign = 'center';
-      var nx = bx + bw / 2 - 40; x.fillText(num, nx, by2 - 50);
+      x.font = 'italic 800 ' + (isNum ? 290 : 150) + 'px Barlow, Arial, sans-serif'; x.textAlign = 'left';
+      var m = x.measureText(num), asc = m.actualBoundingBoxAscent, desc = m.actualBoundingBoxDescent;
+      var base = midY + (asc - desc) / 2;
+      var sideW = 0; var sx;
+      if (isNum) { x.font = '700 44px Barlow, Arial, sans-serif'; sideW = Math.max(x.measureText(num === '1' ? 'er' : 'e').width, d.field ? x.measureText('/' + d.field).width : 0) + 18; x.font = 'italic 800 290px Barlow, Arial, sans-serif'; }
+      var total = m.width + sideW, nx = bx + (bw - total) / 2;
+      x.fillText(num, nx, base);
       if (isNum) {
-        var tw = x.measureText(num).width; x.textAlign = 'left'; x.fillStyle = '#555'; x.font = '700 44px Barlow, Arial, sans-serif';
-        x.fillText(num === '1' ? 'er' : 'e', nx + tw / 2 + 16, by2 - 200); if (d.field) x.fillText('/' + d.field, nx + tw / 2 + 16, by2 - 140);
+        sx = nx + m.width + 18; x.fillStyle = '#555'; x.font = '700 44px Barlow, Arial, sans-serif';
+        x.fillText(num === '1' ? 'er' : 'e', sx, base - asc + 44);
+        if (d.field) x.fillText('/' + d.field, sx, base - asc + 104);
       }
-      x.font = '800 30px Barlow, Arial, sans-serif'; x.textBaseline = 'middle';
-      function tag(txt, tx, align) { var w = x.measureText(txt).width + 36; var X = align === 'right' ? tx - w : tx; roundRect(x, X, by2 + band / 2 - 30, w, 60, 6); x.fillStyle = 'rgba(244,242,236,.94)'; x.fill(); x.fillStyle = '#E8002D'; x.textAlign = 'left'; x.fillText(txt, X + 16, by2 + band / 2 + 3); }
+      x.textBaseline = 'middle';
       x.font = 'italic 800 36px Barlow, Arial, sans-serif'; x.textAlign = 'right'; x.fillStyle = '#E8002D'; x.fillText('TEAM SPECIALIZED LILLE', bx + bw - 34, by2 + band / 2 + 3);
       return c;
     }
