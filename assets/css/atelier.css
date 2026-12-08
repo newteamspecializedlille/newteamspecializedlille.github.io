@@ -83,7 +83,7 @@ a { color: inherit; }
   padding: 12px 0 !important;
   border-bottom: 0 !important;
 }
-.velo-nav__links a.active, .velo-nav__links a[aria-current="page"] { box-shadow: inset 0 -3px 0 var(--a-red); }
+.velo-nav__links a.active, .velo-nav__links a[aria-current="page"], .velo-nav__links a:hover { box-shadow: inset 0 -3px 0 var(--a-red); color: var(--a-ink) !important; border-bottom-color: transparent !important; }
 .velo-nav__burger { min-width: var(--a-target); min-height: var(--a-target); border: 1px solid var(--a-line) !important; border-radius: var(--a-radius); }
 .velo-nav__burger span { background: var(--a-ink) !important; }
 .velo-mobile-menu { background: var(--a-bg-000) !important; }
@@ -251,6 +251,8 @@ a { color: inherit; }
 .a-race-card { flex: 1 0 180px; display: flex; flex-direction: column; gap: 6px; padding: 20px; border-right: 1px solid #333; text-decoration: none !important; color: var(--a-ink) !important; min-width: 170px; }
 .a-race-card b.a-race-card__name { font-size: 17px; line-height: 1.15; }
 .a-race-card .a-race-card__pos { font-size: 34px; font-weight: 700; line-height: 1; }
+.a-race-card__pos .velo-rank { font-size: inherit !important; border: 0 !important; }
+.a-race-card__pos sup { font-size: .5em !important; text-transform: none !important; letter-spacing: 0 !important; }
 .a-race-card.is-win { background: var(--a-teal); color: #000 !important; }
 .a-race-card.is-win .a-label, .a-race-card.is-win .velo-rank { color: #000 !important; }
 .a-race-card--all { justify-content: center; align-items: center; flex: 0 0 200px; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
@@ -259,6 +261,17 @@ a { color: inherit; }
 .a-filters__row { display: flex; gap: 8px; flex: none; }
 .a-filters .a-pill { min-height: 40px !important; padding: 0 16px !important; font-size: 15px !important; }
 .a-filters__sep { flex: none; width: 1px; height: 28px; background: var(--a-line); margin: 0 8px; }
+.a-filters-m { display: none; }
+@media (max-width: 767px) {
+  .a-filters { display: none; }
+  .a-filters-m { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .a-filters-m label { display: flex; flex-direction: column; gap: 6px; }
+  .a-filters-m select {
+    min-height: var(--a-target); padding: 0 36px 0 14px; border-radius: var(--a-radius); border: 1px solid var(--a-line);
+    background: var(--a-bg-400) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f8f8f8' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
+    color: var(--a-ink); font: 500 16px var(--a-font); -webkit-appearance: none; appearance: none;
+  }
+}
 .a-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); gap: 12px; margin-top: 32px; }
 .a-rider { display: block; text-decoration: none !important; color: var(--a-ink) !important; border: 1px solid #333; background: var(--a-bg-000); }
 .a-rider img, .a-rider__ini { width: 100%; height: 260px; object-fit: cover; object-position: top; display: block; background: #1a1a1a; }
@@ -281,6 +294,20 @@ a { color: inherit; }
   .a-home-hero .a-studio__watermark { font-size: 56px; top: 40px; white-space: normal; }
   .a-home-hero__bar { position: relative; background: var(--a-bg-000); padding: 20px 16px 28px; flex-direction: column; align-items: stretch; }
   .a-rider img, .a-rider__ini { height: 200px; }
+}
+
+@media (max-width: 767px) {
+  .a-race-strip { flex-direction: column; overflow: visible; }
+  .a-race-card {
+    flex: none; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; row-gap: 2px;
+    align-items: center; padding: 14px 16px; border-right: 0; border-bottom: 1px solid #333;
+  }
+  .a-race-card > .a-label { grid-column: 1; grid-row: 1; }
+  .a-race-card .a-race-card__name { grid-column: 1; grid-row: 2; font-size: 16px; }
+  .a-race-card .a-race-card__pos, .a-race-card .a-race-card__nc { grid-column: 2; grid-row: 1 / span 2; font-size: 26px; text-align: right; }
+  .a-race-card .a-race-card__nc { font-size: 13px !important; }
+  .a-race-card .a-race-card__winner { grid-column: 1; grid-row: 3; }
+  .a-race-card--all { display: flex; flex: none; min-height: var(--a-target); justify-content: center; border-bottom: 0; }
 }
 
 /* ---------- Fiche coureur ---------- */
@@ -406,9 +433,17 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
 /* ---------- Partenaires et pied de page ---------- */
 .velo-home-partners { background: var(--a-bg-000) !important; border-top: 1px solid var(--a-line) !important; border-bottom: 0 !important; }
 .velo-home-partners__item { color: var(--a-ink-muted) !important; font-family: var(--a-font) !important; }
-.velo-footer { background: var(--a-bg-000) !important; border-top: 1px solid var(--a-line) !important; color: var(--a-ink-muted) !important; font-family: var(--a-font) !important; }
+.velo-footer { background: var(--a-bg-000) !important; border-top: 1px solid var(--a-line) !important; color: var(--a-ink-muted) !important; font-family: var(--a-font) !important; padding: 40px var(--a-margin) !important; gap: 16px 32px !important; align-items: center; }
 .velo-footer__logo { font-family: var(--a-font) !important; font-style: italic; font-weight: 800 !important; font-size: 18px !important; color: var(--a-ink) !important; text-transform: uppercase; }
-.velo-footer__links a { color: var(--a-ink-muted) !important; min-height: var(--a-target); display: inline-flex; align-items: center; }
+.velo-footer__copy { margin: 0; font-size: 13px !important; letter-spacing: .04em !important; text-transform: none !important; color: var(--a-ink-muted) !important; }
+.velo-footer__links { gap: 4px 24px !important; }
+@media (max-width: 767px) {
+  .velo-footer { display: flex !important; flex-direction: column; align-items: flex-start !important; }
+  .velo-footer__copy { text-align: left !important; order: 3; }
+  .velo-footer__links { justify-content: flex-start !important; order: 2; }
+}
+.velo-footer__links a { color: var(--a-ink-muted) !important; min-height: var(--a-target); display: inline-flex; align-items: center; font-size: 14px !important; letter-spacing: .04em !important; text-transform: none !important; text-decoration: none; }
+.velo-footer__links a:hover { color: var(--a-ink) !important; }
 
 /* Accessibilité : focus visible, animations réduites */
 :focus-visible { outline: 2px solid var(--a-ink) !important; outline-offset: 2px; }

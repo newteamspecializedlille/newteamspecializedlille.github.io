@@ -55,9 +55,9 @@ layout: default
       <b class="a-race-card__name">{{ race_name | default: post.title }}</b>
       {%- if _best < 9999 -%}
         <span class="a-race-card__pos">{% if _best == 1 %}<span class="velo-rank">1<sup>er</sup></span>{% elsif _best <= 3 %}<span class="velo-rank velo-rank--{{ _best }}">{{ _best }}<sup>e</sup></span>{% else %}{{ _best }}<sup>e</sup>{% endif %}</span>
-        {%- if _best == 1 and _best_name != "" -%}<span style="font-size: 13px; font-weight: 700">{{ _best_name }}</span>{%- endif -%}
+        {%- if _best == 1 and _best_name != "" -%}<span class="a-race-card__winner" style="font-size: 13px; font-weight: 700">{{ _best_name }}</span>{%- endif -%}
       {%- else -%}
-        <span class="a-muted" style="font-size: 14px">non classé</span>
+        <span class="a-race-card__nc a-muted" style="font-size: 14px">non classé</span>
       {%- endif -%}
     </a>
   {%- endfor -%}
@@ -85,6 +85,19 @@ layout: default
           {%- endfor -%}
         </div>
       </div>
+    </div>
+    <div class="a-filters-m">
+      <label><span class="a-label">Discipline</span>
+        <select data-group="disc">
+          <option value="all">Toutes</option><option value="route">Route</option><option value="cx">Cyclo-cross</option><option value="vtt">VTT</option>
+        </select>
+      </label>
+      <label><span class="a-label">Catégorie</span>
+        <select data-group="cat">
+          <option value="all">Toutes</option>
+          {%- for _c in roster_cats -%}<option value="{{ _c | slugify }}">{{ _c }}</option>{%- endfor -%}
+        </select>
+      </label>
     </div>
     <p class="a-muted" id="a-roster-count" style="margin: 24px 0 0; font-size: 15px" aria-live="polite">{{ coureurs_count }} coureurs</p>
     <div class="a-roster" id="a-roster">
@@ -164,7 +177,19 @@ layout: default
         state[row.dataset.group] = pill.dataset.filter;
         pills.forEach(function (p) { var on = p === pill; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
         apply();
+        var sel = document.querySelector('.a-filters-m select[data-group="' + row.dataset.group + '"]');
+        if (sel) sel.value = pill.dataset.filter;
       });
+    });
+  });
+  document.querySelectorAll('.a-filters-m select').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var g = sel.dataset.group;
+      state[g] = sel.value;
+      document.querySelectorAll('#roster .a-filters__row[data-group="' + g + '"] .a-pill').forEach(function (p) {
+        var on = p.dataset.filter === sel.value; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      apply();
     });
   });
 })();
