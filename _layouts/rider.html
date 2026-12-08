@@ -253,10 +253,22 @@ layout: default
       });
 
       // Hide year sections that become completely empty
-      document.querySelectorAll(".velo-accordion__year").forEach(function(section) {
+      var years = Array.prototype.slice.call(document.querySelectorAll(".velo-accordion__year"));
+      years.forEach(function(section) {
         var visible = section.querySelectorAll(".velo-race-table__row:not([style*='none'])");
         section.style.display = visible.length === 0 ? "none" : "";
       });
+      // Si la saison ouverte est masquée par le filtre, ouvrir la saison visible la plus récente
+      var shown = years.filter(function(y) { return y.style.display !== "none"; });
+      var openShown = shown.some(function(y) { return y.classList.contains("is-open"); });
+      if (!openShown && shown.length) {
+        years.forEach(function(y) {
+          y.classList.remove("is-open");
+          y.querySelector(".velo-accordion__trigger").setAttribute("aria-expanded", "false");
+        });
+        shown[0].classList.add("is-open");
+        shown[0].querySelector(".velo-accordion__trigger").setAttribute("aria-expanded", "true");
+      }
     });
   });
   var FR_NAMES = {
