@@ -982,3 +982,7 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 .a-results-search__count { margin: 0 auto 8px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--a-ink-muted); }
 .a-results-search__empty { padding: 28px 8px !important; color: var(--a-ink-muted); }
 @media (max-width: 767px) { .a-results-search { margin-left: 0; width: 100%; } }
+/* Champ de recherche : contour rouge en permanence, pas de rectangle blanc au clic */
+.a-results-search, .a-results-search:focus-within { border-color: var(--a-red) !important; }
+.a-results-search input, .a-results-search input:focus, .a-results-search input:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
+.a-results-search input::-webkit-search-decoration { -webkit-appearance: none; }
