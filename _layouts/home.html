@@ -67,25 +67,9 @@ layout: default
 <!-- L'équipe -->
 <section class="a-section" id="roster" style="background: var(--a-bg-000)">
   <div class="a-wrap">
-    <div style="display: flex; flex-direction: column; gap: 20px">
+    <div class="a-roster-head">
       <h2 class="a-h2" style="font-size: clamp(36px, 4vw, 56px); font-weight: 800; font-style: italic; letter-spacing: -0.03em">L'ÉQUIPE</h2>
       {%- assign roster_cats = site.coureurs | map: "category" | compact | uniq | sort -%}
-      <div class="a-filters">
-        <div class="a-filters__row" role="group" aria-label="Filtrer par discipline" data-group="disc">
-          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes disciplines</button>
-          <button type="button" class="a-pill" data-filter="route" aria-pressed="false">Route</button>
-          <button type="button" class="a-pill" data-filter="cx" aria-pressed="false">Cyclo-cross</button>
-          <button type="button" class="a-pill" data-filter="vtt" aria-pressed="false">VTT</button>
-        </div>
-        <span class="a-filters__sep" aria-hidden="true"></span>
-        <div class="a-filters__row" role="group" aria-label="Filtrer par catégorie" data-group="cat">
-          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes catégories</button>
-          {%- for _c in roster_cats -%}
-          <button type="button" class="a-pill" data-filter="{{ _c | slugify }}" aria-pressed="false">{{ _c }}</button>
-          {%- endfor -%}
-        </div>
-      </div>
-    </div>
     <div class="a-filters-m">
       <label><span class="a-label">Discipline</span>
         <select data-group="disc">
@@ -98,6 +82,7 @@ layout: default
           {%- for _c in roster_cats -%}<option value="{{ _c | slugify }}">{{ _c }}</option>{%- endfor -%}
         </select>
       </label>
+    </div>
     </div>
     <p class="a-muted" id="a-roster-count" style="margin: 24px 0 0; font-size: 15px" aria-live="polite">{{ coureurs_count }} coureurs</p>
     <div class="a-roster" id="a-roster">
@@ -170,25 +155,10 @@ layout: default
     });
     count.textContent = n === 0 ? 'Aucun coureur pour ces filtres' : n + ' coureur' + (n > 1 ? 's' : '');
   }
-  document.querySelectorAll('#roster .a-filters__row').forEach(function (row) {
-    var pills = row.querySelectorAll('.a-pill');
-    pills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        state[row.dataset.group] = pill.dataset.filter;
-        pills.forEach(function (p) { var on = p === pill; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-        apply();
-        var sel = document.querySelector('.a-filters-m select[data-group="' + row.dataset.group + '"]');
-        if (sel) sel.value = pill.dataset.filter;
-      });
-    });
-  });
   document.querySelectorAll('.a-filters-m select').forEach(function (sel) {
     sel.addEventListener('change', function () {
       var g = sel.dataset.group;
       state[g] = sel.value;
-      document.querySelectorAll('#roster .a-filters__row[data-group="' + g + '"] .a-pill').forEach(function (p) {
-        var on = p.dataset.filter === sel.value; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
       apply();
     });
   });
