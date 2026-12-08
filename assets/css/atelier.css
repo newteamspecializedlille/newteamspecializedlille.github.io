@@ -723,3 +723,10 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
 .velo-home-partners__item { display: inline-flex !important; align-items: center; min-height: 44px; }
 /* Dates des tableaux : 13 px au lieu de 11 */
 .velo-blog-table__date, .velo-race-table__date, .a-date-full { font-size: 13px !important; }
+
+/* Colonne Résultat des tableaux : même taille pour une place, un dossard 1-2-3 et un abandon */
+td .velo-rank, td .a-ab { font-size: 17px !important; line-height: 1 !important; letter-spacing: 0 !important; }
+td .velo-rank:not(.velo-rank--1):not(.velo-rank--2):not(.velo-rank--3) { font-weight: 700 !important; }
+td .velo-rank:not(.velo-rank--1):not(.velo-rank--2):not(.velo-rank--3) sup { font-size: 11px !important; text-transform: none; vertical-align: super; letter-spacing: 0; }
+td .a-ab { letter-spacing: .04em !important; }
+td .velo-race-table__of { font-size: 13px !important; }
