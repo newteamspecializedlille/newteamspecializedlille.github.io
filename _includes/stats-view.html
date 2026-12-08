@@ -39,8 +39,9 @@
           {%- comment -%} Coureur à 0 partout (aucune course, aucun point) : pas de ligne {%- endcomment -%}
           {%- assign _rp = rider.challenge_points | default: 0 -%}
           {%- if rider.races == 0 and _rp == 0 -%}{%- continue -%}{%- endif -%}
-          <tr>
-            {%- assign _np = rider.name | split: " " -%}<th scope="row" class="velo-road-stats__name"><span class="a-name-long">{{ rider.name }}</span><span class="a-name-short" aria-hidden="true">{{ _np[0] }} {{ _np[1] | slice: 0 }}.</span></th>
+          {%- assign _rc = site.coureurs | where: "name", rider.name | first -%}
+          <tr{% if _rc %} class="a-stat-row" data-href="{{ _rc.url | relative_url }}"{% endif %}>
+            {%- assign _np = rider.name | split: " " -%}<th scope="row" class="velo-road-stats__name">{% if _rc %}<a href="{{ _rc.url | relative_url }}">{% endif %}<span class="a-name-long">{{ rider.name }}</span><span class="a-name-short" aria-hidden="true">{{ _np[0] }} {{ _np[1] | slice: 0 }}.</span>{% if _rc %}</a>{% endif %}</th>
             <td>{{ rider.races }}</td>
             {% for count in rider.places %}
               <td{% if count == 0 %} class="is-zero"{% elsif forloop.index <= 3 %} class="is-pod is-pod-{{ forloop.index }}"{% endif %}>{{ count }}</td>

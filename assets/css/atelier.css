@@ -986,3 +986,8 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 .a-results-search, .a-results-search:focus-within { border-color: var(--a-red) !important; }
 .a-results-search input, .a-results-search input:focus, .a-results-search input:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
 .a-results-search input::-webkit-search-decoration { -webkit-appearance: none; }
+
+/* Statistiques : toute la ligne d'un coureur est cliquable */
+tr.a-stat-row { cursor: pointer; }
+tr.a-stat-row .velo-road-stats__name a { color: inherit !important; text-decoration: none; display: inline; }
+tr.a-stat-row:hover .velo-road-stats__name a { color: var(--a-red) !important; }
