@@ -281,7 +281,7 @@ a { color: inherit; }
 .a-mc__pos { font-size: 30px; font-weight: 700; text-align: right; }
 .velo-post__content.is-enhanced .a-src { display: none !important; }
 .a-scratch tbody tr:not(.is-team) { display: none; }
-.a-scratch.is-open tr { display: table-row; }
+.a-scratch.is-open tbody tr:not(.is-team) { display: table-row; }
 .a-scratch tr.is-team td { box-shadow: none; }
 .a-scratch tr.is-team td:first-child { box-shadow: inset 3px 0 0 var(--a-red); font-weight: 700; }
 .velo-post__header, .velo-post__stats-col { display: none !important; }
