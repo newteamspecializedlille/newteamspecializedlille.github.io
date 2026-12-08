@@ -889,3 +889,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* Contenu centré : chiffres dans leur tuile, dossards des leaders dans leur colonne */
 .a-medals { display: flex !important; justify-content: center; }
 .a-teasers--home .a-leaders { align-self: center; margin-left: auto; margin-right: auto; }
+/* Les 3 médailles réparties sur toute la largeur de la tuile ; « x courses » reste aligné sur le bord droit du top 10 */
+.a-medals__inner { display: flex !important; width: 100%; }
+.a-medals__row { justify-content: space-between; }
