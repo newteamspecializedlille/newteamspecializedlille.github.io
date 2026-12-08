@@ -170,3 +170,38 @@ if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)')
   });
 })();
 </script>
+<script>
+/* Cadrage automatique des photos détourées de l'équipe : on mesure la zone non transparente
+   de chaque image (photo normale et photo fun) pour agrandir le coureur sans couper la tête ni les bras. */
+(function () {
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
+  function bbox(img) {
+    if (img._bb) return img._bb;
+    var w = 120, h = Math.round(120 * img.naturalHeight / img.naturalWidth);
+    cv.width = w; cv.height = h; ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+    var d; try { d = ctx.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    var top = h, l = w, r = -1;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      if (d[(y * w + x) * 4 + 3] > 40) { if (y < top) top = y; if (x < l) l = x; if (x > r) r = x; }
+    }
+    if (r < 0) return null;
+    return (img._bb = { t: top / h, l: l / w, r: (r + 1) / w, ratio: img.naturalHeight / img.naturalWidth });
+  }
+  function fit(img) {
+    var box = img.parentElement, W = box.clientWidth, H = box.clientHeight;
+    if (!W || !img.naturalWidth) return;
+    var b = bbox(img); if (!b) return;
+    var D = Math.max(0.7 * W, Math.min(1.6 * W, 0.92 * W / (b.r - b.l)));   // zoom max ×1,6, sans couper les côtés
+    var mt = 0.06 * H - D * b.ratio * b.t;                              // tête à 6 % du haut
+    var ml = W / 2 - D * (b.l + b.r) / 2;                               // coureur centré
+    img.style.setProperty('width', D + 'px', 'important');
+    img.style.setProperty('margin', mt + 'px 0 0 ' + ml + 'px', 'important');
+  }
+  function all() { document.querySelectorAll('.a-rider__media:not(.is-default) > img').forEach(function (img) { if (img.complete && img.naturalWidth) fit(img); }); }
+  document.querySelectorAll('.a-rider__media:not(.is-default) > img').forEach(function (img) {
+    img.addEventListener('load', function () { fit(img); });
+  });
+  all();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 150); });
+})();
+</script>
