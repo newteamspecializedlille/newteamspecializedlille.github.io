@@ -107,9 +107,14 @@ layout: default
           {%- else -%}
             <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
           {%- endif -%}
+          {%- assign _first = _np | shift | join: " " -%}
           <div class="a-rider__meta">
-            <p class="a-label"><span class="a-disc-full">{{ _labels | join: ", " }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
-            <p class="a-rider__name">{{ coureur.name }}</p>
+            <span class="a-rider__last" aria-hidden="true">{{ _np[0] }}</span>
+            <span class="a-rider__info">
+              <span class="a-label"><span class="a-disc-full">{{ _labels | join: ", " }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</span>
+              <span class="a-rider__first" aria-hidden="true">{{ _first }}</span>
+              <span class="a-rider__name">{{ coureur.name }}</span>
+            </span>
           </div>
         </a>
       {%- endfor -%}

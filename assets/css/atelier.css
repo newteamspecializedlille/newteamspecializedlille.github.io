@@ -911,3 +911,20 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* « Toutes les courses → » : en rouge pour se repérer comme lien, fond rouge au survol */
 .a-race-card.a-race-card--all { color: var(--a-red) !important; transition: background-color .15s, color .15s; text-align: center; }
 .a-race-card.a-race-card--all:hover, .a-race-card.a-race-card--all:focus-visible { background: var(--a-red); color: #fff !important; }
+
+/* Home, équipe : carte « plein cadre » — photo sur toute la carte, nom de famille vertical en rouge posé sur la photo,
+   au même niveau que le prénom et les disciplines, sur un dégradé noir en bas */
+.a-rider { position: relative; overflow: hidden; background: radial-gradient(ellipse 90% 70% at 50% 45%, #2e2e2e, #0a0a0a 75%) !important; }
+.a-rider__media { height: 380px !important; background: transparent !important; }
+.a-rider__meta { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; align-items: flex-end; gap: 12px; padding: 90px 16px 16px !important; background: linear-gradient(transparent, rgba(0,0,0,.92) 62%); pointer-events: none; }
+.a-rider__last { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 42px; font-weight: 900; font-style: italic; line-height: .9; letter-spacing: .01em; color: var(--a-red); text-transform: uppercase; white-space: nowrap; max-height: 300px; overflow: hidden; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+.a-rider__info { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-bottom: 2px; }
+.a-rider__first { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.05; }
+.a-rider__info .a-rider__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.a-rider:hover .a-rider__last { color: #ff1a47; }
+@media (max-width: 767px) {
+  .a-rider__media { height: 280px !important; }
+  .a-rider__meta { padding: 70px 10px 12px !important; gap: 8px; }
+  .a-rider__last { font-size: 30px; max-height: 220px; }
+  .a-rider__first { font-size: 16px; }
+}
