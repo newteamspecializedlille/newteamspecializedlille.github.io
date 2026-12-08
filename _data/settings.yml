@@ -6,6 +6,15 @@
 settings:
   skin: "light" # select initial skin option: "light" or "dark"
 
+### Page d'attente « présentation de l'équipe » (/presentation/)
+### date : au format AAAA-MM-JJTHH:MM:SS+01:00 ; vide = « date annoncée bientôt » sans compte à rebours
+teaser:
+  season: "2027"
+  date: ""
+  place: ""
+  title: "Présentation de l'équipe"
+  message: "Nouvelle saison, nouveaux maillots, nouveaux visages. Rendez-vous pour découvrir la Team Specialized Lille 2027."
+
 ### Team Identity
 team:
   name: "TEAM SPECIALIZED LILLE"
