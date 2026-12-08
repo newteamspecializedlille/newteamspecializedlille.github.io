@@ -87,6 +87,10 @@ module Challenges
     end
     riders.sort_by! { |r| [-r["places"].sum, r["name"]] }
     place_counts = (0..9).map { |i| riders.sum { |r| r["places"][i] } }
+    # Nombre de courses distinctes de la saison (une course = discipline + date + nom, toutes catégories confondues)
+    events = members.flat_map do |m|
+      disciplines.flat_map { |d| ((m[d] || {})[season] || []).map { |r| [d, r["date"], r["raceName"].to_s.strip.upcase] } }
+    end.uniq.size
     {
       "year" => season.to_i,
       "kind" => kind == "boue" ? "boue" : "route",
@@ -95,6 +99,7 @@ module Challenges
       "summary" => {
         "riders" => riders.size,
         "races" => riders.sum { |r| r["races"] },
+        "events" => events,
         "top_10_finishes" => place_counts.sum,
         "place_counts" => place_counts,
         "challenge_points" => riders.sum { |r| r["challenge_points"] }

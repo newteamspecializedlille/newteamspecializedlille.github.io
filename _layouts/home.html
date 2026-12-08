@@ -9,10 +9,16 @@ layout: default
 {%- comment -%} Saison route la plus récente (données calculées au build par _plugins/challenges.rb) {%- endcomment -%}
 {%- assign route_stats = nil -%}
 {%- assign route_year = "" -%}
+{%- assign boue_stats = nil -%}
+{%- assign boue_year = "" -%}
 {%- for item in site.data -%}
-  {%- if item[1].kind == "route" and item[1].place_labels and item[1].summary.races > 0 -%}
+  {%- if item[1].place_labels and item[1].summary.races > 0 -%}
     {%- assign y = item[1].year | append: "" -%}
-    {%- if y > route_year -%}{%- assign route_year = y -%}{%- assign route_stats = item[1] -%}{%- endif -%}
+    {%- if item[1].kind == "route" -%}
+      {%- if y > route_year -%}{%- assign route_year = y -%}{%- assign route_stats = item[1] -%}{%- endif -%}
+    {%- elsif item[1].kind == "boue" -%}
+      {%- if y > boue_year -%}{%- assign boue_year = y -%}{%- assign boue_stats = item[1] -%}{%- endif -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
 
@@ -158,16 +164,23 @@ layout: default
     </div>
   </div>
   <div>
-    <p class="a-label">Statistiques{% if route_stats %} · route {{ route_year }}{% endif %}</p>
-    {%- if route_stats -%}
-      {%- assign _pc = route_stats.summary.place_counts -%}
-      {%- assign _pod = _pc[0] | plus: _pc[1] | plus: _pc[2] -%}
-      <div style="display: flex; gap: 40px; flex-wrap: wrap">
-        <div><b class="a-big" style="color: var(--a-gold)">{{ _pc[0] }}</b><p class="a-label">victoires</p></div>
-        <div><b class="a-big">{{ _pod }}</b><p class="a-label">podiums</p></div>
-        <div><b class="a-big" style="color: var(--a-teal)">{{ route_stats.summary.top_10_finishes }}</b><p class="a-label">top 10</p></div>
-      </div>
-    {%- endif -%}
+    {%- for _sk in (1..2) -%}
+      {%- if _sk == 1 -%}{%- assign _st = route_stats -%}{%- assign _sy = route_year -%}{%- assign _sl = "route" -%}{%- assign _sn = "Route" -%}
+      {%- else -%}{%- assign _st = boue_stats -%}{%- assign _sy = boue_year -%}{%- assign _sl = "boue" -%}{%- assign _sn = "Boue · VTT / CX" -%}{%- endif -%}
+      {%- if _st -%}
+        {%- assign _pc = _st.summary.place_counts -%}
+        {%- assign _pod = _pc[0] | plus: _pc[1] | plus: _pc[2] -%}
+        <a class="a-stat-tile" href="/statistiques/?type={{ _sl }}&amp;year={{ _sy }}">
+          <p class="a-label">Statistiques · {{ _sn }} {{ _sy }}</p>
+          <div class="a-stat-tile__nums">
+            <div><b class="a-big">{{ _st.summary.events }}</b><p class="a-label">courses</p></div>
+            <div><b class="a-big" style="color: var(--a-gold)">{{ _pc[0] }}</b><p class="a-label">victoires</p></div>
+            <div><b class="a-big">{{ _pod }}</b><p class="a-label">podiums</p></div>
+            <div><b class="a-big" style="color: var(--a-teal)">{{ _st.summary.top_10_finishes }}</b><p class="a-label">top 10</p></div>
+          </div>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
     <a class="a-btn" href="/statistiques/">Toutes les stats →</a>
   </div>
 </section>
