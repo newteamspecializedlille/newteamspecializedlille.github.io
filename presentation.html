@@ -12,10 +12,10 @@ sitemap: false
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ tz.title }} {{ tz.season }} · Team Specialized Lille</title>
-  <meta name="description" content="{{ tz.message }}">
+  <meta name="description" content="{{ tz.message | newline_to_br | replace: '<br />', ' ' | strip_newlines }}">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="{{ tz.title }} {{ tz.season }} · Team Specialized Lille">
-  <meta property="og:description" content="{{ tz.message }}">
+  <meta property="og:description" content="{{ tz.message | newline_to_br | replace: '<br />', ' ' | strip_newlines }}">
   <meta property="og:image" content="{{ 'assets/imgs/team/team_2026.png' | absolute_url }}">
   <link rel="shortcut icon" href="{{ 'assets/images/favicons/favicon.ico' | relative_url }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -99,7 +99,7 @@ sitemap: false
     <div>
       <p class="lab">Saison {{ tz.season }} · {{ team.disciplines }}</p>
       <h1>{{ tz.title }}</h1>
-      <p class="msg">{{ tz.message }}</p>
+      <p class="msg">{{ tz.message | newline_to_br }}</p>
       {%- if tz.date != "" or tz.place != "" -%}
       <p class="when" id="when">{% if tz.place != "" %}{{ tz.place }}{% endif %}<span id="when-date"></span></p>
       {%- endif -%}
