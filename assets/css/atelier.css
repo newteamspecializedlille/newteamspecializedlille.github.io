@@ -555,11 +555,11 @@ a.a-mc:hover .a-mc__go { color: var(--a-ink); transform: translateX(4px); }
 .a-bib__top { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 10px 28px 8px; background: var(--a-gold); }
 .a-bib--2 .a-bib__top { background: var(--a-silver); } .a-bib--3 .a-bib__top { background: var(--a-bronze); }
 .a-bib__name { font-size: 20px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; line-height: 1.1; text-align: center; }
-.a-bib__event { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.a-bib__event { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 .a-bib__num { text-align: center; font-size: clamp(96px, 11vw, 140px); font-weight: 800; line-height: .95; letter-spacing: -0.04em; padding: 4px 0 10px; color: #1a1a1a; }
 .a-bib__bottom { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 28px; background: var(--a-red); color: #fff; }
 .a-bib__bottom > span:first-child { font-size: 24px; font-weight: 800; font-style: italic; }
-.a-bib__team { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.a-bib__team { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .a-bib__pin { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #111; box-shadow: inset 0 0 0 2px #888; z-index: 2; }
 .a-bib__pin--tl { top: 8px; left: 8px; } .a-bib__pin--tr { top: 8px; right: 8px; }
 .a-bib__pin--bl { bottom: 8px; left: 8px; } .a-bib__pin--br { bottom: 8px; right: 8px; }
@@ -601,6 +601,39 @@ html body table tr:hover td span.velo-rank.velo-rank--2,
 html body table tr:hover td span.velo-rank.velo-rank--3 { color: #1a1a1a !important; background: #f4f2ec !important; border: 0 !important; border-top: 7px solid var(--a-gold) !important; }
 html body table tr:hover td span.velo-rank.velo-rank--2 { border-top-color: var(--a-silver) !important; }
 html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(--a-bronze) !important; }
+
+/* Statistiques : bande de chiffres, tableau compact avec colonne coureur figée */
+.a-stats--page { margin: 8px 0 24px; border-radius: var(--a-radius); }
+.velo-road-stats__summary { display: none !important; }
+.velo-road-stats__note { font-size: 14px !important; color: var(--a-ink-muted) !important; line-height: 1.5; max-width: 760px; }
+.velo-road-stats__table { font-size: 15px !important; }
+.velo-road-stats__table thead th, .velo-road-stats__table td, .velo-road-stats__table tbody th, .velo-road-stats__table tfoot th { padding: 10px 10px !important; white-space: nowrap; text-align: center; }
+.velo-road-stats__table .velo-road-stats__name { position: sticky; left: 0; z-index: 2; text-align: left !important; background: var(--a-bg-100) !important; box-shadow: inset -1px 0 0 var(--a-line); font-size: 15px !important; font-weight: 700 !important; }
+.velo-road-stats__table thead .velo-road-stats__name { z-index: 3; }
+.velo-road-stats__table tbody tr:hover .velo-road-stats__name { background: var(--a-bg-200) !important; }
+.velo-road-stats__table td.is-zero { color: #4a4a4a !important; }
+.velo-road-stats__table td.is-pod-1 { color: var(--a-gold) !important; font-weight: 700; } .velo-road-stats__table td.is-pod-2 { color: var(--a-silver) !important; font-weight: 700; } .velo-road-stats__table td.is-pod-3 { color: var(--a-bronze) !important; font-weight: 700; }
+.velo-road-stats__table td.velo-road-stats__points { font-weight: 800; color: var(--a-ink) !important; }
+.velo-road-stats__table tfoot th, .velo-road-stats__table tfoot td { border-top: 1px solid var(--a-ink) !important; font-weight: 700; }
+.velo-road-stats__sort { font-size: 12px !important; font-weight: 700 !important; letter-spacing: .06em; text-transform: uppercase; color: var(--a-ink-muted) !important; min-height: 40px; }
+.velo-road-stats__short, .a-name-short { display: none; }
+@media (max-width: 767px) {
+  .velo-road-stats__long.has-short, .a-name-long { display: none; }
+  .a-name-short { display: inline; }
+  .velo-road-stats__short { display: inline; }
+  .velo-road-stats__table { font-size: 14px !important; }
+  .velo-road-stats__table thead th, .velo-road-stats__table td, .velo-road-stats__table tbody th, .velo-road-stats__table tfoot th { padding: 9px 7px !important; }
+  .velo-road-stats__table .velo-road-stats__name { font-size: 14px !important; max-width: 128px; overflow: hidden; text-overflow: ellipsis; }
+  .velo-road-stats__table-wrap { margin: 0 calc(var(--a-margin) * -1); padding: 0; }
+}
+
+/* Challenge : règles et mises à jour lisibles, étiquette « Series leader » au style Atelier */
+.velo-challenge-rules__note { font-size: 14px !important; line-height: 1.5 !important; color: var(--a-ink-muted) !important; }
+.velo-challenge-rules__update { font-size: 13px !important; color: var(--a-ink-muted) !important; letter-spacing: .02em !important; }
+.velo-challenge-rules__label { font-size: 14px !important; }
+.velo-podium-card__leader-tag { font-family: var(--a-font) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .12em !important; padding: 6px 10px !important; mix-blend-mode: normal !important; background: var(--a-gold) !important; color: #1a1a1a !important; border-radius: 3px; }
+.velo-challenge-picker__year .a-dd { min-width: 120px; }
+.velo-challenge-picker__year .a-dd__btn { min-height: 44px; }
 
 /* ---------- Résultats (archive) ---------- */
 .velo-blog-hero { display: none !important; }

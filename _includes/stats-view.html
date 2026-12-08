@@ -10,23 +10,11 @@
 </section>
 
 <section class="velo-road-stats" aria-label="Statistiques de la saison {{ include.stats.year }}">
-  <div class="velo-road-stats__summary">
-    <article class="velo-road-stats__card">
-      <span class="velo-road-stats__label">Coureurs</span>
-      <strong class="velo-road-stats__value">{{ include.stats.summary.riders }}</strong>
-    </article>
-    <article class="velo-road-stats__card">
-      <span class="velo-road-stats__label">Courses enregistrées</span>
-      <strong class="velo-road-stats__value">{{ include.stats.summary.races }}</strong>
-    </article>
-    <article class="velo-road-stats__card">
-      <span class="velo-road-stats__label">Places dans le top 10</span>
-      <strong class="velo-road-stats__value">{{ include.stats.summary.top_10_finishes }}</strong>
-    </article>
-    <article class="velo-road-stats__card">
-      <span class="velo-road-stats__label">Points challenge</span>
-      <strong class="velo-road-stats__value">{{ include.stats.summary.challenge_points }}</strong>
-    </article>
+  <div class="a-stats a-stats--page">
+    <div><b>{{ include.stats.summary.riders }}</b><span>coureurs</span></div>
+    <div><b>{{ include.stats.summary.races }}</b><span>courses enregistrées</span></div>
+    <div><b class="is-teal">{{ include.stats.summary.top_10_finishes }}</b><span>places dans le top 10</span></div>
+    <div><b class="is-gold">{{ include.stats.summary.challenge_points }}</b><span>points challenge</span></div>
   </div>
 
   <p class="velo-road-stats__note">
@@ -38,21 +26,21 @@
       <caption>Courses, places de 1 à 10 et points du challenge par coureur</caption>
       <thead>
         <tr>
-          <th scope="col" class="velo-road-stats__name" data-sort="text">Coureur</th>
-          <th scope="col" data-sort="number">Courses</th>
+          <th scope="col" class="velo-road-stats__name" data-sort="text" data-short="Coureur">Coureur</th>
+          <th scope="col" data-sort="number" data-short="Courses">Courses</th>
           {% for place in include.stats.place_labels %}
-            <th scope="col" data-sort="number">{% if place == 1 %}1re place{% else %}{{ place }}e place{% endif %}</th>
+            <th scope="col" data-sort="number" data-short="{{ place }}{% if place == 1 %}re{% else %}e{% endif %}">{% if place == 1 %}1re place{% else %}{{ place }}e place{% endif %}</th>
           {% endfor %}
-          <th scope="col" data-sort="number">Points challenge</th>
+          <th scope="col" data-sort="number" data-short="Pts">Points challenge</th>
         </tr>
       </thead>
       <tbody>
         {% for rider in include.stats.riders %}
           <tr>
-            <th scope="row" class="velo-road-stats__name">{{ rider.name }}</th>
+            {%- assign _np = rider.name | split: " " -%}<th scope="row" class="velo-road-stats__name"><span class="a-name-long">{{ rider.name }}</span><span class="a-name-short" aria-hidden="true">{{ _np[0] }} {{ _np[1] | slice: 0 }}.</span></th>
             <td>{{ rider.races }}</td>
             {% for count in rider.places %}
-              <td>{{ count }}</td>
+              <td{% if count == 0 %} class="is-zero"{% elsif forloop.index <= 3 %} class="is-pod is-pod-{{ forloop.index }}"{% endif %}>{{ count }}</td>
             {% endfor %}
             <td class="velo-road-stats__points">{{ rider.challenge_points }}</td>
           </tr>
