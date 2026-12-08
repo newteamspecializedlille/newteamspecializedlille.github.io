@@ -955,3 +955,7 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
   .a-home-hero .a-studio__stage { height: calc(100vw / 1.5 * 0.85 + 180px); }
   .a-home-hero .a-studio__watermark { top: auto; bottom: calc((100vw - 10px) / 1.5 * 0.85 + 12px); line-height: .82; }
 }
+/* Hauteur du haut de page = photo + titre + petite marge : plus de grand vide noir au-dessus de « TEAM SPECIALIZED » */
+@media (min-width: 768px) {
+  .a-home-hero { min-height: calc(clamp(320px, 60vw, 900px) / 1.5 * 0.85 + 14px + clamp(56px, 11.5vw, 170px) * 0.8 + clamp(28px, 3.5vw, 52px)) !important; }
+}
