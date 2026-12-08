@@ -100,7 +100,7 @@ text:
 
   # Blog / Results archive
   blog:
-    hero_title: "ARCHIVE DES COURSES"
+    hero_title: "RÉSULTATS"
     hero_sub: "Historique complet des résultats de l'équipe — chaque course, chaque performance."
     pagination_info: "courses au total"
 

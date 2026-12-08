@@ -754,3 +754,14 @@ td .velo-race-table__of { font-size: 13px !important; }
 .velo-race-table__row:hover .velo-chip[data-disc="route"] { background: var(--a-sky) !important; }
 .velo-race-table__row:hover .velo-chip[data-disc="cx"] { background: var(--a-red) !important; }
 .velo-race-table__row:hover .velo-chip[data-disc="vtt"] { background: var(--a-teal) !important; }
+
+/* /blog/ : colonne « Meilleur résultat » alignée à droite comme son titre */
+.velo-blog-table td.velo-blog-table__result { text-align: right !important; }
+/* /blog/ : label de discipline inversé au survol de la ligne, comme le palmarès coureur */
+.velo-blog-table__row .velo-chip { transition: background-color .15s, color .15s; }
+.velo-blog-table__row:hover .velo-chip { color: var(--a-bg-200) !important; }
+.velo-blog-table__row:hover .velo-chip[data-disc="route"] { background: var(--a-sky) !important; }
+.velo-blog-table__row:hover .velo-chip[data-disc="cx"] { background: var(--a-red) !important; }
+.velo-blog-table__row:hover .velo-chip[data-disc="vtt"] { background: var(--a-teal) !important; }
+/* L'abandon garde son rouge au survol d'une ligne */
+html body table tr:hover td .a-ab { color: var(--a-danger) !important; }
