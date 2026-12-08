@@ -282,7 +282,7 @@ document.addEventListener('DOMContentLoaded', function () {
           '<span class="a-bib2__pin" aria-hidden="true"></span><span class="a-bib2__pin a-bib2__pin--r" aria-hidden="true"></span>' +
           '<div class="a-bib2__body"><div class="a-bib2__who"><span class="a-bib2__name">' + nameHtml + '</span><span class="a-bib2__ctx">' + esc(g.title) + '</span></div>' +
           '<div class="a-bib2__place">' + placeHtml + '</div></div>' +
-          '<div class="a-bib2__band"><span>' + esc(left) + '</span><span>Team Specialized Lille</span></div>' +
+          '<div class="a-bib2__band"><span class="a-bib2__team">Team Specialized Lille</span></div>' +
           '<button type="button" class="a-bib2__share" aria-label="Partager le dossard de ' + esc(it.name) + '">' +
           '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
       });
@@ -325,8 +325,8 @@ document.addEventListener('DOMContentLoaded', function () {
         x.fillText(num === '1' ? 'er' : 'e', nx + tw / 2 + 16, by2 - 210); if (d.field) x.fillText('/' + d.field, nx + tw / 2 + 16, by2 - 150);
       }
       x.font = '800 30px Barlow, Arial, sans-serif'; x.textBaseline = 'middle';
-      function tag(txt, tx, align) { var w = x.measureText(txt).width + 32; var X = align === 'right' ? tx - w : tx; roundRect(x, X, by2 + band / 2 - 26, w, 52, 6); x.fillStyle = 'rgba(244,242,236,.94)'; x.fill(); x.fillStyle = '#1a1a1a'; x.textAlign = 'left'; x.fillText(txt, X + 16, by2 + band / 2 + 2); }
-      tag(d.left.toUpperCase(), bx + 30, 'left'); tag('TEAM SPECIALIZED LILLE', bx + bw - 30, 'right');
+      function tag(txt, tx, align) { var w = x.measureText(txt).width + 36; var X = align === 'right' ? tx - w : tx; roundRect(x, X, by2 + band / 2 - 30, w, 60, 6); x.fillStyle = 'rgba(244,242,236,.94)'; x.fill(); x.fillStyle = '#E8002D'; x.textAlign = 'left'; x.fillText(txt, X + 16, by2 + band / 2 + 3); }
+      x.font = 'italic 800 40px Barlow, Arial, sans-serif'; tag('TEAM SPECIALIZED LILLE', bx + bw - 30, 'right');
       return c;
     }
     document.querySelectorAll('.a-bib2__share').forEach(function (btn) {
