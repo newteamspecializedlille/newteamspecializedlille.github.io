@@ -16,6 +16,7 @@ colors:
   red-on-light: "#C8002A"
   gold-on-paper: "#946a1c"
   red-text: "#ff8098"
+  rank-paper: "#f4f2ec"
   jersey-sky: "#a9d8f2"
   jersey-teal: "#14cf93"
   medal-gold: "#d9a93a"
@@ -35,7 +36,7 @@ typography:
   body: { size: 16px, weight: 400 }
   label: { size: 13px, weight: 700, letterSpacing: "0.06em", transform: uppercase }
   num-xl: { size: 44px, weight: 700 }
-radius: { none: 0, sm: 4px, pill: 22px }
+radius: { none: 0, sm: 4px, bib: 6px }
 sizing: { target-min: 44px, nav-height: 64px, content-max: 1440px }
 ---
 
@@ -43,34 +44,49 @@ sizing: { target-min: 44px, nav-height: 64px, content-max: 1440px }
 
 Le site ressemble à une séance photo en studio : fond anthracite, coureurs détourés sur un dégradé, nom en filigrane derrière eux. Les chiffres et les tableaux sont sobres et lisibles ; la couleur sert à dire quelque chose.
 
-Code : `assets/css/atelier.css` (variables `--a-*` et composants `a-*`), chargé après `assets/css/velo-design.css`, lui-même recoloré avec les mêmes variables. Référence visuelle : maquettes Figma « Team Specialized » et artefact Design System Atelier.
+## Fichiers
+
+| Fichier | Rôle |
+|---|---|
+| `assets/css/base.css` | Socle : remise à zéro et règles de base (texte, tableaux, formulaires, barre de défilement). Remplace l'ancien thème Bootstrap / Geekfolio, supprimé. |
+| `assets/css/velo-design.css` | Ancienne couche « Velo », recolorée avec les variables Atelier. |
+| `assets/css/atelier.css` | Le design system : variables `--a-*` et composants `a-*`. Chargé en dernier. |
+| `assets/js/atelier-dropdown.js` | Menus déroulants Atelier (`AtelierDropdown.enhance(select, …)` ; un script qui change le `<select>` envoie `a-dd-sync`). |
+| `assets/js/rider-fit.js` | Cadrage automatique des photos des podiums et des leaders (voir plus bas). |
+| `assets/js/road-stats.js` | Tri des tableaux de statistiques. |
+
+Aucune dépendance externe hors Google Fonts (Barlow) et OneSignal : pas de jQuery, pas de Bootstrap.
 
 ## Couleurs
 
 | Rôle | Couleur | Usage |
 |---|---|---|
-| L'équipe | rouge Specialized `#E8002D` | marqueur de titre (trait 32×3 px), soulignement du menu actif, bord haut de la bande de chiffres, lignes de l'équipe dans le scratch, étiquette du coureur |
-| Route | bleu ciel `#a9d8f2` | tag Route, liens « Voir plus » |
-| Cyclo-cross | rouge texte `#ff8098` sur bord rouge | tag CX |
-| VTT, victoire | vert `#14cf93` | tag VTT, carte de victoire, top 10 |
+| L'équipe | rouge Specialized `#E8002D` | marqueur de titre (trait 32×3 px), soulignement du menu actif, lignes rouges des bandeaux, « LILLE » vertical des cartes coureur, liens d'action (« Toutes les courses → ») |
+| Route | bleu ciel `#a9d8f2` | label Route |
+| Cyclo-cross | rouge `#E8002D` (texte et contour) | label CX |
+| VTT, victoire | vert `#14cf93` | label VTT, top 10 |
 | Médailles | or / argent / bronze | places 1 à 3 uniquement |
+| Abandon | `#ff4d6d` | « AB » et autres statuts, en capitales, gardé au survol |
 
 Le menu porte la bande du maillot sur toute sa hauteur : bleu ciel à gauche, rayures obliques bleu nuit puis vert d'eau, vert clair à droite ; logo et liens en noir, rubrique active soulignée de rouge, logo rouge au survol. Sur mobile, les rayures passent entre le logo et le bouton menu.
 
-Le rouge `#E8002D` n'est jamais utilisé pour du texte courant sur fond sombre : on prend `#ff8098`. Sur fond clair (bande du maillot, papier des dossards), le texte rouge passe en `#C8002A` (4,7:1 sur le vert) et l'or des places en `#946a1c` (4,3:1 sur le papier).
+Sur fond clair (bande du maillot, papier des dossards), le texte rouge passe en `#C8002A` et l'or en `#946a1c`.
 
 ## Règles
 
-- Une seule police : Barlow (400, 500, 700, 800, 800 italique).
-- Cibles tactiles d'au moins 44 px (pastilles, boutons, pagination).
-- Pas de texte sous 12 px.
-- Bouton principal blanc plein, bouton secondaire contour blanc.
-- Pastilles de filtre arrondies (22 px) ; l'état actif passe en blanc.
-- Abandons en `#ff4d6d`, en capitales.
+- Une seule police : Barlow (400, 500, 700, 800, 800 italique, 900 italique pour les grands titres).
+- Cibles tactiles d'au moins 44 px (boutons, lignes de tableau, dossards, pagination).
+- Pas de texte sous 12 px, sauf les mentions secondaires des dossards étroits.
+- Filtres : bloc segmenté à bord rouge 2 px, segment actif plein rouge, capitales 800 en 13 px.
+- Menus déroulants : `AtelierDropdown` sur un `<select>` natif.
+- Tableaux : ligne survolée surlignée, label de discipline inversé au survol (fond de la couleur de la discipline, texte de la couleur du fond de ligne, sans contour blanc).
+- Colonne Résultat : place, mini-dossard et abandon à la même taille (17 px) ; « /N » partants en 13 px.
 
-## En-tête studio (`.a-studio`)
+## Composants
 
-Filigrane en italique 800, couleur `#262626`, derrière la figure.
+### En-tête studio (`.a-studio`)
+
+Filigrane en italique 800 derrière la figure. Sur les pages coureur, le filigrane est le nom de famille en blanc ; un coureur sans photo reçoit l'avatar dessiné `assets/img/profil.webp`, réduit à environ 75 % pour garder l'échelle d'un vrai coureur.
 
 | Coureurs de l'équipe sur la course | Figure |
 |---|---|
@@ -79,9 +95,44 @@ Filigrane en italique 800, couleur `#262626`, derrière la figure.
 | 4 à 5 | groupés sur ordinateur, 3 premiers sur mobile |
 | 6 et plus | portraits par catégorie qui défilent (4,5 s, pause, points de navigation) ; photo d'équipe sans JavaScript |
 
+### Haut de l'accueil (`.a-home-hero`)
+
+« TEAM SPECIALIZED » en filigrane derrière la photo de groupe, « LILLE » en lettres détourées blanches (`-webkit-text-stroke`) devant les jambes. Le bas du titre est toujours 12 à 14 px au-dessus des têtes : la photo fait 3:2 et les têtes commencent à 15 % de sa hauteur, d'où `bottom: largeur_photo / 1,5 × 0,85 + 14px`. La hauteur du bloc suit le contenu (pas de vide au-dessus du titre). Photo en 800 / 1280 / 1920 px via `srcset`, tirée de l'original 5568 px.
+
+### Mini-dossard de place (`td .velo-rank--1/2/3`)
+
+Carré papier `#f4f2ec` de 30 px, bord haut de 7 px or / argent / bronze, chiffre noir centré, sans « er / e ». Utilisé dans tous les tableaux pour les places 1 à 3.
+
+### Dossard (`.a-bib`)
+
+Papier `#f4f2ec`, coins arrondis 6 px, légère rotation, quatre épingles. Bande du haut à la couleur de la médaille (nom et challenge), centre (place ou nom du coureur), bande rouge en bas (points à gauche, « TEAM SPECIALIZED LILLE » à droite). Les tailles suivent la largeur du dossard (`container-type: inline-size`, unités `cqw`) ; sous 290 px les points passent au-dessus de l'équipe, chacun sur une ligne.
+
+- **Podium des challenges** : photo, numéro « 01 » et tag « Series leader », dossard avec la place.
+- **Leaders sur l'accueil** (`.a-leader`) : sans tag ni numéro ; en-tête « CHALLENGE ROUTE 2026 », nom de famille en grand et prénom au centre ; toute la carte mène au challenge présélectionné (`/challenge/?type=…&year=…`).
+- **Dossard de course** (`.a-bib2`) : bande du maillot avec « TEAM SPECIALIZED LILLE », bouton de partage 44 px qui exporte une image PNG transparente 1080×720.
+
+### Cadrage automatique des photos détourées
+
+Les photos sont mesurées au chargement sur un canvas (zone non transparente) :
+- **cartes coureur de l'accueil** : même zoom ×1,6 pour la photo normale et la photo fun, haut de la tête à 6 % de la carte, centrage sur le buste ; les bras levés peuvent être coupés, jamais la tête ;
+- **podiums et leaders** (`rider-fit.js`) : la largeur des épaules égale la largeur du dossard ; photo et dossard plafonnés ensemble à 320 px sur la page Challenges.
+
+### Cartes coureur de l'accueil (`.a-rider`)
+
+Plein cadre (380 px de haut, 280 px sur mobile) sur halo gris ; nom de famille vertical en rouge, italique 900, posé en bas à gauche sur la photo, aligné sur le texte à sa droite (disciplines et catégorie, prénom en blanc) ; dégradé noir en bas. Photo fun au survol sur ordinateur seulement (chargée à la demande). Sans photo : logo Specialized centré.
+
+### Bandeau des dernières courses (`_includes/race-strip.html`)
+
+Six dernières courses (la course affichée exclue sur une page course), meilleur résultat de l'équipe en 34 px (26 px mobile) : place, podium, « AB » ou « NC » à la même taille. Trait rouge en haut et en bas. « Toutes les courses → » en rouge, fond rouge au survol. Sur l'accueil sous la photo ; sur les pages course entre « Précédente / Suivante » et les partenaires, limité à 3 courses sur mobile.
+
+### Bloc Challenges et Statistiques de l'accueil (`.a-teasers--home`)
+
+Deux colonnes (Challenges 60 %, Statistiques 40 %), titres alignés, milieux des dossards et des tuiles sur la même ligne horizontale sur ordinateur. Tuiles statistiques (`.a-medals`) : une par saison (route, boue VTT / CX), « x courses » aligné sur le bord droit du top 10, trois médailles à ruban (`_includes/medal.html`) réparties sur la largeur : or « 1 » victoires, argent « 3 » podiums, vert « 10 » top 10. Le nombre de courses (`summary.events`) est calculé par `_plugins/challenges.rb` : une course = discipline + date + nom.
+
 ## Pages
 
-- **Accueil** : photo d'équipe en studio, bande des 6 dernières courses (victoire en vert), grille de tous les coureurs filtrable par discipline, encarts Challenges et Statistiques.
-- **Coureur** : en-tête studio au nom du coureur, bande de chiffres (courses, victoires, podiums, top 10, classements challenge), palmarès par saison en tableau.
-- **Course** : en-tête studio, bande de chiffres, cartes des coureurs de l'équipe par catégorie, scratch limité aux lignes de l'équipe avec « Voir les N autres », course précédente et suivante.
-- **Résultats, Challenges, Statistiques** : en-tête simple avec filigrane, filtres en pastilles, tableaux Atelier.
+- **Accueil** : haut studio (« LILLE » détouré), bandeau des dernières courses, grille de tous les coureurs filtrable par discipline et catégorie, bloc Challenges et Statistiques.
+- **Coureur** : en-tête studio au nom du coureur, bande de chiffres, palmarès par saison en tableau (la saison la plus récente s'ouvre seule).
+- **Course** : en-tête studio, dossards des coureurs de l'équipe, scratch limité aux lignes de l'équipe avec « Voir les N autres », course précédente et suivante, bandeau des dernières courses.
+- **Résultats, pages par discipline, Challenges, Statistiques, Recherche** : en-tête simple avec filigrane, filtres segmentés, tableaux Atelier. Les coureurs à 0 partout n'apparaissent pas dans les statistiques.
+- **Présentation** (`/presentation/`) : page autonome d'attente avant la soirée de présentation (compte à rebours, réglé dans `_data/settings.yml`).
