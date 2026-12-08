@@ -93,6 +93,24 @@ layout: default
         {%- if _spd contains "route" -%}{%- assign _discs = _discs | append: " route" -%}{%- endif -%}
         {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- endif -%}
         {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- endif -%}
+        {%- comment -%} Dernière discipline courue (résultat le plus récent dans _data/team.json), affichée seule sur mobile {%- endcomment -%}
+        {%- assign _last_disc = _discs | strip | split: " " | first -%}
+        {%- assign _last_date = "" -%}
+        {%- assign _tm = site.data.team.team_members | where: "name", coureur.name | first -%}
+        {%- if _tm -%}
+          {%- assign _keys = "road,cx,vtt" | split: "," -%}
+          {%- for _k in _keys -%}
+            {%- for _pair in _tm[_k] -%}
+              {%- for _r in _pair[1] -%}
+                {%- if _r.date > _last_date -%}
+                  {%- assign _last_date = _r.date -%}
+                  {%- if _k == "road" -%}{%- assign _last_disc = "route" -%}{%- else -%}{%- assign _last_disc = _k -%}{%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- assign _short = "Route" -%}{%- if _last_disc == "cx" -%}{%- assign _short = "CX" -%}{%- elsif _last_disc == "vtt" -%}{%- assign _short = "VTT" -%}{%- endif -%}
         {%- assign _np = coureur.name | split: " " -%}
         <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}" data-cat="{{ coureur.category | slugify }}">
           {%- if coureur.image -%}
@@ -106,7 +124,7 @@ layout: default
             <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
           {%- endif -%}
           <div class="a-rider__meta">
-            <p class="a-label">{{ _sp }}{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
+            <p class="a-label"><span class="a-disc-full">{{ _sp }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
             <p class="a-rider__name">{{ coureur.name }}</p>
           </div>
         </a>
@@ -152,6 +170,10 @@ layout: default
       var okCat = state.cat === 'all' || c.dataset.cat === state.cat;
       c.hidden = !(okDisc && okCat);
       if (!c.hidden) n++;
+    });
+    var names = { route: 'Route', cx: 'CX', vtt: 'VTT' };
+    document.querySelectorAll('#a-roster .a-disc-short').forEach(function (el) {
+      el.textContent = state.disc === 'all' ? el.dataset.default : names[state.disc];
     });
     count.textContent = n === 0 ? 'Aucun coureur pour ces filtres' : n + ' coureur' + (n > 1 ? 's' : '');
   }
