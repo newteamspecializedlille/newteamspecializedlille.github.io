@@ -243,7 +243,7 @@ a { color: inherit; }
   .velo-race-table__result { white-space: nowrap; }
   .velo-race-table__of { display: inline !important; font-size: 13px !important; margin-left: 2px !important; }
   .velo-race-table .velo-rank sup { text-transform: none; vertical-align: super; font-size: .55em; }
-  .velo-race-table__name, .velo-race-table__name a { overflow-wrap: normal !important; word-break: normal !important; hyphens: auto; }
+  .velo-race-table__name, .velo-race-table__name a { overflow-wrap: normal !important; word-break: normal !important; hyphens: manual; }
   .velo-disc-filters { width: auto !important; }
   .velo-disc-filter { flex: none !important; padding: 0 !important; }
   .velo-race-table th, .velo-race-table td { padding-left: 6px !important; padding-right: 6px !important; }
