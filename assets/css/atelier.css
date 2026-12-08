@@ -892,3 +892,9 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* Les 3 médailles réparties sur toute la largeur de la tuile ; « x courses » reste aligné sur le bord droit du top 10 */
 .a-medals__inner { display: flex !important; width: 100%; }
 .a-medals__row { justify-content: space-between; }
+/* Ordinateur : le milieu des deux dossards et le milieu des tuiles sur la même ligne horizontale */
+.a-stat-tiles { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+.a-teasers--home .a-stat-tiles .a-stat-tile { margin-top: 0; }
+@media (min-width: 1024px) {
+  .a-teasers--home .a-leaders, .a-teasers--home .a-stat-tiles { margin-top: auto !important; margin-bottom: auto !important; }
+}

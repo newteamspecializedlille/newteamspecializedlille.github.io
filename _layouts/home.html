@@ -166,6 +166,7 @@ layout: default
   <div>
     <p class="a-label">Les chiffres de la saison</p>
     <p style="font-size: 32px; font-weight: 800; font-style: italic; margin: 0; letter-spacing: -0.02em">STATISTIQUES</p>
+    <div class="a-stat-tiles">
     {%- for _sk in (1..2) -%}
       {%- if _sk == 1 -%}{%- assign _st = route_stats -%}{%- assign _sy = route_year -%}{%- assign _sl = "route" -%}{%- assign _sn = "Route" -%}
       {%- else -%}{%- assign _st = boue_stats -%}{%- assign _sy = boue_year -%}{%- assign _sl = "boue" -%}{%- assign _sn = "Boue · VTT / CX" -%}{%- endif -%}
@@ -184,6 +185,7 @@ layout: default
         </a>
       {%- endif -%}
     {%- endfor -%}
+    </div>
   </div>
 </section>
 
