@@ -682,3 +682,15 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
 @media (max-width: 767px) {
   .velo-nav { background: linear-gradient(60deg, #ade8ea 0 66%, #83b1c0 66% 68%, #233647 68% 70%, #232a35 70% 72%, #233647 72% 74%, #427b73 74% 76%, #98cfb4 76% 78%, #a8f5a2 78% 100%) !important; }
 }
+
+/* Challenge : coureur du podium plus grand, sans le vide au-dessus de la tête.
+   Les détourages ont ~25 % de transparence en haut : on la rogne, et la place (01, 02, 03) passe en surimpression. */
+.velo-podium-card { gap: 0 !important; padding-top: 1rem !important; }
+.velo-podium-card__num { position: absolute; top: 1rem; left: var(--v-margin); z-index: 2; opacity: .35 !important; }
+.velo-podium-card__img-wrap { aspect-ratio: 1 / 1.05 !important; }
+.velo-podium-card__img-wrap .velo-podium-card__img { width: 170% !important; max-width: none !important; height: auto !important; object-fit: contain !important; margin: -40% 0 0 -35%; filter: none !important; }
+@media (max-width: 767px) {
+  .velo-podium-card { min-height: 0 !important; }
+  .velo-podium-card__img-wrap { aspect-ratio: 1 / 0.9 !important; }
+  .velo-podium-card__img-wrap .velo-podium-card__img { width: 130% !important; margin: -30% 0 0 -15%; }
+}
