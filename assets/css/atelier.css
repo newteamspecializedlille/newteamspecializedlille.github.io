@@ -31,6 +31,7 @@
   --a-target: 44px;
   --a-radius: 4px;
   --a-pill: 22px;
+  --a-stripe-h: 10px;
   /* Variables de l'ancien système, réalignées */
   --v-spe: var(--a-red);
   --v-teal: var(--a-teal);
@@ -45,7 +46,7 @@
 html, body { background: var(--a-bg-100) !important; }
 body { color: var(--a-ink) !important; font-family: var(--a-font) !important; }
 #page-wrapper, main { background: var(--a-bg-100); }
-main { padding-top: calc(var(--v-nav-h) + 4px) !important; }
+main { padding-top: calc(var(--v-nav-h) + var(--a-stripe-h)) !important; }
 @media (max-width: 767px) { :root { --v-nav-h: 60px; } }
 a { color: inherit; }
 .a-muted { color: var(--a-ink-muted) !important; }
@@ -87,11 +88,20 @@ a { color: inherit; }
 .velo-nav__burger span { background: var(--a-ink) !important; }
 .velo-mobile-menu { background: var(--a-bg-000) !important; }
 .velo-mobile-menu a { color: var(--a-ink) !important; font-family: var(--a-font) !important; min-height: var(--a-target); }
-.a-stripe { display: flex; height: 4px; position: fixed; left: 0; right: 0; top: var(--v-nav-h); z-index: 9998; }
-.a-stripe span { flex: 1; }
-.a-stripe span:nth-child(1) { background: var(--a-sky); }
-.a-stripe span:nth-child(2) { background: var(--a-red); }
-.a-stripe span:nth-child(3) { background: var(--a-teal); }
+/* Bande du maillot : ciel à gauche, rayures obliques bleu nuit puis vert d'eau, vert à droite */
+.a-stripe {
+  position: fixed; left: 0; right: 0; top: var(--v-nav-h); z-index: 9998; height: var(--a-stripe-h);
+  background: linear-gradient(60deg,
+    #ade8ea 0 19%,
+    #83b1c0 19% 24%,
+    #233647 24% 29%,
+    #232a35 29% 33%,
+    #233647 33% 37%,
+    #427b73 37% 41%,
+    #98cfb4 41% 45%,
+    #a8f5a2 45% 100%);
+}
+.a-stripe span { display: none; }
 @media (max-width: 767px) {
   .velo-nav__logo { font-size: 19px !important; }
 }

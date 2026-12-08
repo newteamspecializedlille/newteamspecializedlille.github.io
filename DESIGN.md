@@ -53,7 +53,7 @@ Code : `assets/css/atelier.css` (variables `--a-*` et composants `a-*`), chargé
 | VTT, victoire | vert `#14cf93` | tag VTT, carte de victoire, top 10 |
 | Médailles | or / argent / bronze | places 1 à 3 uniquement |
 
-Le liseré du maillot (bleu ciel, rouge, vert, 4 px) court sous le menu.
+La bande du maillot (10 px) court sous le menu : bleu ciel à gauche, rayures obliques bleu nuit puis vert d'eau, vert clair à droite (`.a-stripe`).
 
 Le rouge `#E8002D` n'est jamais utilisé pour du texte courant sur fond sombre : on prend `#ff8098`.
 
