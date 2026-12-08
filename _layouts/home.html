@@ -172,14 +172,15 @@ layout: default
       {%- if _st -%}
         {%- assign _pc = _st.summary.place_counts -%}
         {%- assign _pod = _pc[0] | plus: _pc[1] | plus: _pc[2] -%}
-        <a class="a-stat-tile" href="/statistiques/?type={{ _sl }}&amp;year={{ _sy }}">
-          <p class="a-stat-tile__title">{{ _sn }} {{ _sy }} <span aria-hidden="true">→</span></p>
-          <div class="a-stat-tile__nums">
-            <div><b class="a-big">{{ _st.summary.events }}</b><p class="a-label">courses</p></div>
-            <div><b class="a-big" style="color: var(--a-gold)">{{ _pc[0] }}</b><p class="a-label">victoires</p></div>
-            <div><b class="a-big">{{ _pod }}</b><p class="a-label">podiums</p></div>
-            <div><b class="a-big" style="color: var(--a-teal)">{{ _st.summary.top_10_finishes }}</b><p class="a-label">top 10</p></div>
-          </div>
+        <a class="a-stat-tile a-medals" href="/statistiques/?type={{ _sl }}&amp;year={{ _sy }}">
+          <span class="a-medals__inner">
+            <span class="a-medals__head"><span class="a-stat-tile__title">{{ _sn }} {{ _sy }} <span aria-hidden="true">→</span></span><span class="a-medals__races">{{ _st.summary.events }} courses</span></span>
+            <span class="a-medals__row">
+              <span class="a-medals__item">{% include medal.html color="var(--a-gold)" label="1" %}<b>{{ _pc[0] }}</b><span>victoire{% if _pc[0] > 1 %}s{% endif %}</span></span>
+              <span class="a-medals__item">{% include medal.html color="var(--a-silver)" label="3" %}<b>{{ _pod }}</b><span>podium{% if _pod > 1 %}s{% endif %}</span></span>
+              <span class="a-medals__item">{% include medal.html color="var(--a-teal)" label="10" %}<b>{{ _st.summary.top_10_finishes }}</b><span>top 10</span></span>
+            </span>
+          </span>
         </a>
       {%- endif -%}
     {%- endfor -%}
