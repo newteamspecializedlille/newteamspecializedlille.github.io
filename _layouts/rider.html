@@ -92,7 +92,11 @@ layout: default
       {%- endif -%}
     </div>
     <div class="a-studio__text">
-      <span class="a-rider-tag">{% if page.sports %}{{ page.sports | upcase }}{% else %}COUREUR{% endif %}{% if page.category %} · {{ page.category | upcase }}{% endif %}</span>
+      {%- assign _rl = "" | split: "" -%}
+      {%- if team_people.road.size > 0 -%}{%- assign _rl = _rl | push: "ROUTE" -%}{%- endif -%}
+      {%- if team_people.cx.size > 0 -%}{%- assign _rl = _rl | push: "CYCLO-CROSS" -%}{%- endif -%}
+      {%- if team_people.vtt.size > 0 -%}{%- assign _rl = _rl | push: "VTT" -%}{%- endif -%}
+      <span class="a-rider-tag">{% if _rl.size > 0 %}{{ _rl | join: " · " }}{% elsif page.sports %}{{ page.sports | upcase | replace: "CYLO", "CYCLO" }}{% else %}COUREUR{% endif %}{% if page.category %} · {{ page.category | upcase }}{% endif %}</span>
       <p class="a-crumb"><a href="/#roster">L'équipe</a> / {{ name }} {{ surname }}</p>
       <h1>{{ name }}<br>{{ surname }}</h1>
       <p class="a-lead a-muted">

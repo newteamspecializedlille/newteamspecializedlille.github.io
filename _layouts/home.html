@@ -88,27 +88,33 @@ layout: default
     <div class="a-roster" id="a-roster">
       {%- for coureur in site.coureurs -%}
         {%- assign _sp = coureur.sports | default: "" -%}
-        {%- assign _spd = _sp | downcase -%}
-        {%- assign _discs = "" -%}
-        {%- if _spd contains "route" -%}{%- assign _discs = _discs | append: " route" -%}{%- endif -%}
-        {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- endif -%}
-        {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- endif -%}
-        {%- comment -%} Dernière discipline courue (résultat le plus récent dans _data/team.json), affichée seule sur mobile {%- endcomment -%}
-        {%- assign _last_disc = _discs | strip | split: " " | first -%}
-        {%- assign _last_date = "" -%}
+        {%- comment -%} Disciplines tirées des résultats (_data/team.json) ; la fiche ne sert que si le coureur n'a aucun résultat {%- endcomment -%}
+        {%- assign _discs = "" -%}{%- assign _labels = "" | split: "" -%}
+        {%- assign _last_disc = "" -%}{%- assign _last_date = "" -%}
         {%- assign _tm = site.data.team.team_members | where: "name", coureur.name | first -%}
         {%- if _tm -%}
           {%- assign _keys = "road,cx,vtt" | split: "," -%}
           {%- for _k in _keys -%}
+            {%- assign _dk = _k -%}{%- if _k == "road" -%}{%- assign _dk = "route" -%}{%- endif -%}
+            {%- assign _has = false -%}
             {%- for _pair in _tm[_k] -%}
               {%- for _r in _pair[1] -%}
-                {%- if _r.date > _last_date -%}
-                  {%- assign _last_date = _r.date -%}
-                  {%- if _k == "road" -%}{%- assign _last_disc = "route" -%}{%- else -%}{%- assign _last_disc = _k -%}{%- endif -%}
-                {%- endif -%}
+                {%- assign _has = true -%}
+                {%- if _r.date > _last_date -%}{%- assign _last_date = _r.date -%}{%- assign _last_disc = _dk -%}{%- endif -%}
               {%- endfor -%}
             {%- endfor -%}
+            {%- if _has -%}
+              {%- assign _discs = _discs | append: " " | append: _dk -%}
+              {%- if _dk == "route" -%}{%- assign _labels = _labels | push: "Route" -%}{%- elsif _dk == "cx" -%}{%- assign _labels = _labels | push: "Cyclo-cross" -%}{%- else -%}{%- assign _labels = _labels | push: "VTT" -%}{%- endif -%}
+            {%- endif -%}
           {%- endfor -%}
+        {%- endif -%}
+        {%- if _discs == "" -%}
+          {%- assign _spd = _sp | downcase -%}
+          {%- if _spd contains "route" -%}{%- assign _discs = _discs | append: " route" -%}{%- assign _labels = _labels | push: "Route" -%}{%- endif -%}
+          {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- assign _labels = _labels | push: "Cyclo-cross" -%}{%- endif -%}
+          {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- assign _labels = _labels | push: "VTT" -%}{%- endif -%}
+          {%- assign _last_disc = _discs | strip | split: " " | first -%}
         {%- endif -%}
         {%- assign _short = "Route" -%}{%- if _last_disc == "cx" -%}{%- assign _short = "CX" -%}{%- elsif _last_disc == "vtt" -%}{%- assign _short = "VTT" -%}{%- endif -%}
         {%- assign _np = coureur.name | split: " " -%}
@@ -124,7 +130,7 @@ layout: default
             <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
           {%- endif -%}
           <div class="a-rider__meta">
-            <p class="a-label"><span class="a-disc-full">{{ _sp }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
+            <p class="a-label"><span class="a-disc-full">{{ _labels | join: ", " }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</p>
             <p class="a-rider__name">{{ coureur.name }}</p>
           </div>
         </a>
