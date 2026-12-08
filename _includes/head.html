@@ -9,7 +9,13 @@
     <meta name="keywords" content="{{ site.description }}">
     <meta name="description" content="{{ site.description }}">
     <meta name="author" content="Félix Moulin">
+    {%- comment -%} Pages 2, 3… de la liste des résultats : titre en français (jekyll-seo-tag écrit « Page 5 of 27 for ») {%- endcomment -%}
+    {%- if paginator and paginator.page > 1 -%}
+    <title>{{ page.title | default: "Résultats" }} — page {{ paginator.page }} sur {{ paginator.total_pages }} | {{ site.title }}</title>
+    {% seo title=false %}
+    {%- else -%}
     {%- seo -%}
+    {%- endif -%}
     <link rel="manifest" href="{{ '/manifest.json' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/assets/images/favicons/android-chrome-192x192.png' | relative_url }}">
 

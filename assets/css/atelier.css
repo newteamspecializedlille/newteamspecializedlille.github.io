@@ -991,3 +991,13 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 tr.a-stat-row { cursor: pointer; }
 tr.a-stat-row .velo-road-stats__name a { color: inherit !important; text-decoration: none; display: inline; }
 tr.a-stat-row:hover .velo-road-stats__name a { color: var(--a-red) !important; }
+
+/* Audit 8 déc. : plus aucun texte sous 12 px */
+.a-medals__item > span, .a-teasers--home .a-label, .velo-blog-pagination__prev span, .velo-blog-pagination__next span, .velo-blog-pagination__info,
+.a-race-nav .a-label, .velo-championship, .velo-404__data-label { font-size: 12px !important; }
+.a-leader .a-bib__team { font-size: clamp(10px, 4.2cqw, 12px) !important; }
+/* Pagination mobile : les numéros passent sur leur propre ligne au lieu de déborder (pages du milieu : 1 … 3 4 5 6 7 … 27) */
+@media (max-width: 767px) {
+  .velo-blog-pagination__inner { flex-wrap: wrap; justify-content: space-between; row-gap: 12px; }
+  .velo-blog-pagination__pages { order: -1; flex: 1 0 100%; justify-content: center; flex-wrap: wrap; }
+}

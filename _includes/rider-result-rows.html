@@ -24,7 +24,8 @@
   <tr class="velo-race-table__row" data-disc="{{ _dd }}">
     <td class="velo-race-table__date"><span class="a-date-full">{{ date_parts[2] | plus: 0 }} {{ months_fr[_m_idx] }} {{ date_parts[0] }}</span><span class="a-date-short">{{ date_parts[2] | plus: 0 }} {{ _months_short[_m_idx] }}</span></td>
     <td class="velo-race-table__name">
-      {% if _post_url %}<a href="{{ _post_url }}">{{ res.raceName }}</a>{% else %}{{ res.raceName }}{% endif %}
+      {%- capture _rn_clean -%}{% include race-name.html name=res.raceName %}{%- endcapture -%}
+      {% if _post_url %}<a href="{{ _post_url }}">{{ _rn_clean | default: res.raceName }}</a>{% else %}{{ _rn_clean | default: res.raceName }}{% endif %}
       {% if res.category != "" %}<span class="velo-race-table__cat">{{ res.category }}</span>{% endif %}
       {% include championship-badge.html label=res.raceType %}
     </td>
