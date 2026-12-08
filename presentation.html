@@ -87,7 +87,7 @@ sitemap: false
       {%- for c in site.coureurs -%}
         {%- if c.image and c.image contains "/nobg/" and shown < 9 -%}
           {%- assign shown = shown | plus: 1 -%}
-          <img src="{{ c.image | relative_url }}" alt="" style="animation-delay: {{ shown | times: 0.08 }}s">
+          <img src="{{ c.image | replace: ".png", ".webp" | relative_url }}" alt="" style="animation-delay: {{ shown | times: 0.08 }}s">
         {%- endif -%}
       {%- endfor -%}
     </div>

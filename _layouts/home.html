@@ -22,7 +22,7 @@ layout: default
   <div class="a-studio__stage">
     <h1 class="a-studio__watermark">Team Specialized<br>Lille</h1>
     <div class="a-studio__figure a-studio__figure--team">
-      <img src="{{ 'assets/imgs/team/team_2026.png' | relative_url }}" alt="L'équipe Team Specialized Lille">
+      <img src="{{ 'assets/imgs/team/team_2026.webp' | relative_url }}" alt="L'équipe Team Specialized Lille">
     </div>
   </div>
   <div class="a-home-hero__bar">
@@ -124,8 +124,8 @@ layout: default
             {%- assign fun_src = coureur.image | replace: "nobg", "fun" -%}
             {%- assign _is_default = false -%}{%- if coureur.image contains "specialized.webp" -%}{%- assign _is_default = true -%}{%- endif -%}
             <span class="a-rider__media{% if fun_src != coureur.image %} has-fun{% endif %}{% if _is_default %} is-default{% endif %}">
-              <img src="{{ coureur.image | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
-              {%- if fun_src != coureur.image -%}<img class="a-rider__fun" src="{{ fun_src | relative_url }}" alt="" aria-hidden="true" loading="lazy">{%- endif -%}
+              <img src="{{ coureur.image | replace: ".png", ".webp" | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
+              {%- if fun_src != coureur.image -%}<img class="a-rider__fun" data-src="{{ fun_src | replace: ".png", ".webp" | relative_url }}" alt="" aria-hidden="true" loading="lazy">{%- endif -%}
             </span>
           {%- else -%}
             <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
@@ -166,6 +166,10 @@ layout: default
 {%- include sponsors.html -%}
 
 <script>
+/* Photos « fun » : chargées seulement sur les appareils qui ont un survol (souris), inutiles sur téléphone */
+if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.a-rider__fun[data-src]').forEach(function (img) { img.src = img.dataset.src; });
+}
 (function () {
   var cards = document.querySelectorAll('#a-roster .a-rider');
   var count = document.getElementById('a-roster-count');

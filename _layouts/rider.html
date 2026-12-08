@@ -87,7 +87,7 @@ layout: default
       <p class="a-studio__watermark" aria-hidden="true">{{ surname }}</p>
       {%- if page.image -%}
       <div class="a-studio__figure">
-        <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+        <img src="{{ page.image | replace: ".png", ".webp" | relative_url }}" alt="{{ page.title }}">
       </div>
       {%- endif -%}
     </div>
