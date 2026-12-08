@@ -962,3 +962,13 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 @media (max-width: 767px) {
   .a-home-hero .a-studio__stage { height: calc(100vw / 1.5 * 0.85 + 132px) !important; }
 }
+
+/* Page Recherche */
+.a-search { padding-top: 32px; padding-bottom: 72px; }
+.a-search__field { display: block; max-width: 640px; }
+.a-search__field input { width: 100%; height: 52px; padding: 0 16px; background: var(--a-bg-200); border: 2px solid var(--a-red); color: var(--a-ink); font-size: 17px; font-weight: 600; border-radius: 0; }
+.a-search__field input::placeholder { color: var(--a-ink-muted); }
+.a-search__count { margin: 14px 0 8px; font-size: 14px; }
+.a-search__list li a { display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid #2c2c2c; min-height: 44px; }
+.a-search__list li a b { font-size: 18px; font-weight: 800; text-transform: uppercase; }
+.a-search__list li a:hover b { color: var(--a-red); }
