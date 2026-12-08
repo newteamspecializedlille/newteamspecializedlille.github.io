@@ -790,3 +790,50 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 @media (max-width: 767px) { .a-rider__media.is-default img { object-position: 50% calc(50% + 15px); } }
 /* Page coureur sans photo : le logo Specialized de remplacement passe en noir */
 .a-studio__figure.is-default img { filter: brightness(0); }
+
+/* Home, bloc Challenges : leaders du challenge Route et du challenge Boue les plus récents */
+.a-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 620px; margin: 8px 0; }
+.a-leader { display: flex !important; flex-direction: column; position: relative; padding-top: 0 !important; min-height: 0 !important; text-decoration: none !important; color: inherit !important; }
+.a-leader .velo-podium-card__img-wrap { position: relative; overflow: hidden; display: block; aspect-ratio: 1 / 0.95 !important; }
+.a-leader .velo-podium-card__leader-tag { position: absolute; left: 10px; bottom: 10px; z-index: 2; }
+.a-leader .a-bib { margin-top: -6px; position: relative; display: block; }
+.a-leader .a-bib__top { padding: 8px 18px 6px; }
+.a-leader .a-bib__name { font-size: 16px; }
+.a-leader .a-bib__event { font-size: 11px; }
+.a-leader .a-bib__num { font-size: clamp(64px, 7vw, 92px) !important; }
+.a-leader .a-bib__bottom { padding: 8px 18px; flex-wrap: wrap; }
+.a-leader .a-bib__bottom > span:first-child { font-size: 20px; }
+.a-leader .a-bib__team { font-size: 10px; }
+.a-leader:hover .a-bib { transform: rotate(0deg) translateY(-2px); }
+@media (max-width: 767px) {
+  .a-leaders { gap: 12px; }
+  .a-leader .a-bib__top, .a-leader .a-bib__bottom { padding-left: 12px; padding-right: 12px; }
+  .a-leader .a-bib__name { font-size: 13px; }
+  .a-leader .a-bib__event { font-size: 10px; letter-spacing: .04em; }
+  .a-leader .a-bib__num { font-size: 60px !important; }
+  .a-leader .a-bib__bottom > span:first-child { font-size: 16px; }
+  .a-leader .a-bib__team { display: none; }
+}
+.a-leader, .a-leader .velo-podium-card__img-wrap, .a-leader .a-bib { width: 100% !important; box-sizing: border-box; }
+.a-leaders > .a-leader { min-width: 0; }
+/* Dossards : les points restent sur une seule ligne (« 100 pts »), c'est le nom d'équipe qui passe à la ligne */
+.a-bib__bottom > span:first-child { white-space: nowrap; flex: none; }
+.a-leaders > .a-leader { padding: 0 !important; }
+.a-leader .a-bib__num { display: block; text-align: center; }
+.a-leader .a-bib__bottom { flex-wrap: nowrap; align-items: center; padding: 8px 14px; }
+.a-leader .a-bib__bottom { padding: 8px 20px 10px; }
+
+/* Dossards : « 100 pts » et « TEAM SPECIALIZED LILLE » toujours sur une seule ligne chacun ;
+   les tailles suivent la largeur du dossard (unités cqw) au lieu de passer à la ligne */
+.a-bib { container-type: inline-size; }
+.a-bib__bottom { flex-wrap: nowrap !important; align-items: baseline; gap: 6px; padding-left: clamp(12px, 8cqw, 28px) !important; padding-right: clamp(12px, 8cqw, 28px) !important; }
+.a-bib__bottom > span:first-child { font-size: clamp(14px, 7.2cqw, 24px) !important; white-space: nowrap; }
+.a-bib__team { font-size: clamp(7px, 3.6cqw, 12px) !important; white-space: nowrap; letter-spacing: .06em !important; display: inline !important; }
+.a-bib__bottom > span:first-child { font-size: clamp(16px, 8cqw, 24px) !important; }
+.a-bib__team { font-size: clamp(9px, 4.2cqw, 12px) !important; }
+/* Dossard étroit : points au-dessus, équipe en dessous, chacun sur une ligne, centrés */
+@container (max-width: 290px) {
+  .a-bib__bottom { flex-direction: column; align-items: center !important; justify-content: center; gap: 2px; padding-top: 8px !important; padding-bottom: 10px !important; }
+  .a-bib__bottom > span:first-child { font-size: clamp(18px, 9cqw, 24px) !important; }
+  .a-bib__team { font-size: clamp(9px, 4.6cqw, 11px) !important; }
+}

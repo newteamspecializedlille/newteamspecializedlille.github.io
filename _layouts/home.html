@@ -114,6 +114,49 @@ layout: default
     <p class="a-label">Challenges</p>
     <p style="font-size: 32px; font-weight: 800; font-style: italic; margin: 0; letter-spacing: -0.02em">LE CLASSEMENT INTERNE</p>
     <p class="a-muted" style="font-size: 16px; line-height: 1.5; margin: 0; max-width: 460px">Route et boue : les points de chaque course, recalculés à chaque mise à jour des résultats.</p>
+    {%- comment -%} Leader du challenge Route et du challenge Boue les plus récents (avec au moins un point) {%- endcomment -%}
+    {%- assign _lead_route = nil -%}{%- assign _lead_route_y = "" -%}{%- assign _lead_boue = nil -%}{%- assign _lead_boue_y = "" -%}
+    {%- for item in site.data -%}
+      {%- if item[1].challenge_year and item[1].challenge -%}
+        {%- assign _tot = 0 -%}
+        {%- for person in item[1].challenge -%}{%- assign _tot = _tot | plus: person[1] -%}{%- endfor -%}
+        {%- if _tot > 0 -%}
+          {%- assign _cy = item[1].challenge_year | append: "" -%}
+          {%- if item[0] contains "boue" -%}
+            {%- if _cy > _lead_boue_y -%}{%- assign _lead_boue_y = _cy -%}{%- assign _lead_boue = item[1] -%}{%- endif -%}
+          {%- else -%}
+            {%- if _cy > _lead_route_y -%}{%- assign _lead_route_y = _cy -%}{%- assign _lead_route = item[1] -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div class="a-leaders">
+      {%- for _k in (1..2) -%}
+        {%- if _k == 1 -%}{%- assign _ld = _lead_route -%}{%- assign _ly = _lead_route_y -%}{%- assign _lt = "route" -%}{%- assign _ln = "Challenge Route" -%}
+        {%- else -%}{%- assign _ld = _lead_boue -%}{%- assign _ly = _lead_boue_y -%}{%- assign _lt = "boue" -%}{%- assign _ln = "Challenge Boue" -%}{%- endif -%}
+        {%- if _ld -%}
+          {%- assign _lp = nil -%}
+          {%- for person in _ld.challenge -%}{%- if person[1] > 0 -%}{%- assign _lp = person -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if _lp -%}
+            {%- assign _lc = site.coureurs | where: "name", _lp[0] | first -%}
+            {%- assign _limg = _lc.image | default: "assets/images/specialized.webp" | replace: ".png", ".webp" -%}
+            <a class="a-leader velo-podium-card velo-podium-card--first" href="/challenge/?type={{ _lt }}&amp;year={{ _ly }}" aria-label="Leader {{ _ln }} {{ _ly }} : {{ _lp[0] }}, {{ _lp[1] }} points">
+              <span class="velo-podium-card__img-wrap">
+                <img class="velo-podium-card__img" src="{{ _limg | relative_url }}" alt="" loading="lazy">
+                <span class="velo-podium-card__leader-tag">{{ s.text.challenge.leader_tag | default: "SERIES LEADER" }}</span>
+              </span>
+              <span class="a-bib a-bib--1">
+                <span class="a-bib__pin a-bib__pin--tl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--tr" aria-hidden="true"></span>
+                <span class="a-bib__pin a-bib__pin--bl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--br" aria-hidden="true"></span>
+                <span class="a-bib__top"><span class="a-bib__name">{{ _lp[0] }}</span><span class="a-bib__event">{{ _ln }} {{ _ly }}</span></span>
+                <span class="a-bib__num" aria-hidden="true">1</span>
+                <span class="a-bib__bottom"><span>{{ _lp[1] }} pts</span><span class="a-bib__team">Team Specialized Lille</span></span>
+              </span>
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
     <a class="a-btn" href="/challenge/">Voir les challenges →</a>
   </div>
   <div>
