@@ -83,6 +83,10 @@ jobs:
           python notifications.py || echo "::warning::envoi des notifications en échec"
           rm -rf ../output.txt
 
+      - name: Versions WebP des photos de coureurs
+        # Crée les .webp manquants (détourages, photos fun, visages, photo d'équipe) ; ils sont commités à l'étape suivante.
+        run: python3 python_scripts/make_webp.py || echo "::warning::conversion WebP en échec"
+
       - name: Rebase on latest main (evite un push rejete apres un push manuel)
         run: git pull --rebase --autostash origin main || (git rebase --abort 2>/dev/null; true)
       - name: Save change in git
