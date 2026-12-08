@@ -847,3 +847,8 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 .a-leader .a-bib__rider-first { font-size: clamp(14px, 8.5cqw, 22px); opacity: .7; margin-top: 4px; letter-spacing: 0; }
 .a-leader .a-bib__top { padding: 10px 22px 8px; }
 .a-leader .a-bib__top .a-bib__name { font-size: clamp(11px, 6.4cqw, 18px); white-space: nowrap; }
+
+/* Podium challenges : la photo a toujours la même largeur que le dossard (max 320px), quel que soit l'écran */
+.velo-challenge-podium .velo-podium-card__img-wrap { width: min(100%, 320px) !important; margin-left: auto !important; margin-right: auto !important; }
+.velo-challenge-podium .a-bib { width: min(100%, 320px) !important; }
+.velo-challenge-podium > .velo-podium-card { min-width: 0; }

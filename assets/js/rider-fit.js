@@ -1,4 +1,4 @@
-/* Cadrage des photos détourées des leaders de challenge sur la home :
+/* Cadrage des photos détourées des podiums (page Challenges, leaders de la home) :
    le buste du coureur prend toute la largeur du dossard placé dessous, et la tête n'est jamais coupée.
    On mesure la zone visible (non transparente) de chaque image une fois chargée. */
 (function () {
@@ -40,7 +40,7 @@
     img.style.setProperty('position', 'absolute', 'important');   // hors du flux : la photo agrandie n'élargit pas la colonne
     img.style.setProperty('top', '0'); img.style.setProperty('left', '0');
   }
-  var SEL = '.a-leader .velo-podium-card__img-wrap > img.velo-podium-card__img';
+  var SEL = '.velo-podium-card__img-wrap > img.velo-podium-card__img';
   function all() { document.querySelectorAll(SEL).forEach(function (img) { if (img.complete && img.naturalWidth && img.offsetParent) fit(img); }); }
   document.querySelectorAll(SEL).forEach(function (img) { img.addEventListener('load', function () { fit(img); }); });
   all();
