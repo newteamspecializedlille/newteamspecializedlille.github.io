@@ -1,4 +1,22 @@
 <head>
+    {%- comment -%} Site fermé jusqu'à la présentation de l'équipe : voir teaser.lock / preview_code dans _data/settings.yml {%- endcomment -%}
+    {%- assign _tz = site.data.settings.teaser -%}
+    {%- if _tz.lock and _tz.date != "" %}
+    <script>
+    (function () {
+      var until = new Date({{ _tz.date | jsonify }}).getTime();
+      if (!(Date.now() < until)) return;
+      var code = new URLSearchParams(location.search).get('apercu');
+      try {
+        if (code === {{ _tz.preview_code | jsonify }}) localStorage.setItem('tsl-apercu', '1');
+        if (code === 'off') localStorage.removeItem('tsl-apercu');
+        if (localStorage.getItem('tsl-apercu') === '1') return;
+      } catch (e) {}
+      document.documentElement.style.visibility = 'hidden';
+      location.replace('{{ "/presentation/" | relative_url }}');
+    })();
+    </script>
+    {%- endif %}
 
     {%- include analytics.html -%}
 

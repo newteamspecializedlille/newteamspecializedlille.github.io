@@ -139,7 +139,7 @@ sitemap: false
   function tick() {
     var ms = target - new Date();
     if (ms <= 0) {
-      document.getElementById('cd').outerHTML = '<p class="soon">C’est maintenant !</p>';
+      document.getElementById('cd').outerHTML = '<p class="soon">C’est maintenant !</p>' + ({{ tz.lock | default: false | jsonify }} ? '<p class="soon"><a href="{{ "/" | relative_url }}" style="color:inherit">Découvrir le site →</a></p>' : '');
       clearInterval(t); return;
     }
     var s = Math.floor(ms / 1000);
