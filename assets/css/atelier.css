@@ -343,6 +343,8 @@ a { color: inherit; }
 
 /* ---------- Fiche coureur ---------- */
 .a-rider-page .a-studio__figure img { height: clamp(300px, 40vw, 560px); }
+.a-rider-page .a-studio__watermark { color: var(--a-ink); }
+.a-rider-page .a-studio__figure { z-index: 2; }
 .a-rider-tag { display: inline-block; background: var(--a-red); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .1em; padding: 6px 12px; margin-bottom: 8px; }
 .a-compare { width: 100%; border-collapse: collapse; }
 
