@@ -109,10 +109,10 @@ layout: default
 
   <nav class="a-wrap a-section a-race-nav" aria-label="Courses voisines" style="padding-top: 0">
     {%- if page.previous -%}{%- assign _pp = page.previous.title | split: " - " -%}{%- assign _ppn = _pp[1] -%}{%- capture _pn -%}{% include race-name.html name=_ppn %}{%- endcapture -%}
-    <a href="{{ page.previous.url }}"><span class="a-label">← Course précédente</span><b>{{ _pn | default: page.previous.title }}</b><span class="a-muted">{{ page.previous.date | date: "%d/%m/%Y" }}</span></a>
+    <a href="{{ page.previous.url }}"><span class="a-label">← <span class="a-hide-m">Course </span>précédente</span><b>{{ _pn | default: page.previous.title }}</b><span class="a-muted">{{ page.previous.date | date: "%d/%m/%Y" }}</span></a>
     {%- endif -%}
     {%- if page.next -%}{%- assign _np = page.next.title | split: " - " -%}{%- assign _npn = _np[1] -%}{%- capture _nn -%}{% include race-name.html name=_npn %}{%- endcapture -%}
-    <a href="{{ page.next.url }}" style="text-align: right"><span class="a-label">Course suivante →</span><b>{{ _nn | default: page.next.title }}</b><span class="a-muted">{{ page.next.date | date: "%d/%m/%Y" }}</span></a>
+    <a href="{{ page.next.url }}" style="text-align: right"><span class="a-label"><span class="a-hide-m">Course </span>suivante →</span><b>{{ _nn | default: page.next.title }}</b><span class="a-muted">{{ page.next.date | date: "%d/%m/%Y" }}</span></a>
     {%- endif -%}
   </nav>
 
