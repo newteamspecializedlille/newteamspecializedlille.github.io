@@ -524,9 +524,9 @@ html body table tr:hover td span.velo-rank.velo-rank--3 { border-top-color: var(
 .velo-footer__copy { margin: 0; font-size: 13px !important; letter-spacing: .04em !important; text-transform: none !important; color: var(--a-ink-muted) !important; }
 .velo-footer__links { gap: 4px 24px !important; }
 @media (max-width: 767px) {
-  .velo-footer { display: flex !important; flex-direction: column; align-items: flex-start !important; }
-  .velo-footer__copy { text-align: left !important; order: 3; }
-  .velo-footer__links { justify-content: flex-start !important; order: 2; }
+  .velo-footer { display: flex !important; flex-direction: column; align-items: center !important; text-align: center; }
+  .velo-footer__copy { text-align: center !important; order: 3; }
+  .velo-footer__links { justify-content: center !important; order: 2; }
 }
 .velo-footer__links a { color: var(--a-ink-muted) !important; min-height: var(--a-target); display: inline-flex; align-items: center; font-size: 14px !important; letter-spacing: .04em !important; text-transform: none !important; text-decoration: none; }
 .velo-footer__links a:hover { color: var(--a-ink) !important; }
