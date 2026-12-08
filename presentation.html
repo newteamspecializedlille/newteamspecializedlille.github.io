@@ -103,11 +103,6 @@ sitemap: false
       {%- if tz.date != "" or tz.place != "" -%}
       <p class="when" id="when">{% if tz.place != "" %}{{ tz.place }}{% endif %}<span id="when-date"></span></p>
       {%- endif -%}
-      <div class="links">
-        {%- if team.instagram != "" -%}<a class="btn btn--p" href="{{ team.instagram }}" target="_blank" rel="noopener">Suivre sur Instagram</a>{%- endif -%}
-        {%- if team.facebook != "" -%}<a class="btn{% if team.instagram == '' %} btn--p{% endif %}" href="{{ team.facebook }}" target="_blank" rel="noopener">Facebook</a>{%- endif -%}
-        <a class="btn" href="{{ '/blog/' | relative_url }}">Résultats {{ tz.season | minus: 1 }}</a>
-      </div>
     </div>
     <div>
       {%- if tz.date != "" -%}
