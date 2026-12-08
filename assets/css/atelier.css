@@ -84,7 +84,7 @@ a { color: inherit; }
   border-bottom: 0 !important;
 }
 .velo-nav__links a.active, .velo-nav__links a[aria-current="page"], .velo-nav__links a:hover { box-shadow: inset 0 -3px 0 var(--a-red); color: var(--a-ink) !important; border-bottom-color: transparent !important; }
-.velo-nav__burger { min-width: var(--a-target); min-height: var(--a-target); border: 1px solid var(--a-line) !important; border-radius: var(--a-radius); }
+.velo-nav__burger { min-width: var(--a-target); min-height: var(--a-target); border: 0 !important; border-radius: var(--a-radius); align-items: center; justify-content: center; padding: 0 !important; background: transparent !important; box-shadow: none !important; }
 .velo-nav__burger span { background: var(--a-ink) !important; }
 .velo-mobile-menu { background: var(--a-bg-000) !important; }
 .velo-mobile-menu a { color: var(--a-ink) !important; font-family: var(--a-font) !important; min-height: var(--a-target); }
