@@ -747,3 +747,10 @@ td .velo-race-table__of { font-size: 13px !important; }
 .a-race-strip--post { margin-top: 0; }
 /* Bandeau « dernières courses » : ligne rouge en haut ET en bas (home et course) */
 .a-race-strip { border-bottom: 3px solid var(--a-red) !important; }
+
+/* Palmarès coureur : au survol d'une ligne, le label de discipline s'inverse (fond plein, texte « évidé » couleur du fond de ligne) */
+.velo-race-table__row .velo-chip { transition: background-color .15s, color .15s; }
+.velo-race-table__row:hover .velo-chip { color: var(--a-bg-200) !important; }
+.velo-race-table__row:hover .velo-chip[data-disc="route"] { background: var(--a-sky) !important; }
+.velo-race-table__row:hover .velo-chip[data-disc="cx"] { background: var(--a-red) !important; }
+.velo-race-table__row:hover .velo-chip[data-disc="vtt"] { background: var(--a-teal) !important; }
