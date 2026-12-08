@@ -901,3 +901,8 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 
 /* Photo de groupe : toujours dans ses proportions (sur mobile, la hauteur fixe des portraits l'écrasait) */
 .a-studio__figure--team img { width: 100% !important; height: auto !important; object-fit: contain; }
+/* Mobile, accueil : le dégradé du fond descend jusqu'à la ligne rouge (le bandeau « 20 coureurs » n'a plus de fond noir) */
+@media (max-width: 767px) {
+  .a-home-hero__bar { background: transparent !important; }
+  .a-home-hero { background: radial-gradient(ellipse 130% 60% at 50% 78%, #3b3b3b, var(--a-bg-000) 75%) !important; }
+}
