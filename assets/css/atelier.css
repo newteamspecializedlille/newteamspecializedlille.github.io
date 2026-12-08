@@ -743,7 +743,7 @@ td .velo-race-table__of { font-size: 13px !important; }
 /* « NC » quand ni place ni statut : même taille que les places, en gris */
 .a-race-card .a-race-card__nc--none { font-size: 34px !important; font-weight: 800 !important; line-height: 1 !important; letter-spacing: .02em; color: var(--a-ink-muted) !important; }
 @media (max-width: 767px) { .a-race-card .a-race-card__nc--none { font-size: 26px !important; } }
-/* Bandeau en bas d'une page de course, avant le footer */
-.a-race-strip--post { margin-top: 48px; }
+/* Bandeau en bas d'une page de course : collé au bloc Précédente / Suivante */
+.a-race-strip--post { margin-top: 0; }
 /* Bandeau « dernières courses » : ligne rouge en haut ET en bas (home et course) */
 .a-race-strip { border-bottom: 3px solid var(--a-red) !important; }
