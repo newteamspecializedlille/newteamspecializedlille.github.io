@@ -1,3 +1,26 @@
+# Audit complet — 8 décembre 2026 (soir, après suppression de l'ancien thème)
+
+18 pages types × 2 largeurs (1280 px et 390 px) : accueil, 4 fiches coureur (dont 2 sans photo), 2 pages course, Résultats (pages 1 et 5), 3 pages par discipline, Challenges (2 saisons), Statistiques, Recherche, 404, Présentation.
+
+## Corrigé pendant l'audit
+- Palmarès des coureurs : noms de course bruts (« FEIGNIES2 », « LIEU ST AMAND3 ») → nettoyés comme ailleurs.
+- Résultats, pages du milieu sur mobile : la pagination débordait de 44 px → les numéros passent sur leur propre ligne.
+- Titre d'onglet des pages 2, 3… de Résultats : « Page 5 of 27 for Résultats » → « Résultats — page 5 sur 27 ».
+- Textes sous 12 px (labels des médailles, pagination, Précédente / Suivante, badges championnat, 404) → 12 px.
+
+## Résultat
+- Aucun débordement horizontal, aucune erreur JavaScript, aucune image cassée, aucune image sans texte alternatif, un seul H1 par page, description présente partout.
+- Poids hors images : environ 170 Ko par page (contre plus de 1,2 Mo avant la suppression de l'ancien thème).
+
+## Reste à voir (mineur)
+- Leaders des challenges sur mobile : en-tête du dossard à 11 px et « TEAM SPECIALIZED LILLE » à 10 px, pour tenir sur une ligne dans un dossard de 173 px.
+- Statistiques sur mobile : boutons de tri des colonnes 27 px de large (le tableau défile horizontalement).
+- Liens des noms dans les tableaux (palmarès, scratch) : 18-21 px de haut, mais toute la ligne est cliquable.
+- Photos des pages course et de la galerie coureur en JPG de 150 à 230 Ko : à convertir en WebP comme les portraits.
+- Tableau de la page Résultats sur mobile : défile horizontalement pour voir la colonne Résultat.
+
+---
+
 # Audit design — site Team Specialized Lille
 
 _Audit complet du 8 décembre 2026 sur la branche `design-atelier` (serveur local), ordinateur 1024 px et mobile 390 px, 11 pages : accueil, résultats, page par discipline, 2 courses, challenge, statistiques, 2 fiches coureur, présentation, 404. Mesures automatiques (tailles de texte, cibles tactiles, débordement, poids des images, titres) complétées par une relecture visuelle. L'audit du 6 décembre (ancienne version) est en fin de fichier._
