@@ -107,12 +107,21 @@ layout: default
     </div>
   </div>
 
-  <nav class="a-wrap a-section a-race-nav" aria-label="Courses voisines" style="padding-top: 0">
-    {%- if page.previous -%}{%- assign _pp = page.previous.title | split: " - " -%}{%- assign _ppn = _pp[1] -%}{%- capture _pn -%}{% include race-name.html name=_ppn %}{%- endcapture -%}
-    <a href="{{ page.previous.url }}"><span class="a-label">← <span class="a-hide-m">Course </span>précédente</span><b>{{ _pn | default: page.previous.title }}</b><span class="a-muted">{{ page.previous.date | date: "%d/%m/%Y" }}</span></a>
+  {%- assign _fr_m = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+  <nav class="a-race-nav" aria-label="Courses voisines">
+    {%- if page.previous -%}{%- assign _pp = page.previous.title | split: " - " -%}{%- assign _ppn = _pp[1] -%}{%- capture _pn -%}{% include race-name.html name=_ppn %}{%- endcapture -%}{%- assign _pm = page.previous.date | date: "%-m" | minus: 1 -%}
+    <a class="a-race-nav__link a-race-nav__link--prev" href="{{ page.previous.url }}" rel="prev">
+      <span class="a-race-nav__arrow" aria-hidden="true">←</span>
+      <span class="a-race-nav__text"><span class="a-label">Précédente<span class="a-hide-m"> · {{ page.previous.date | date: "%-d" }} {{ _fr_m[_pm] }}</span></span><b>{{ _pn | default: page.previous.title }}</b></span>
+    </a>
+    {%- else -%}<span class="a-race-nav__link is-empty" aria-hidden="true"></span>
     {%- endif -%}
-    {%- if page.next -%}{%- assign _np = page.next.title | split: " - " -%}{%- assign _npn = _np[1] -%}{%- capture _nn -%}{% include race-name.html name=_npn %}{%- endcapture -%}
-    <a href="{{ page.next.url }}" style="text-align: right"><span class="a-label"><span class="a-hide-m">Course </span>suivante →</span><b>{{ _nn | default: page.next.title }}</b><span class="a-muted">{{ page.next.date | date: "%d/%m/%Y" }}</span></a>
+    {%- if page.next -%}{%- assign _np = page.next.title | split: " - " -%}{%- assign _npn = _np[1] -%}{%- capture _nn -%}{% include race-name.html name=_npn %}{%- endcapture -%}{%- assign _nm = page.next.date | date: "%-m" | minus: 1 -%}
+    <a class="a-race-nav__link a-race-nav__link--next" href="{{ page.next.url }}" rel="next">
+      <span class="a-race-nav__text"><span class="a-label">Suivante<span class="a-hide-m"> · {{ page.next.date | date: "%-d" }} {{ _fr_m[_nm] }}</span></span><b>{{ _nn | default: page.next.title }}</b></span>
+      <span class="a-race-nav__arrow" aria-hidden="true">→</span>
+    </a>
+    {%- else -%}<span class="a-race-nav__link is-empty" aria-hidden="true"></span>
     {%- endif -%}
   </nav>
 

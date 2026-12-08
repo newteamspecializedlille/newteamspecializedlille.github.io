@@ -398,19 +398,24 @@ a { color: inherit; }
 .velo-post__content table.a-scratch tbody tr.is-team:hover td { background: rgba(255, 255, 255, 0.16) !important; }
 .velo-post__header, .velo-post__stats-col { display: none !important; }
 .velo-post__gallery { background: transparent !important; gap: 8px !important; }
-.a-race-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
-.a-race-nav a { display: flex; flex-direction: column; gap: 4px; padding: 20px 24px; border: 1px solid var(--a-line); border-radius: var(--a-radius); background: var(--a-bg-200); text-decoration: none !important; color: var(--a-ink) !important; }
-.a-race-nav a b { font-size: 22px; }
+/* Courses voisines : bandeau noir pleine largeur, deux moitiés, grande flèche qui glisse au survol */
+.a-race-nav { display: grid; grid-template-columns: 1fr 1fr; background: var(--a-bg-000); border-top: 1px solid var(--a-line); margin-top: 24px; }
+.a-race-nav__link { display: flex; align-items: center; gap: 24px; min-width: 0; padding: 36px var(--a-margin); text-decoration: none !important; color: var(--a-ink) !important; transition: background .2s ease; }
+.a-race-nav__link--next { justify-content: flex-end; text-align: right; border-left: 1px solid var(--a-line); }
+.a-race-nav__link.is-empty + .a-race-nav__link--next { border-left: 0; }
+.a-race-nav__text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.a-race-nav__text b { font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; font-style: italic; letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-race-nav__arrow { flex: none; font-size: 32px; line-height: 1; color: var(--a-ink-muted); transition: transform .2s ease, color .2s ease; }
+.a-race-nav__link:hover { background: var(--a-bg-200); }
+.a-race-nav__link:hover .a-race-nav__arrow { color: var(--a-ink); }
+.a-race-nav__link--prev:hover .a-race-nav__arrow { transform: translateX(-6px); }
+.a-race-nav__link--next:hover .a-race-nav__arrow { transform: translateX(6px); }
 @media (max-width: 767px) {
-  .a-race-nav { grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--a-line); border-radius: var(--a-radius); background: var(--a-bg-200); overflow: hidden; padding: 0 !important; margin: 0 var(--a-margin) 40px; }
+  .a-race-nav__link { gap: 10px; padding: 18px 16px; }
+  .a-race-nav__text b { font-size: 18px; }
+  .a-race-nav__text .a-label { font-size: 11px; }
+  .a-race-nav__arrow { font-size: 22px; }
   .a-hide-m { display: none; }
-  .a-race-nav .a-label::first-letter { text-transform: uppercase; }
-  .a-race-nav a { border: 0; border-radius: 0; background: transparent; padding: 14px 16px; min-width: 0; }
-  .a-race-nav a + a { border-left: 1px solid var(--a-line); }
-  .a-race-nav a:only-child[style*="right"] { grid-column: 2; }
-  .a-race-nav a .a-label { font-size: 11px; }
-  .a-race-nav a b { font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .a-race-nav a .a-muted { font-size: 13px; }
 }
 @media (max-width: 767px) {
   .a-mc { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
