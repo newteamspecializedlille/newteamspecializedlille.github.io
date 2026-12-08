@@ -282,6 +282,15 @@ a { color: inherit; }
 .velo-post__content.is-enhanced .a-src { display: none !important; }
 .a-scratch tbody tr:not(.is-team) { display: none; }
 .a-scratch.is-open tbody tr:not(.is-team) { display: table-row; }
+/* Titre du scratch : « Scratch » en titre, nombre de participants en petit libellé */
+.velo-post__content h3.a-h2 {
+  display: block; font-size: clamp(26px, 2.4vw, 32px) !important; font-weight: 700 !important; letter-spacing: 0 !important;
+  text-transform: none !important; color: var(--a-ink) !important; margin: 0 0 6px !important; padding-bottom: 0 !important; border-bottom: 0 !important;
+}
+.velo-post__content h3.a-h2 + p.a-label {
+  font-size: 13px !important; font-weight: 700 !important; letter-spacing: .06em !important; line-height: 1.4 !important;
+  text-transform: uppercase; color: var(--a-ink-muted) !important; margin: 0 0 16px !important;
+}
 /* Lignes de l'équipe : fond éclairci, trait blanc, texte plein ; les autres coureurs passent en gris */
 .velo-post__content table.a-scratch tbody tr.is-team td { background: rgba(255, 255, 255, 0.1) !important; color: var(--a-ink) !important; box-shadow: none; border-bottom-color: rgba(255, 255, 255, 0.18) !important; }
 .velo-post__content table.a-scratch tbody tr.is-team td:first-child { box-shadow: inset 4px 0 0 var(--a-ink) !important; font-weight: 700; }
