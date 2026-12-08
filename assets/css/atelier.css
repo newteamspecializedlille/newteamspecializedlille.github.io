@@ -111,16 +111,16 @@ a { color: inherit; }
 .a-btn--primary { background: var(--a-ink); color: var(--a-ink-inverse) !important; }
 .a-btn:hover { background: var(--a-ink); color: var(--a-ink-inverse) !important; }
 .a-btn--primary:hover { background: #ffffff; }
+/* Filtres en onglets : texte gris, onglet actif blanc souligné de rouge (comme le menu) */
 .a-pill, .velo-blog-filter, .velo-disc-filter, .velo-challenge-picker__btn, .velo-home-roster__filter {
-  display: inline-flex !important; align-items: center; justify-content: center;
-  min-height: var(--a-target) !important; padding: 0 18px !important;
-  border: 1px solid var(--a-line) !important; border-radius: var(--a-pill) !important;
-  background: var(--a-bg-400) !important; color: var(--a-ink) !important;
-  font: 500 15px var(--a-font) !important; letter-spacing: 0 !important; text-transform: none !important;
-  text-decoration: none !important; white-space: nowrap; cursor: pointer;
+  position: relative; display: inline-flex !important; align-items: center; justify-content: center;
+  min-height: var(--a-target) !important; padding: 0 !important; margin: 0 !important;
+  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important;
+  color: var(--a-ink-muted) !important; font: 600 16px var(--a-font) !important; letter-spacing: 0 !important; text-transform: none !important;
+  text-decoration: none !important; white-space: nowrap; cursor: pointer; transition: color .15s ease, box-shadow .15s ease;
 }
 .a-pill.is-active, .velo-blog-filter.is-active, .velo-disc-filter.is-active, .velo-challenge-picker__btn.is-active, .velo-home-roster__filter.is-active {
-  background: var(--a-ink) !important; color: var(--a-ink-inverse) !important; border-color: var(--a-ink) !important;
+  color: var(--a-ink) !important; background: transparent !important; box-shadow: inset 0 -3px 0 var(--a-red) !important;
 }
 .velo-challenge-picker__year select {
   min-height: var(--a-target); min-width: 96px; padding: 0 12px; border-radius: var(--a-radius);
@@ -136,17 +136,17 @@ a { color: inherit; }
 .a-tag--cx, .velo-chip[data-disc="cx"] { color: var(--a-red-text) !important; border-color: var(--a-red) !important; }
 .a-tag--vtt, .velo-chip[data-disc="vtt"] { color: var(--a-teal) !important; border-color: var(--a-teal) !important; }
 
-/* Groupes de pastilles : l'ancien thème les enfermait dans un cadre et les collait */
+/* Groupes de filtres : onglets alignés sur un filet */
 .velo-disc-filters, .velo-challenge-picker__group, .velo-blog-filters__group, .velo-home-roster__filters, .velo-team__filters {
-  display: flex !important; flex-wrap: wrap; gap: 8px !important; border: 0 !important; overflow: visible !important; background: transparent !important; box-shadow: none !important;
+  display: flex !important; flex-wrap: wrap; gap: 0 28px !important; border: 0 !important; overflow: visible !important; background: transparent !important;
+  box-shadow: inset 0 -1px 0 var(--a-line) !important;
 }
-.velo-challenge-picker__btn + .velo-challenge-picker__btn, .velo-blog-filter + .velo-blog-filter, .velo-blog-filter:first-child { border-left: 1px solid var(--a-line) !important; }
-.a-pill:hover, .velo-blog-filter:hover, .velo-disc-filter:hover, .velo-challenge-picker__btn:hover, .velo-home-roster__filter:hover { background: var(--a-bg-300) !important; color: var(--a-ink) !important; border-color: var(--a-ink-muted) !important; }
-.a-pill.is-active:hover, .velo-blog-filter.is-active:hover, .velo-disc-filter.is-active:hover, .velo-challenge-picker__btn.is-active:hover, .velo-home-roster__filter.is-active:hover { background: var(--a-ink) !important; color: var(--a-ink-inverse) !important; border-color: var(--a-ink) !important; }
+.velo-challenge-picker__btn + .velo-challenge-picker__btn, .velo-blog-filter + .velo-blog-filter, .velo-blog-filter:first-child { border-left: 0 !important; }
+.a-pill:hover, .velo-blog-filter:hover, .velo-disc-filter:hover, .velo-challenge-picker__btn:hover, .velo-home-roster__filter:hover { background: transparent !important; color: var(--a-ink) !important; }
+.a-pill.is-active:hover, .velo-blog-filter.is-active:hover, .velo-disc-filter.is-active:hover, .velo-challenge-picker__btn.is-active:hover, .velo-home-roster__filter.is-active:hover { color: var(--a-ink) !important; }
 .velo-challenge-picker__btn:disabled { opacity: .35; cursor: not-allowed; }
-.velo-challenge-picker__year { font-size: 13px !important; letter-spacing: .06em !important; }
+.velo-challenge-picker__year { font-size: 13px !important; letter-spacing: .06em !important; margin-left: 16px; }
 .velo-challenge-picker__year select { border-radius: var(--a-radius) !important; border-width: 1px !important; }
-.velo-disc-filter { min-height: 40px !important; padding: 0 16px !important; font-size: 15px !important; }
 .velo-coureur__results-header { align-items: center !important; gap: 16px; flex-wrap: wrap; border-bottom: 0 !important; }
 
 /* ---------- Places et médailles ---------- */
