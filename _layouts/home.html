@@ -142,13 +142,13 @@ layout: default
             <a class="a-leader velo-podium-card velo-podium-card--first" href="/challenge/?type={{ _lt }}&amp;year={{ _ly }}" aria-label="Leader {{ _ln }} {{ _ly }} : {{ _lp[0] }}, {{ _lp[1] }} points">
               <span class="velo-podium-card__img-wrap">
                 <img class="velo-podium-card__img" src="{{ _limg | relative_url }}" alt="" loading="lazy">
-                <span class="velo-podium-card__leader-tag">{{ s.text.challenge.leader_tag | default: "SERIES LEADER" }}</span>
               </span>
               <span class="a-bib a-bib--1">
                 <span class="a-bib__pin a-bib__pin--tl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--tr" aria-hidden="true"></span>
                 <span class="a-bib__pin a-bib__pin--bl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--br" aria-hidden="true"></span>
-                <span class="a-bib__top"><span class="a-bib__name">{{ _lp[0] }}</span><span class="a-bib__event">{{ _ln }} {{ _ly }}</span></span>
-                <span class="a-bib__num" aria-hidden="true">1</span>
+                {%- assign _lnp = _lp[0] | split: " " -%}
+                <span class="a-bib__top"><span class="a-bib__name">{{ _ln }} {{ _ly }}</span></span>
+                <span class="a-bib__rider"><span class="a-bib__rider-last">{{ _lnp[0] }}</span><span class="a-bib__rider-first">{{ _lnp | shift | join: " " }}</span></span>
                 <span class="a-bib__bottom"><span>{{ _lp[1] }} pts</span><span class="a-bib__team">Team Specialized Lille</span></span>
               </span>
             </a>
@@ -156,7 +156,6 @@ layout: default
         {%- endif -%}
       {%- endfor -%}
     </div>
-    <a class="a-btn" href="/challenge/">Voir les challenges →</a>
   </div>
   <div>
     <p class="a-label">Statistiques{% if route_stats %} · route {{ route_year }}{% endif %}</p>
