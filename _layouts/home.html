@@ -88,7 +88,8 @@ layout: default
         <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}">
           {%- if coureur.image -%}
             {%- assign fun_src = coureur.image | replace: "nobg", "fun" -%}
-            <span class="a-rider__media">
+            {%- assign _is_default = false -%}{%- if coureur.image contains "specialized.webp" -%}{%- assign _is_default = true -%}{%- endif -%}
+            <span class="a-rider__media{% if fun_src != coureur.image %} has-fun{% endif %}{% if _is_default %} is-default{% endif %}">
               <img src="{{ coureur.image | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
               {%- if fun_src != coureur.image -%}<img class="a-rider__fun" src="{{ fun_src | relative_url }}" alt="" aria-hidden="true" loading="lazy">{%- endif -%}
             </span>

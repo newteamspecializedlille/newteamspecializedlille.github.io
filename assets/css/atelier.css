@@ -260,7 +260,8 @@ a { color: inherit; }
 .a-rider__media { position: relative; display: block; overflow: hidden; }
 .a-rider__media img { transition: opacity .35s ease, transform .35s ease; }
 .a-rider__media .a-rider__fun { position: absolute; inset: 0; opacity: 0; }
-.a-rider:hover .a-rider__media img:not(.a-rider__fun), .a-rider:focus-visible .a-rider__media img:not(.a-rider__fun) { opacity: 0; transform: scale(1.04); }
+.a-rider:hover .a-rider__media.has-fun img:not(.a-rider__fun), .a-rider:focus-visible .a-rider__media.has-fun img:not(.a-rider__fun) { opacity: 0; transform: scale(1.04); }
+.a-rider__media.is-default img { object-fit: contain; object-position: center; padding: 48px; box-sizing: border-box; }
 .a-rider:hover .a-rider__fun, .a-rider:focus-visible .a-rider__fun { opacity: 1; transform: scale(1.04); }
 .a-rider__ini { display: flex; align-items: center; justify-content: center; font-size: 64px; font-weight: 800; color: #444; }
 .a-rider__meta { padding: 12px 14px 14px; }
