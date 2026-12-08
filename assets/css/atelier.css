@@ -898,3 +898,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 @media (min-width: 1024px) {
   .a-teasers--home .a-leaders, .a-teasers--home .a-stat-tiles { margin-top: auto !important; margin-bottom: auto !important; }
 }
+
+/* Photo de groupe : toujours dans ses proportions (sur mobile, la hauteur fixe des portraits l'écrasait) */
+.a-studio__figure--team img { width: 100% !important; height: auto !important; object-fit: contain; }
