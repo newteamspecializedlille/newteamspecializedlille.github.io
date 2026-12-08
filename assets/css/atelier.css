@@ -906,3 +906,5 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
   .a-home-hero__bar { background: transparent !important; }
   .a-home-hero { background: radial-gradient(ellipse 130% 60% at 50% 78%, #3b3b3b, var(--a-bg-000) 75%) !important; }
 }
+/* Accueil : la ligne « 20 coureurs · Route · CX · VTT · Est. 2022 » plus lisible */
+.a-home-hero__bar .a-label { font-size: clamp(14px, 1.2vw, 17px) !important; font-weight: 800 !important; letter-spacing: .1em !important; color: #fff !important; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
