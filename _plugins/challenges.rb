@@ -16,6 +16,9 @@ module Challenges
 
   module_function
 
+  # Places prises en compte pour départager deux coureurs à égalité de points (1re, 2e, 3e…).
+  TIEBREAK_PLACES = 200
+
   # Points d'un résultat : barème de la place + participation ; un abandon vaut 0 (ou la participation si la règle l'autorise).
   def points_for(result, scale, abandon_counts)
     if result["status"]
@@ -59,11 +62,18 @@ module Challenges
 
   def build(kind, season, members, scale, abandon_counts)
     disciplines = DISCIPLINES.fetch(kind)
+    # Égalité de points : départage par le nombre de 1res places, puis de 2es, de 3es, etc. ; ensuite par le nom.
     totals = members.map do |member|
       results = disciplines.flat_map { |d| (member[d] || {})[season] || [] }
-      [member["name"], results.sum { |r| points_for(r, scale, abandon_counts) }]
+      places = Array.new(TIEBREAK_PLACES, 0)
+      results.each do |r|
+        rank = r["rank"]
+        places[rank - 1] += 1 if rank.is_a?(Integer) && rank.between?(1, TIEBREAK_PLACES)
+      end
+      [member["name"], results.sum { |r| points_for(r, scale, abandon_counts) }, places]
     end
-    ranking = totals.sort_by { |name, points| [-points, name] }.to_h
+    ranking = totals.sort_by { |name, points, places| [-points, *places.map { |n| -n }, name] }
+                    .map { |name, points, _| [name, points] }.to_h
     scale.merge(
       "update_date" => french_date(last_result_date(members, disciplines, season)),
       "update_iso" => last_result_date(members, disciplines, season).to_s,
@@ -87,6 +97,10 @@ module Challenges
     end
     riders.sort_by! { |r| [-r["places"].sum, r["name"]] }
     place_counts = (0..9).map { |i| riders.sum { |r| r["places"][i] } }
+    # Nombre de courses distinctes de la saison (une course = discipline + date + nom, toutes catégories confondues)
+    events = members.flat_map do |m|
+      disciplines.flat_map { |d| ((m[d] || {})[season] || []).map { |r| [d, r["date"], r["raceName"].to_s.strip.upcase] } }
+    end.uniq.size
     {
       "year" => season.to_i,
       "kind" => kind == "boue" ? "boue" : "route",
@@ -95,6 +109,7 @@ module Challenges
       "summary" => {
         "riders" => riders.size,
         "races" => riders.sum { |r| r["races"] },
+        "events" => events,
         "top_10_finishes" => place_counts.sum,
         "place_counts" => place_counts,
         "challenge_points" => riders.sum { |r| r["challenge_points"] }

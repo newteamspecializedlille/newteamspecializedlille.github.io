@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Socle — remplace l'ancien thème (Bootstrap + style.css « Geekfolio » + plugins)
+   On ne garde que les règles de base dont velo-design.css et atelier.css dépendent.
+   Chargé avant velo-design.css et atelier.css.
+   ========================================================================== */
+
+/* Remise à zéro */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; list-style: none; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  color: #fff; background-color: #1a1a1a; font-size: 16px; font-weight: 400; line-height: 1.5;
+  overflow-x: hidden !important; -webkit-tap-highlight-color: transparent;
+}
+main { position: relative; z-index: 5; }
+[hidden] { display: none !important; }
+
+/* Titres et texte */
+h1, h2, h3, h4, h5, h6 { font-weight: 500; line-height: 1.3; margin-bottom: .2rem; }
+h1 { font-size: 70px; } h2 { font-size: 50px; } h3 { font-size: 40px; }
+h4 { font-size: 30px; } h5 { font-size: 25px; } h6 { font-size: 20px; }
+p { line-height: 1.8; font-size: 15px; font-weight: 400; color: #c6c8c9; margin: 0; }
+b, strong { font-weight: bolder; }
+small { font-size: .875em; }
+sub, sup { position: relative; font-size: .75em; line-height: 0; vertical-align: baseline; }
+sup { top: -.5em; } sub { bottom: -.25em; }
+span { display: inline-block; }
+a, a:hover { color: inherit; }
+a { display: inline-block; text-decoration: none; }
+
+/* Médias */
+img, svg { vertical-align: middle; }
+img { width: 100%; height: auto; }
+figure { margin: 0; }
+
+/* Tableaux */
+table { caption-side: bottom; border-collapse: collapse; }
+caption { padding-top: .5rem; padding-bottom: .5rem; color: rgba(255, 255, 255, .75); text-align: left; }
+tr, th, td { text-align: center; position: relative; border: 1px solid rgba(255, 255, 255, 0.08) !important; }
+
+/* Formulaires */
+button, input, optgroup, select, textarea { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; }
+button, select { text-transform: none; }
+button { border-radius: 0; }
+button, [type="button"], [type="reset"], [type="submit"] { -webkit-appearance: button; }
+button:not(:disabled), [type="button"]:not(:disabled), [type="submit"]:not(:disabled) { cursor: pointer; }
+label { display: inline-block; }
+
+/* Barre de défilement fine */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.02); }
+::-webkit-scrollbar-thumb { background: #888; border-radius: 40px; }

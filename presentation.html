@@ -1,0 +1,153 @@
+---
+layout: null
+permalink: /presentation/
+title: Présentation de l'équipe
+sitemap: false
+---
+{%- assign tz = site.data.settings.teaser -%}
+{%- assign team = site.data.settings.team -%}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ tz.title }} {{ tz.season }} · Team Specialized Lille</title>
+  <meta name="description" content="{{ tz.message | newline_to_br | replace: '<br />', ' ' | strip_newlines }}">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:title" content="{{ tz.title }} {{ tz.season }} · Team Specialized Lille">
+  <meta property="og:description" content="{{ tz.message | newline_to_br | replace: '<br />', ' ' | strip_newlines }}">
+  <meta property="og:image" content="{{ 'assets/imgs/team/team_2026.png' | absolute_url }}">
+  <link rel="shortcut icon" href="{{ 'assets/images/favicons/favicon.ico' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #111; --ink: #f8f8f8; --mut: #a3a3a3; --line: #3d3d3d; --red: #E8002D; --sky: #a9d8f2; --teal: #14cf93; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: var(--ink); font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .t { position: relative; min-height: 100vh; min-height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+         background: radial-gradient(ellipse 90% 70% at 50% 78%, #3b3b3b, #111 60%, #000 100%); }
+    .stripe { height: 12px; background: linear-gradient(60deg, #ade8ea 0 19%, #83b1c0 19% 24%, #233647 24% 29%, #232a35 29% 33%, #233647 33% 37%, #427b73 37% 41%, #98cfb4 41% 45%, #a8f5a2 45% 100%); }
+    .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px clamp(16px, 4vw, 64px) 0; }
+    .logo { font-size: clamp(18px, 2vw, 26px); font-weight: 800; font-style: italic; letter-spacing: -0.02em; text-transform: uppercase; text-decoration: none; }
+    .site { font-size: 14px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mut); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+    .site:hover { color: var(--ink); }
+    .stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-height: 0; }
+    .wm { position: absolute; top: clamp(4px, 2vh, 24px); left: 0; right: 0; margin: 0; text-align: center; font-size: clamp(140px, 30vw, 460px); line-height: .85; font-weight: 800; font-style: italic; letter-spacing: -0.05em; color: #242424; user-select: none; pointer-events: none; }
+    .riders { position: relative; display: flex; justify-content: center; align-items: flex-end; width: 100%; height: clamp(260px, 52vh, 620px); }
+    .riders img { height: 100%; width: auto; margin-left: calc(clamp(260px, 52vh, 620px) * -0.5); filter: brightness(0) drop-shadow(0 0 1px rgba(169, 216, 242, .55)) drop-shadow(0 0 18px rgba(169, 216, 242, .12)); opacity: 0; transform: translateY(16px); animation: rise .9s ease forwards; }
+    .riders img:first-child { margin-left: 0; }
+    .riders img:nth-child(odd) { height: 92%; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .q { position: absolute; left: 50%; top: 46%; transform: translate(-50%, -50%); font-size: clamp(64px, 12vw, 180px); font-weight: 800; color: var(--red); text-shadow: 0 6px 30px rgba(0,0,0,.6); opacity: 0; animation: rise .8s ease 1.2s forwards; }
+    .bottom { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 24px 48px; padding: 0 clamp(16px, 4vw, 64px) clamp(24px, 5vh, 56px); margin-top: -8vh; }
+    .lab { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); }
+    h1 { margin: 10px 0 0; font-size: clamp(40px, 6vw, 96px); line-height: .95; font-weight: 800; font-style: italic; letter-spacing: -0.03em; text-transform: uppercase; }
+    h1::before { content: ""; display: block; width: 56px; height: 4px; background: var(--red); margin-bottom: 18px; }
+    .msg { margin: 16px 0 0; max-width: 620px; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: #d4d4d4; }
+    .when { margin: 18px 0 0; font-size: clamp(16px, 1.4vw, 20px); font-weight: 700; }
+    .when span { color: var(--mut); font-weight: 500; }
+    .cd { display: flex; gap: 10px; }
+    .cd div { min-width: clamp(70px, 7vw, 110px); padding: 16px 10px 12px; background: rgba(0,0,0,.6); border: 1px solid var(--line); border-top: 3px solid var(--red); border-radius: 4px; text-align: center; }
+    .cd b { display: block; font-size: clamp(36px, 4vw, 64px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+    .cd small { display: block; margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
+    .soon { font-size: clamp(20px, 2vw, 28px); font-weight: 800; font-style: italic; text-transform: uppercase; color: var(--teal); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 1px solid var(--ink); border-radius: 4px; font-weight: 700; font-size: 16px; text-decoration: none; }
+    .btn--p { background: var(--ink); color: #2c2c2c; }
+    .btn:hover { background: var(--ink); color: #2c2c2c; }
+    .fs { position: fixed; right: 12px; bottom: 12px; z-index: 5; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 50%; background: rgba(0,0,0,.6); color: var(--mut); font-size: 18px; cursor: pointer; }
+    .fs:hover { color: var(--ink); }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    @media (max-width: 767px) {
+      .bottom { grid-template-columns: 1fr; margin-top: 0; }
+      .riders { height: 46vh; }
+      .riders img { margin-left: calc(46vh * -0.5); }
+      h1 { font-size: 36px; }
+      .riders img:nth-child(n+6) { display: none; }
+      .fs { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { .riders img, .q { animation: none; opacity: 1; transform: none; } .q { transform: translate(-50%, -50%); } }
+  </style>
+</head>
+<body>
+<main class="t">
+  <div>
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="top">
+      <a class="logo" href="{{ '/' | relative_url }}">Team Specialized Lille</a>
+    </div>
+  </div>
+
+  <div class="stage" aria-hidden="true">
+    <p class="wm">{{ tz.season }}</p>
+    <div class="riders">
+      {%- assign shown = 0 -%}
+      {%- for c in site.coureurs -%}
+        {%- if c.image and c.image contains "/nobg/" and shown < 9 -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <img src="{{ c.image | replace: ".png", ".webp" | relative_url }}" alt="" style="animation-delay: {{ shown | times: 0.08 }}s">
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <span class="q">?</span>
+  </div>
+
+  <div class="bottom">
+    <div>
+      <p class="lab">Saison {{ tz.season }} · {{ team.disciplines }}</p>
+      <h1>{{ tz.title }}</h1>
+      <p class="msg">{{ tz.message | newline_to_br }}</p>
+      {%- if tz.date != "" or tz.place != "" -%}
+      <p class="when" id="when">{% if tz.place != "" %}{{ tz.place }}{% endif %}<span id="when-date"></span></p>
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if tz.date != "" -%}
+      <div class="cd" id="cd" role="timer" aria-label="Compte à rebours avant la présentation">
+        <div><b id="cd-d">–</b><small>jours</small></div>
+        <div><b id="cd-h">–</b><small>heures</small></div>
+        <div><b id="cd-m">–</b><small>min</small></div>
+        <div><b id="cd-s">–</b><small>s</small></div>
+      </div>
+      {%- else -%}
+      <p class="soon">Date annoncée bientôt</p>
+      {%- endif -%}
+    </div>
+  </div>
+</main>
+<button type="button" class="fs" id="fs" aria-label="Plein écran" title="Plein écran (écran sur place)">⛶</button>
+
+<script>
+(function () {
+  var iso = {{ tz.date | jsonify }};
+  var fs = document.getElementById('fs');
+  fs.addEventListener('click', function () {
+    if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+  });
+  if (!iso) return;
+  var target = new Date(iso);
+  if (isNaN(target)) return;
+  var whenDate = document.getElementById('when-date');
+  if (whenDate) {
+    var txt = target.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + target.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+    whenDate.textContent = (whenDate.parentNode.firstChild && whenDate.parentNode.firstChild.nodeType === 3 && whenDate.parentNode.firstChild.textContent.trim() ? ' · ' : '') + txt;
+  }
+  var el = { d: document.getElementById('cd-d'), h: document.getElementById('cd-h'), m: document.getElementById('cd-m'), s: document.getElementById('cd-s') };
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function tick() {
+    var ms = target - new Date();
+    if (ms <= 0) {
+      document.getElementById('cd').outerHTML = '<p class="soon">C’est maintenant !</p>' + ({{ tz.lock | default: false | jsonify }} ? '<p class="soon"><a href="{{ "/" | relative_url }}" style="color:inherit">Découvrir le site →</a></p>' : '');
+      clearInterval(t); return;
+    }
+    var s = Math.floor(ms / 1000);
+    el.d.textContent = Math.floor(s / 86400); el.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    el.m.textContent = pad(Math.floor(s % 3600 / 60)); el.s.textContent = pad(s % 60);
+  }
+  var t = setInterval(tick, 1000); tick();
+})();
+</script>
+</body>
+</html>

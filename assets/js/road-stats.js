@@ -15,7 +15,19 @@
 
     button.type = "button";
     button.className = "velo-road-stats__sort";
-    button.textContent = label + " ";
+    var long = document.createElement("span");
+    long.className = "velo-road-stats__long";
+    long.textContent = label;
+    button.appendChild(long);
+    if (header.dataset.short && header.dataset.short !== label) {
+      long.classList.add("has-short");
+      var short = document.createElement("span");
+      short.className = "velo-road-stats__short";
+      short.setAttribute("aria-hidden", "true");
+      short.textContent = header.dataset.short;
+      button.appendChild(short);
+    }
+    button.appendChild(document.createTextNode(" "));
     indicator.className = "velo-road-stats__sort-indicator";
     indicator.setAttribute("aria-hidden", "true");
     indicator.textContent = "\u2195";

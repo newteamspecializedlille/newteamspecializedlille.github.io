@@ -7,18 +7,22 @@ layout: default
 {% assign current_cat = page.title | downcase %}
 
 <!-- Hero -->
-<section class="velo-blog-hero">
-  <h1 class="velo-blog-hero__title">{{ t.blog.hero_title }}</h1>
-  <p class="velo-blog-hero__sub">{{ t.blog.hero_sub }}</p>
-</section>
+<header class="a-studio a-studio--plain">
+  <p class="a-studio__watermark" aria-hidden="true">RÉSULTATS</p>
+  <div class="a-studio__text">
+    <p class="a-crumb"><a href="/blog/">Toutes les courses</a></p>
+    <h1>{{ page.title | default: t.blog.hero_title }}</h1>
+    <p class="a-lead a-muted">{{ t.blog.hero_sub }}</p>
+  </div>
+</header>
 
 <!-- Filter Bar -->
 <section class="velo-blog-filters" id="velo-blog-filter-bar">
   <span class="velo-blog-filters__label">{{ t.filter_label }}</span>
   <div class="velo-blog-filters__group">
-    <a class="velo-blog-filter" href="/blog/" data-track="filter_results" data-track-filter="all">{{ t.all }}</a>
-    <a class="velo-blog-filter{% if current_cat == 'route' %} is-active{% endif %}" href="/categories/route/" data-track="filter_results" data-track-filter="route">ROUTE</a>
-    <a class="velo-blog-filter{% if current_cat == 'cyclo-cross' or current_cat == 'cyclo cross' %} is-active{% endif %}" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">CX</a>
+    <a class="velo-blog-filter" href="/blog/" data-track="filter_results" data-track-filter="all">Tous</a>
+    <a class="velo-blog-filter{% if current_cat == 'route' %} is-active{% endif %}" href="/categories/route/" data-track="filter_results" data-track-filter="route">Route</a>
+    <a class="velo-blog-filter{% if current_cat == 'cyclo-cross' or current_cat == 'cyclo cross' %} is-active{% endif %}" href="/categories/cyclo-cross/" data-track="filter_results" data-track-filter="cx">Cyclo-cross</a>
     <a class="velo-blog-filter{% if current_cat == 'vtt' %} is-active{% endif %}" href="/categories/vtt/" data-track="filter_results" data-track-filter="vtt">VTT</a>
   </div>
 </section>
@@ -38,12 +42,15 @@ layout: default
       <tbody>
         {% for post in page.posts %}
           {% assign title_parts = post.title | split: " - " %}
+          {% assign race_raw = title_parts[1] %}
+          {%- capture race_name -%}{% include race-name.html name=race_raw %}{%- endcapture -%}
 
-          {% assign _best = 9999 %}
+          {% assign _best = 9999 %}{% assign _status = "" %}
           {% assign _parts = post.content | split: " : " %}
           {% for _part in _parts offset:1 %}
             {% assign _numstr = _part | split: "<" | first | strip %}
             {% assign _num = _numstr | plus: 0 %}
+            {% if _num == 0 and _status == "" and _numstr != "" and _numstr.size <= 4 %}{% assign _status = _numstr | upcase %}{% endif %}
             {% if _num > 0 and _num < _best %}
               {% assign _best = _num %}
             {% endif %}
@@ -54,7 +61,7 @@ layout: default
 
           <tr class="velo-blog-table__row" data-category="{{ _cat }}" onclick="window.location='{{ post.url }}'">
             <td class="velo-blog-table__date">{{ post.date | date: "%-d" }} {{ months_fr[_month_idx] }} {{ post.date | date: "%Y" }}</td>
-            <td class="velo-blog-table__name">{{ title_parts[1] | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
+            <td class="velo-blog-table__name">{{ race_name | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
             <td class="velo-blog-table__disc">
               {% if _cat %}<span class="velo-chip">{{ _cat }}</span>{% endif %}
             </td>
@@ -64,6 +71,7 @@ layout: default
                 {% elsif _best == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
                 {% elsif _best == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
                 {% else %}<span class="velo-rank">{{ _best }}<sup>e</sup></span>{% endif %}
+              {% elsif _status != "" %}<span class="a-ab">{{ _status }}</span>
               {% endif %}
             </td>
           </tr>

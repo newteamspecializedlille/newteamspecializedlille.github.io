@@ -2,221 +2,285 @@
 layout: default
 ---
 
-{% assign months_fr = "Janvier,Février,Mars,Avril,Mai,Juin,Juillet,Août,Septembre,Octobre,Novembre,Décembre" | split: "," %}
-{% assign s = site.data.settings %}
-{% assign t = s.text %}
-{% assign coureurs_count = site.coureurs | size %}
-{% assign latest_post = site.posts | first %}
-{% assign latest_title = latest_post.title | split: " - " %}
+{%- assign months_short = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign s = site.data.settings -%}
+{%- assign coureurs_count = site.coureurs | size -%}
 
-<!-- ==================== HOME (Monochrome Velo) ==================== -->
+{%- comment -%} Saison route la plus récente (données calculées au build par _plugins/challenges.rb) {%- endcomment -%}
+{%- assign route_stats = nil -%}
+{%- assign route_year = "" -%}
+{%- assign boue_stats = nil -%}
+{%- assign boue_year = "" -%}
+{%- for item in site.data -%}
+  {%- if item[1].place_labels and item[1].summary.races > 0 -%}
+    {%- assign y = item[1].year | append: "" -%}
+    {%- if item[1].kind == "route" -%}
+      {%- if y > route_year -%}{%- assign route_year = y -%}{%- assign route_stats = item[1] -%}{%- endif -%}
+    {%- elsif item[1].kind == "boue" -%}
+      {%- if y > boue_year -%}{%- assign boue_year = y -%}{%- assign boue_stats = item[1] -%}{%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
 
-<!-- HERO -->
-<header class="velo-home-hero">
-  <div class="velo-home-hero__left">
-    <h1 class="velo-home-hero__title">TEAM<br>SPECIALIZED<br>LILLE</h1>
-    <div class="velo-home-hero__stats">
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_roster }}</span>
-        <span class="velo-home-hero__stat-val">{{ coureurs_count }} COUREURS</span>
-      </div>
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_founded }}</span>
-        <span class="velo-home-hero__stat-val">{{ s.team.founded }}</span>
-      </div>
-      <div class="velo-home-hero__stat">
-        <span class="velo-home-hero__stat-label">{{ t.home.stat_disciplines }}</span>
-        <span class="velo-home-hero__stat-val">{{ s.team.disciplines }}</span>
-      </div>
+<!-- ==================== ACCUEIL (Atelier) ==================== -->
+
+<header class="a-studio a-home-hero">
+  <div class="a-studio__stage">
+    <h1 class="a-studio__watermark">Team Specialized<span class="a-visually-hidden"> Lille</span></h1>
+    <div class="a-studio__figure a-studio__figure--team">
+      <img src="{{ 'assets/imgs/team/team_2026-1280.webp' | relative_url }}"
+           srcset="{{ 'assets/imgs/team/team_2026.webp' | relative_url }} 800w, {{ 'assets/imgs/team/team_2026-1280.webp' | relative_url }} 1280w, {{ 'assets/imgs/team/team_2026-1920.webp' | relative_url }} 1920w"
+           sizes="(max-width: 767px) 100vw, min(960px, 92vw)" width="1920" height="1280"
+           alt="L'équipe Team Specialized Lille" fetchpriority="high">
     </div>
+    <p class="a-home-hero__lille" aria-hidden="true">Lille</p>
   </div>
-  <div class="velo-home-hero__right">
-    <div class="velo-home-hero__right-content">
-      <div class="velo-home-hero__right-top">
-        <img class="velo-home-hero__logo"
-             src="{{ 'assets/images/specialized.webp' | relative_url }}"
-             alt="Specialized">
-      </div>
-      <div class="velo-home-hero__right-bottom">
-        <p class="velo-home-hero__right-label">{{ t.home.last_race_label }}</p>
-        {% if latest_post %}
-          <h3 class="velo-home-hero__right-name">{{ latest_title[1] | default: latest_post.title }}</h3>
-          {% assign _month_idx = latest_post.date | date: "%-m" | minus: 1 %}
-          <p class="velo-home-hero__right-date">{{ latest_post.date | date: "%-d" }} {{ months_fr[_month_idx] }} {{ latest_post.date | date: "%Y" }}</p>
-          <a class="velo-home-hero__right-link" href="{{ latest_post.url }}">{{ t.home.last_race_link }}</a>
-        {% endif %}
-      </div>
-    </div>
-    <img class="velo-home-hero__bike"
-         src="{{ 'assets/imgs/bike.png' | relative_url }}"
-         alt="Vélo Team Specialized Lille"
-         loading="lazy">
+  <div class="a-home-hero__bar">
+    <p class="a-label" style="color: var(--a-ink)">{{ coureurs_count }} coureurs · {{ s.team.disciplines }} · {{ s.team.founded }}</p>
   </div>
 </header>
 
-<!-- TEAM PHOTO -->
-<section class="velo-home-photo">
-  <img src="{{ 'assets/imgs/team/team_2026.png' | relative_url }}"
-       alt="Team Specialized Lille"
-       class="velo-home-photo__img"
-       loading="lazy">
-</section>
+<!-- Dernières courses -->
+{% include race-strip.html %}
 
-<!-- ROSTER -->
-<section class="velo-home-roster" id="roster">
-  <div class="velo-home-roster__header">
-    <div>
-      <span class="velo-home-roster__label">{{ t.home.roster_section_label }}</span>
-      <h2 class="velo-home-roster__title">{{ t.home.roster_section_title }}</h2>
-    </div>
-    <div class="velo-home-roster__filters">
-      <button class="velo-home-roster__filter is-active" data-filter="all">{{ t.all }}</button>
-      <button class="velo-home-roster__filter" data-filter="1ère">1ÈRE</button>
-      <button class="velo-home-roster__filter" data-filter="2ème">2ÈME</button>
-      <button class="velo-home-roster__filter" data-filter="3ème">3ÈME</button>
-      <button class="velo-home-roster__filter" data-filter="4ème">4ÈME</button>
-    </div>
-  </div>
-
-  <div class="velo-home-roster__grid" id="roster-grid">
-    {% assign idx = 0 %}
-    {% for coureur in site.coureurs %}
-      {% assign idx = idx | plus: 1 %}
-      <a class="velo-home-rider-card" href="{{ coureur.url }}"
-         data-sport="{{ coureur.category }}">
-        <div class="velo-home-rider-card__img-wrap">
-          {% if coureur.image %}
-            {% assign fun_src = coureur.image | replace: 'nobg', 'fun' %}
-            <img class="velo-home-rider-card__img"
-                 src="{{ coureur.image | relative_url }}"
-                 alt="{{ coureur.name }}"
-                 loading="lazy">
-            <img class="velo-home-rider-card__img velo-home-rider-card__img--fun"
-                 src="{{ fun_src | relative_url }}"
-                 alt=""
-                 loading="lazy"
-                 aria-hidden="true">
-          {% else %}
-            <div class="velo-home-rider-card__img-placeholder"></div>
-          {% endif %}
-          {% if coureur.category %}<span class="velo-home-rider-card__cat">{{ coureur.category }}</span>{% endif %}
-        </div>
-        <div class="velo-home-rider-card__info">
-          <div class="velo-home-rider-card__top">
-            <span class="velo-home-rider-card__num">#{{ idx | prepend: "00" | slice: -2, 2 }}</span>
-          </div>
-          <h4 class="velo-home-rider-card__name">{{ coureur.name | split: " " | first }}<br>{{ coureur.name | split: " " | last }}</h4>
-          <div class="velo-home-rider-card__meta">
-            <div class="velo-home-rider-card__meta-row">
-              <span>DISCIPLINE</span>
-              <span>{{ coureur.sports | upcase }}</span>
-            </div>
-          </div>
-        </div>
-      </a>
-    {% endfor %}
-    {% comment %} Filler card — span updated dynamically by JS {% endcomment %}
-    <div class="velo-home-rider-card velo-home-rider-card--filler" id="roster-filler">
-      <div class="velo-home-rider-card__img-wrap velo-home-rider-card__img-filler">
-        <img src="{{ 'assets/images/specialized.webp' | relative_url }}"
-             alt="Specialized" class="velo-home-rider-card__filler-logo">
+<!-- L'équipe -->
+<section class="a-section" id="roster" style="background: var(--a-bg-000)">
+  <div class="a-wrap">
+    <div class="a-roster-head">
+      <h2 class="a-h2" style="font-size: clamp(36px, 4vw, 56px); font-weight: 800; font-style: italic; letter-spacing: -0.03em">L'ÉQUIPE</h2>
+      {%- assign roster_cats = site.coureurs | map: "category" | compact | uniq | sort -%}
+    <div class="a-filters-m">
+      <div class="a-filter"><span class="a-label">Discipline</span>
+        <select data-group="disc">
+          <option value="all">Toutes</option><option value="route">Route</option><option value="cx">Cyclo-cross</option><option value="vtt">VTT</option>
+        </select>
+      </div>
+      <div class="a-filter"><span class="a-label">Catégorie</span>
+        <select data-group="cat">
+          <option value="all">Toutes</option>
+          {%- for _c in roster_cats -%}<option value="{{ _c | slugify }}">{{ _c }}</option>{%- endfor -%}
+        </select>
       </div>
     </div>
+    </div>
+    <p class="a-muted" id="a-roster-count" style="margin: 24px 0 0; font-size: 15px" aria-live="polite">{{ coureurs_count }} coureurs</p>
+    <div class="a-roster" id="a-roster">
+      {%- for coureur in site.coureurs -%}
+        {%- assign _sp = coureur.sports | default: "" -%}
+        {%- comment -%} Disciplines tirées des résultats (_data/team.json) ; la fiche ne sert que si le coureur n'a aucun résultat {%- endcomment -%}
+        {%- assign _discs = "" -%}{%- assign _labels = "" | split: "" -%}
+        {%- assign _last_disc = "" -%}{%- assign _last_date = "" -%}
+        {%- assign _tm = site.data.team.team_members | where: "name", coureur.name | first -%}
+        {%- if _tm -%}
+          {%- assign _keys = "road,cx,vtt" | split: "," -%}
+          {%- for _k in _keys -%}
+            {%- assign _dk = _k -%}{%- if _k == "road" -%}{%- assign _dk = "route" -%}{%- endif -%}
+            {%- assign _has = false -%}
+            {%- for _pair in _tm[_k] -%}
+              {%- for _r in _pair[1] -%}
+                {%- assign _has = true -%}
+                {%- if _r.date > _last_date -%}{%- assign _last_date = _r.date -%}{%- assign _last_disc = _dk -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endfor -%}
+            {%- if _has -%}
+              {%- assign _discs = _discs | append: " " | append: _dk -%}
+              {%- if _dk == "route" -%}{%- assign _labels = _labels | push: "Route" -%}{%- elsif _dk == "cx" -%}{%- assign _labels = _labels | push: "Cyclo-cross" -%}{%- else -%}{%- assign _labels = _labels | push: "VTT" -%}{%- endif -%}
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if _discs == "" -%}
+          {%- assign _spd = _sp | downcase -%}
+          {%- if _spd contains "route" -%}{%- assign _discs = _discs | append: " route" -%}{%- assign _labels = _labels | push: "Route" -%}{%- endif -%}
+          {%- if _spd contains "cyclo" or _spd contains "cylo" or _spd contains "cx" -%}{%- assign _discs = _discs | append: " cx" -%}{%- assign _labels = _labels | push: "Cyclo-cross" -%}{%- endif -%}
+          {%- if _spd contains "vtt" -%}{%- assign _discs = _discs | append: " vtt" -%}{%- assign _labels = _labels | push: "VTT" -%}{%- endif -%}
+          {%- assign _last_disc = _discs | strip | split: " " | first -%}
+        {%- endif -%}
+        {%- assign _short = "Route" -%}{%- if _last_disc == "cx" -%}{%- assign _short = "CX" -%}{%- elsif _last_disc == "vtt" -%}{%- assign _short = "VTT" -%}{%- endif -%}
+        {%- assign _np = coureur.name | split: " " -%}
+        <a class="a-rider" href="{{ coureur.url }}" data-discs="{{ _discs | strip }}" data-cat="{{ coureur.category | slugify }}">
+          {%- if coureur.image -%}
+            {%- assign fun_src = coureur.image | replace: "nobg", "fun" -%}
+            {%- assign _is_default = false -%}{%- if coureur.image contains "specialized.webp" -%}{%- assign _is_default = true -%}{%- endif -%}
+            <span class="a-rider__media{% if fun_src != coureur.image %} has-fun{% endif %}{% if _is_default %} is-default{% endif %}">
+              <img src="{{ coureur.image | replace: ".png", ".webp" | relative_url }}" alt="{{ coureur.name }}" loading="lazy">
+              {%- if fun_src != coureur.image -%}<img class="a-rider__fun" data-src="{{ fun_src | replace: ".png", ".webp" | relative_url }}" alt="" aria-hidden="true" loading="lazy">{%- endif -%}
+            </span>
+          {%- else -%}
+            <span class="a-rider__ini" aria-hidden="true">{{ _np[0] | slice: 0 }}{{ _np[1] | slice: 0 }}</span>
+          {%- endif -%}
+          {%- assign _first = _np | shift | join: " " -%}
+          <div class="a-rider__meta">
+            <span class="a-rider__last" aria-hidden="true">{{ _np[0] }}</span>
+            <span class="a-rider__info">
+              <span class="a-label"><span class="a-disc-full">{{ _labels | join: ", " }}</span><span class="a-disc-short" data-default="{{ _short }}">{{ _short }}</span>{% if coureur.category %} · {{ coureur.category }}{% endif %}</span>
+              <span class="a-rider__first" aria-hidden="true">{{ _first }}</span>
+              <span class="a-rider__name">{{ coureur.name }}</span>
+            </span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
   </div>
 </section>
 
-<!-- RECENT RESULTS TABLE -->
-<section class="velo-home-results">
-  <div class="velo-home-results__intro">
-    <div>
-      <span class="velo-home-results__label">{{ t.home.results_section_label }}</span>
-      <h2 class="velo-home-results__title">{{ t.home.results_section_title | replace: " ", "<br>" }}</h2>
-      <p class="velo-home-results__sub">{{ t.home.results_section_sub }}</p>
+<!-- Challenges et statistiques -->
+<section class="a-teasers a-teasers--home">
+  <div>
+    <p class="a-label">Le classement interne</p>
+    <p style="font-size: 32px; font-weight: 800; font-style: italic; margin: 0; letter-spacing: -0.02em">CHALLENGES</p>
+    {%- comment -%} Leader du challenge Route et du challenge Boue les plus récents (avec au moins un point) {%- endcomment -%}
+    {%- assign _lead_route = nil -%}{%- assign _lead_route_y = "" -%}{%- assign _lead_boue = nil -%}{%- assign _lead_boue_y = "" -%}
+    {%- for item in site.data -%}
+      {%- if item[1].challenge_year and item[1].challenge -%}
+        {%- assign _tot = 0 -%}
+        {%- for person in item[1].challenge -%}{%- assign _tot = _tot | plus: person[1] -%}{%- endfor -%}
+        {%- if _tot > 0 -%}
+          {%- assign _cy = item[1].challenge_year | append: "" -%}
+          {%- if item[0] contains "boue" -%}
+            {%- if _cy > _lead_boue_y -%}{%- assign _lead_boue_y = _cy -%}{%- assign _lead_boue = item[1] -%}{%- endif -%}
+          {%- else -%}
+            {%- if _cy > _lead_route_y -%}{%- assign _lead_route_y = _cy -%}{%- assign _lead_route = item[1] -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div class="a-leaders">
+      {%- for _k in (1..2) -%}
+        {%- if _k == 1 -%}{%- assign _ld = _lead_route -%}{%- assign _ly = _lead_route_y -%}{%- assign _lt = "route" -%}{%- assign _ln = "Challenge Route" -%}
+        {%- else -%}{%- assign _ld = _lead_boue -%}{%- assign _ly = _lead_boue_y -%}{%- assign _lt = "boue" -%}{%- assign _ln = "Challenge Boue" -%}{%- endif -%}
+        {%- if _ld -%}
+          {%- assign _lp = nil -%}
+          {%- for person in _ld.challenge -%}{%- if person[1] > 0 -%}{%- assign _lp = person -%}{%- break -%}{%- endif -%}{%- endfor -%}
+          {%- if _lp -%}
+            {%- assign _lc = site.coureurs | where: "name", _lp[0] | first -%}
+            {%- assign _limg = _lc.image | default: "assets/images/specialized.webp" | replace: ".png", ".webp" -%}
+            <a class="a-leader velo-podium-card velo-podium-card--first" href="/challenge/?type={{ _lt }}&amp;year={{ _ly }}" aria-label="Leader {{ _ln }} {{ _ly }} : {{ _lp[0] }}, {{ _lp[1] }} points">
+              <span class="velo-podium-card__img-wrap">
+                <img class="velo-podium-card__img" src="{{ _limg | relative_url }}" alt="" loading="lazy">
+              </span>
+              <span class="a-bib a-bib--1">
+                <span class="a-bib__pin a-bib__pin--tl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--tr" aria-hidden="true"></span>
+                <span class="a-bib__pin a-bib__pin--bl" aria-hidden="true"></span><span class="a-bib__pin a-bib__pin--br" aria-hidden="true"></span>
+                {%- assign _lnp = _lp[0] | split: " " -%}
+                <span class="a-bib__top"><span class="a-bib__name">{{ _ln }} {{ _ly }}</span></span>
+                <span class="a-bib__rider"><span class="a-bib__rider-last">{{ _lnp[0] }}</span><span class="a-bib__rider-first">{{ _lnp | shift | join: " " }}</span></span>
+                <span class="a-bib__bottom"><span>{{ _lp[1] }} pts</span><span class="a-bib__team">Team Specialized Lille</span></span>
+              </span>
+            </a>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
     </div>
-    <a class="velo-home-results__cta" href="/blog/">
-      {{ t.home.results_cta }} <span>→</span>
-    </a>
   </div>
-
-  <div class="velo-home-results__table-wrap">
-    <table class="velo-home-results__table">
-      <thead>
-        <tr>
-          <th>{{ t.race_col }}</th>
-          <th>{{ t.date_col }}</th>
-          <th>{{ t.discipline_col }}</th>
-          <th class="text-right">{{ t.best_result_col }}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for post in site.posts limit:8 %}
-          {% assign title_parts = post.title | split: " - " %}
-          {% assign _best = 9999 %}
-          {% assign _parts = post.content | split: " : " %}
-          {% for _part in _parts offset:1 %}
-            {% assign _numstr = _part | split: "<" | first | strip %}
-            {% assign _num = _numstr | plus: 0 %}
-            {% if _num > 0 and _num < _best %}{% assign _best = _num %}{% endif %}
-          {% endfor %}
-          {% assign _month_idx = post.date | date: "%-m" | minus: 1 %}
-          {% assign _cat = post.category | first | default: post.category %}
-          <tr class="velo-home-results__row" onclick="window.location='{{ post.url }}'">
-            <td class="velo-home-results__name">{{ title_parts[1] | default: post.title }}{% include championship-badge.html label=post.championship %}</td>
-            <td class="velo-home-results__date">{{ post.date | date: "%-d" }} {{ months_fr[_month_idx] }}</td>
-            <td class="velo-home-results__disc">
-              {% if _cat %}<span class="velo-chip">{{ _cat }}</span>{% endif %}
-            </td>
-            <td class="velo-home-results__pos">
-              {% if _best < 9999 %}
-                {% if _best == 1 %}<span class="velo-rank velo-rank--1">1<sup>er</sup></span>
-                {% elsif _best == 2 %}<span class="velo-rank velo-rank--2">2<sup>e</sup></span>
-                {% elsif _best == 3 %}<span class="velo-rank velo-rank--3">3<sup>e</sup></span>
-                {% else %}<span class="velo-rank">{{ _best }}<sup>e</sup></span>{% endif %}
-              {% endif %}
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <div>
+    <p class="a-label">Les chiffres de la saison</p>
+    <p style="font-size: 32px; font-weight: 800; font-style: italic; margin: 0; letter-spacing: -0.02em">STATISTIQUES</p>
+    <div class="a-stat-tiles">
+    {%- for _sk in (1..2) -%}
+      {%- if _sk == 1 -%}{%- assign _st = route_stats -%}{%- assign _sy = route_year -%}{%- assign _sl = "route" -%}{%- assign _sn = "Route" -%}
+      {%- else -%}{%- assign _st = boue_stats -%}{%- assign _sy = boue_year -%}{%- assign _sl = "boue" -%}{%- assign _sn = "Boue · VTT / CX" -%}{%- endif -%}
+      {%- if _st -%}
+        {%- assign _pc = _st.summary.place_counts -%}
+        {%- assign _pod = _pc[0] | plus: _pc[1] | plus: _pc[2] -%}
+        <a class="a-stat-tile a-medals" href="/statistiques/?type={{ _sl }}&amp;year={{ _sy }}">
+          <span class="a-medals__inner">
+            <span class="a-medals__head"><span class="a-stat-tile__title">{{ _sn }} {{ _sy }} <span aria-hidden="true">→</span></span><span class="a-medals__races">{{ _st.summary.events }} courses</span></span>
+            <span class="a-medals__row">
+              <span class="a-medals__item">{% include medal.html color="var(--a-gold)" label="1" %}<b>{{ _pc[0] }}</b><span>victoire{% if _pc[0] > 1 %}s{% endif %}</span></span>
+              <span class="a-medals__item">{% include medal.html color="var(--a-silver)" label="3" %}<b>{{ _pod }}</b><span>podium{% if _pod > 1 %}s{% endif %}</span></span>
+              <span class="a-medals__item">{% include medal.html color="var(--a-teal)" label="10" %}<b>{{ _st.summary.top_10_finishes }}</b><span>top 10</span></span>
+            </span>
+          </span>
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+    </div>
   </div>
 </section>
 
 {%- include sponsors.html -%}
 
-<!-- JS: roster filter -->
+<script src="{{ '/assets/js/atelier-dropdown.js' | relative_url }}"></script>
 <script>
-(function(){
-  var btns = document.querySelectorAll('.velo-home-roster__filter');
-  var cards = document.querySelectorAll('.velo-home-rider-card:not(.velo-home-rider-card--filler)');
-  var filler = document.getElementById('roster-filler');
-
-  function updateFiller() {
-    var visible = 0;
-    cards.forEach(function(c){ if(c.style.display !== 'none') visible++; });
-    var remainder = visible % 4;
-    if (remainder === 0) {
-      filler.style.display = 'none';
-    } else {
-      var span = 4 - remainder;
-      filler.style.display = '';
-      filler.style.gridColumn = 'span ' + span;
-    }
-  }
-
-  btns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var f = btn.dataset.filter;
-      btns.forEach(function(b){ b.classList.remove('is-active'); });
-      btn.classList.add('is-active');
-      cards.forEach(function(card){
-        card.style.display = (f === 'all' || card.dataset.sport === f) ? '' : 'none';
-      });
-      updateFiller();
+/* Photos « fun » : chargées seulement sur les appareils qui ont un survol (souris), inutiles sur téléphone */
+if (window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.querySelectorAll('.a-rider__fun[data-src]').forEach(function (img) { img.src = img.dataset.src; });
+}
+(function () {
+  var cards = document.querySelectorAll('#a-roster .a-rider');
+  var count = document.getElementById('a-roster-count');
+  var state = { disc: 'all', cat: 'all' };
+  function apply() {
+    var n = 0;
+    cards.forEach(function (c) {
+      var okDisc = state.disc === 'all' || (' ' + c.dataset.discs + ' ').indexOf(' ' + state.disc + ' ') >= 0;
+      var okCat = state.cat === 'all' || c.dataset.cat === state.cat;
+      c.hidden = !(okDisc && okCat);
+      if (!c.hidden) n++;
     });
+    var names = { route: 'Route', cx: 'CX', vtt: 'VTT' };
+    document.querySelectorAll('#a-roster .a-disc-short').forEach(function (el) {
+      el.textContent = state.disc === 'all' ? el.dataset.default : names[state.disc];
+    });
+    count.textContent = n === 0 ? 'Aucun coureur pour ces filtres' : n + ' coureur' + (n > 1 ? 's' : '');
+  }
+  document.querySelectorAll('.a-filters-m select').forEach(function (sel) {
+    AtelierDropdown.enhance(sel, { id: 'a-dd-' + sel.dataset.group, labelEl: sel.closest('.a-filter').querySelector('.a-label') });
   });
 
-  updateFiller();
+  document.querySelectorAll('.a-filters-m select').forEach(function (sel) {
+    sel.addEventListener('change', function () {
+      var g = sel.dataset.group;
+      state[g] = sel.value;
+      apply();
+    });
+  });
 })();
 </script>
-
-<!-- ==================== END HOME ==================== -->
+<script>
+/* Cadrage automatique des photos détourées de l'équipe : on mesure la zone non transparente
+   de chaque image (photo normale et photo fun) pour agrandir le coureur sans jamais couper la tête. */
+(function () {
+  var cv = document.createElement('canvas'), ctx = cv.getContext('2d', { willReadFrequently: true });
+  function bbox(img) {
+    if (img._bb) return img._bb;
+    var w = 120, h = Math.round(120 * img.naturalHeight / img.naturalWidth);
+    cv.width = w; cv.height = h; ctx.clearRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
+    var d; try { d = ctx.getImageData(0, 0, w, h).data; } catch (e) { return null; }
+    var top = h, l = w, r = -1;
+    for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+      if (d[(y * w + x) * 4 + 3] > 40) { if (y < top) top = y; if (x < l) l = x; if (x > r) r = x; }
+    }
+    if (r < 0) return null;
+    // centre du buste : moyenne des pixels visibles du bas de l'image (les bras écartés comptent peu)
+    var sx = 0, n = 0;
+    for (var y2 = Math.floor(h * 0.85); y2 < h; y2++) for (var x2 = 0; x2 < w; x2++) {
+      if (d[(y2 * w + x2) * 4 + 3] > 40) { sx += x2; n++; }
+    }
+    var cx = n ? (sx / n + 0.5) / w : (l + r + 1) / 2 / w;
+    // haut de la tête : premier pixel visible dans une bande étroite au-dessus du buste (ignore les mains levées sur les côtés)
+    var x0 = Math.max(0, Math.floor((cx - 0.1) * w)), x1 = Math.min(w, Math.ceil((cx + 0.1) * w)), head = top;
+    search: for (var y3 = 0; y3 < h; y3++) for (var x3 = x0; x3 < x1; x3++) {
+      if (d[(y3 * w + x3) * 4 + 3] > 40) { head = y3; break search; }
+    }
+    return (img._bb = { t: head / h, cx: cx, ratio: img.naturalHeight / img.naturalWidth });
+  }
+  function fit(img) {
+    var box = img.parentElement, W = box.clientWidth, H = box.clientHeight;
+    if (!W || !img.naturalWidth) return;
+    var b = bbox(img); if (!b) return;
+    var D = 1.6 * W;                                   // même zoom pour la photo normale et la photo fun (les bras peuvent être coupés)
+    var mt = 0.06 * H - D * b.ratio * b.t;             // haut de la tête à 6 % du haut : la tête n'est jamais coupée (les mains levées peuvent l'être)
+    var ml = W / 2 - D * b.cx;                         // centré sur le buste
+    img.style.setProperty('width', D + 'px', 'important');
+    img.style.setProperty('margin', mt + 'px 0 0 ' + ml + 'px', 'important');
+  }
+  function all() { document.querySelectorAll('.a-rider__media:not(.is-default) > img').forEach(function (img) { if (img.complete && img.naturalWidth) fit(img); }); }
+  document.querySelectorAll('.a-rider__media:not(.is-default) > img').forEach(function (img) {
+    img.addEventListener('load', function () { fit(img); });
+  });
+  all();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(all, 150); });
+})();
+</script>
+<script src="{{ '/assets/js/rider-fit.js' | relative_url }}" defer></script>

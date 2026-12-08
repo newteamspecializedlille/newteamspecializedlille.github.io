@@ -8,13 +8,18 @@
     <button type="button" class="velo-challenge-picker__btn" data-kind="route">{{ include.route_label }}</button>
     <button type="button" class="velo-challenge-picker__btn" data-kind="boue">{{ include.boue_label }}</button>
   </div>
-  <label class="velo-challenge-picker__year">
-    <span>Saison</span>
-    <select id="challenge-year" aria-label="Saison"></select>
-  </label>
+  <div class="velo-challenge-picker__year">
+    <span class="a-label" id="challenge-year-label">Saison</span>
+    <select id="challenge-year" aria-labelledby="challenge-year-label"></select>
+  </div>
 </section>
 
+<script src="{{ '/assets/js/atelier-dropdown.js' | relative_url }}"></script>
 <script>
+document.addEventListener('DOMContentLoaded', function () {
+  var ySel = document.getElementById('challenge-year');
+  if (ySel && window.AtelierDropdown) { AtelierDropdown.enhance(ySel, { id: 'a-dd-year', labelEl: document.getElementById('challenge-year-label'), isSet: function () { return false; } }); }
+});
 document.addEventListener('DOMContentLoaded', function () {
   var views = Array.prototype.slice.call(document.querySelectorAll({{ include.views | jsonify }}));
   if (!views.length) return;
@@ -49,6 +54,7 @@ document.addEventListener('DOMContentLoaded', function () {
       o.value = yy; o.textContent = yy; o.selected = (yy === y);
       select.appendChild(o);
     });
+    select.dispatchEvent(new Event('a-dd-sync'));
     if (window.track && {{ include.event | default: '' | jsonify }}) { window.track({{ include.event | default: '' | jsonify }}, { kind: k, year: y }); }
     var title = find(k, y).dataset.title;
     document.title = title + ' | Team Specialized Lille';

@@ -1,0 +1,44 @@
+{%- comment -%}
+  Bandeau « dernières courses » : les 6 courses les plus récentes avec le meilleur résultat de l'équipe.
+  Utilisé sur la home et en bas des pages de course (la course affichée est exclue).
+{%- endcomment -%}
+{%- assign _rs_months = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," -%}
+{%- assign _rs_count = 0 -%}
+<nav class="a-race-strip{% if include.class %} {{ include.class }}{% endif %}" aria-label="Dernières courses">
+  {%- for _rs_post in site.posts limit: 7 -%}
+    {%- if _rs_post.url == page.url or _rs_count >= 6 -%}{%- continue -%}{%- endif -%}
+    {%- assign _rs_count = _rs_count | plus: 1 -%}
+    {%- assign _rs_parts = _rs_post.title | split: " - " -%}
+    {%- assign _rs_raw = _rs_parts[1] -%}
+    {%- capture _rs_name -%}{% include race-name.html name=_rs_raw %}{%- endcapture -%}
+    {%- assign _best = 9999 -%}{%- assign _best_name = "" -%}{%- assign _status = "" -%}
+    {%- comment -%} Sur une page de course, les courses pas encore rendues sont en Markdown brut : on les convertit {%- endcomment -%}
+    {%- assign _rs_html = _rs_post.content -%}
+    {%- unless _rs_html contains "<li>" -%}{%- assign _rs_html = _rs_html | markdownify -%}{%- endunless -%}
+    {%- assign _lis = _rs_html | split: "<li>" -%}
+    {%- for _li in _lis offset: 1 -%}
+      {%- assign _numstr = _li | split: " : " | last | split: "<" | first | strip -%}
+      {%- assign _num = _numstr | plus: 0 -%}
+      {%- if _num == 0 and _status == "" and _numstr != "" -%}{%- assign _status = _numstr | upcase -%}{%- endif -%}
+      {%- if _num > 0 and _num < _best -%}
+        {%- assign _best = _num -%}
+        {%- assign _best_name = _li | split: '">' | slice: 1 | first | split: "</a>" | first | strip -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- assign _m = _rs_post.date | date: "%-m" | minus: 1 -%}
+    {%- assign _cat = _rs_post.category | first | default: _rs_post.category -%}
+    {%- assign _short = "Route" -%}
+    {%- if _cat contains "Cyclo" -%}{%- assign _short = "CX" -%}{%- elsif _cat contains "VTT" -%}{%- assign _short = "VTT" -%}{%- endif -%}
+    <a class="a-race-card{% if _best == 1 %} is-win{% endif %}" href="{{ _rs_post.url }}">
+      <span class="a-label">{{ _rs_post.date | date: "%-d" }} {{ _rs_months[_m] }} · {{ _short }}</span>
+      <b class="a-race-card__name">{{ _rs_name | default: _rs_post.title }}</b>
+      {%- if _best < 9999 -%}
+        <span class="a-race-card__pos">{% if _best == 1 %}<span class="velo-rank">1<sup>er</sup></span>{% elsif _best <= 3 %}<span class="velo-rank velo-rank--{{ _best }}">{{ _best }}<sup>e</sup></span>{% else %}{{ _best }}<sup>e</sup>{% endif %}</span>
+        {%- if _best == 1 and _best_name != "" -%}<span class="a-race-card__winner" style="font-size: 13px; font-weight: 700">{{ _best_name }}</span>{%- endif -%}
+      {%- else -%}
+        {%- if _status != "" -%}<span class="a-race-card__nc a-ab">{{ _status }}</span>{%- else -%}<span class="a-race-card__nc a-race-card__nc--none" title="Non classé">NC</span>{%- endif -%}
+      {%- endif -%}
+    </a>
+  {%- endfor -%}
+  <a class="a-race-card a-race-card--all" href="/blog/">TOUTES LES COURSES →</a>
+</nav>
