@@ -765,3 +765,7 @@ td .velo-race-table__of { font-size: 13px !important; }
 .velo-blog-table__row:hover .velo-chip[data-disc="vtt"] { background: var(--a-teal) !important; }
 /* L'abandon garde son rouge au survol d'une ligne */
 html body table tr:hover td .a-ab { color: var(--a-danger) !important; }
+/* Au survol, le contour du label reste de la couleur de la discipline (pas de liseré blanc) */
+html body table tr:hover td .velo-chip[data-disc="route"] { border-color: var(--a-sky) !important; }
+html body table tr:hover td .velo-chip[data-disc="cx"] { border-color: var(--a-red) !important; }
+html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-teal) !important; }
