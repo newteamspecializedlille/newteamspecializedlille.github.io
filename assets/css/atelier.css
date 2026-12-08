@@ -908,3 +908,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 }
 /* Accueil : la ligne « 20 coureurs · Route · CX · VTT · Est. 2022 » plus lisible */
 .a-home-hero__bar .a-label { font-size: clamp(14px, 1.2vw, 17px) !important; font-weight: 800 !important; letter-spacing: .1em !important; color: #fff !important; text-shadow: 0 1px 12px rgba(0,0,0,.8); }
+/* « Toutes les courses → » : en rouge pour se repérer comme lien, fond rouge au survol */
+.a-race-card.a-race-card--all { color: var(--a-red) !important; transition: background-color .15s, color .15s; text-align: center; }
+.a-race-card.a-race-card--all:hover, .a-race-card.a-race-card--all:focus-visible { background: var(--a-red); color: #fff !important; }
