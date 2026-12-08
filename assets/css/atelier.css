@@ -254,10 +254,11 @@ a { color: inherit; }
 .a-race-card.is-win { background: var(--a-teal); color: #000 !important; }
 .a-race-card.is-win .a-label, .a-race-card.is-win .velo-rank { color: #000 !important; }
 .a-race-card--all { justify-content: center; align-items: center; flex: 0 0 200px; font-size: 13px; font-weight: 700; letter-spacing: .08em; }
-.a-filters { display: flex; flex-direction: column; gap: 10px; align-items: flex-end; }
-.a-filters__row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; }
-.a-filters__row .a-label { margin-right: 4px; }
-@media (max-width: 767px) { .a-filters, .a-filters__row { align-items: flex-start; justify-content: flex-start; } }
+.a-filters { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.a-filters::-webkit-scrollbar { display: none; }
+.a-filters__row { display: flex; gap: 8px; flex: none; }
+.a-filters .a-pill { min-height: 40px !important; padding: 0 16px !important; font-size: 15px !important; }
+.a-filters__sep { flex: none; width: 1px; height: 28px; background: var(--a-line); margin: 0 8px; }
 .a-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 230px), 1fr)); gap: 12px; margin-top: 32px; }
 .a-rider { display: block; text-decoration: none !important; color: var(--a-ink) !important; border: 1px solid #333; background: var(--a-bg-000); }
 .a-rider img, .a-rider__ini { width: 100%; height: 260px; object-fit: cover; object-position: top; display: block; background: #1a1a1a; }

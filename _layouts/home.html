@@ -67,20 +67,19 @@ layout: default
 <!-- L'équipe -->
 <section class="a-section" id="roster" style="background: var(--a-bg-000)">
   <div class="a-wrap">
-    <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px">
+    <div style="display: flex; flex-direction: column; gap: 20px">
       <h2 class="a-h2" style="font-size: clamp(36px, 4vw, 56px); font-weight: 800; font-style: italic; letter-spacing: -0.03em">L'ÉQUIPE</h2>
       {%- assign roster_cats = site.coureurs | map: "category" | compact | uniq | sort -%}
       <div class="a-filters">
         <div class="a-filters__row" role="group" aria-label="Filtrer par discipline" data-group="disc">
-          <span class="a-label">Discipline</span>
-          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes disciplines</button>
           <button type="button" class="a-pill" data-filter="route" aria-pressed="false">Route</button>
           <button type="button" class="a-pill" data-filter="cx" aria-pressed="false">Cyclo-cross</button>
           <button type="button" class="a-pill" data-filter="vtt" aria-pressed="false">VTT</button>
         </div>
+        <span class="a-filters__sep" aria-hidden="true"></span>
         <div class="a-filters__row" role="group" aria-label="Filtrer par catégorie" data-group="cat">
-          <span class="a-label">Catégorie</span>
-          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes</button>
+          <button type="button" class="a-pill is-active" data-filter="all" aria-pressed="true">Toutes catégories</button>
           {%- for _c in roster_cats -%}
           <button type="button" class="a-pill" data-filter="{{ _c | slugify }}" aria-pressed="false">{{ _c }}</button>
           {%- endfor -%}
