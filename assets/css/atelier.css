@@ -788,8 +788,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 /* Le fichier specialized.webp a le logo placé haut (plus de vide en bas) : on le recentre en hauteur */
 .a-rider__media.is-default img { object-position: 50% calc(50% + 19px); }
 @media (max-width: 767px) { .a-rider__media.is-default img { object-position: 50% calc(50% + 15px); } }
-/* Page coureur sans photo : le logo Specialized de remplacement passe en noir */
-.a-studio__figure.is-default img { filter: brightness(0); }
 
 /* Home, bloc Challenges : leaders du challenge Route et du challenge Boue les plus récents */
 .a-leaders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: 100%; max-width: 620px; margin: 8px 0; }

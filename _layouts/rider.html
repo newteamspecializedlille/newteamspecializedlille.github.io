@@ -86,8 +86,11 @@ layout: default
     <div class="a-studio__stage">
       <p class="a-studio__watermark" aria-hidden="true">{{ surname }}</p>
       {%- if page.image -%}
-      <div class="a-studio__figure{% if page.image contains 'specialized.' %} is-default{% endif %}">
-        <img src="{{ page.image | replace: ".png", ".webp" | relative_url }}" alt="{{ page.title }}">
+      {%- comment -%} Coureur sans photo : avatar générique au maillot de l'équipe {%- endcomment -%}
+      {%- assign _portrait_src = page.image | replace: ".png", ".webp" -%}
+      {%- assign _no_photo = false -%}{%- if page.image contains 'specialized.' -%}{%- assign _no_photo = true -%}{%- assign _portrait_src = "assets/img/profil.webp" -%}{%- endif -%}
+      <div class="a-studio__figure{% if _no_photo %} is-avatar{% endif %}">
+        <img src="{{ _portrait_src | relative_url }}" alt="{{ page.title }}">
       </div>
       {%- endif -%}
     </div>
