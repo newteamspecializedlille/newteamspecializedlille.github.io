@@ -886,3 +886,6 @@ html body table tr:hover td .velo-chip[data-disc="vtt"] { border-color: var(--a-
 .a-medals__item b { font-size: clamp(30px, 3vw, 40px); line-height: 1; font-weight: 800; }
 .a-medals__item > span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--a-ink-muted); }
 @media (max-width: 767px) { .a-medals__row { gap: 14px; } .a-medals__item { column-gap: 6px; } .a-medals__item .a-medal { width: 30px; height: 37px; } }
+/* Contenu centré : chiffres dans leur tuile, dossards des leaders dans leur colonne */
+.a-medals { display: flex !important; justify-content: center; }
+.a-teasers--home .a-leaders { align-self: center; margin-left: auto; margin-right: auto; }
