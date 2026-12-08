@@ -36,6 +36,9 @@
       </thead>
       <tbody>
         {% for rider in include.stats.riders %}
+          {%- comment -%} Coureur à 0 partout (aucune course, aucun point) : pas de ligne {%- endcomment -%}
+          {%- assign _rp = rider.challenge_points | default: 0 -%}
+          {%- if rider.races == 0 and _rp == 0 -%}{%- continue -%}{%- endif -%}
           <tr>
             {%- assign _np = rider.name | split: " " -%}<th scope="row" class="velo-road-stats__name"><span class="a-name-long">{{ rider.name }}</span><span class="a-name-short" aria-hidden="true">{{ _np[0] }} {{ _np[1] | slice: 0 }}.</span></th>
             <td>{{ rider.races }}</td>
