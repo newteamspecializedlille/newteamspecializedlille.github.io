@@ -282,8 +282,13 @@ a { color: inherit; }
 .velo-post__content.is-enhanced .a-src { display: none !important; }
 .a-scratch tbody tr:not(.is-team) { display: none; }
 .a-scratch.is-open tbody tr:not(.is-team) { display: table-row; }
-.a-scratch tr.is-team td { box-shadow: none; }
-.a-scratch tr.is-team td:first-child { box-shadow: inset 3px 0 0 var(--a-red); font-weight: 700; }
+/* Lignes de l'équipe : fond teinté rouge, trait rouge, texte plein ; les autres coureurs passent en gris */
+.velo-post__content table.a-scratch tbody tr.is-team td { background: rgba(232, 0, 45, 0.14) !important; color: var(--a-ink) !important; box-shadow: none; border-bottom-color: rgba(232, 0, 45, 0.35) !important; }
+.velo-post__content table.a-scratch tbody tr.is-team td:first-child { box-shadow: inset 4px 0 0 var(--a-red) !important; font-weight: 700; }
+.velo-post__content table.a-scratch tbody tr.is-team td a, .velo-post__content table.a-scratch tbody tr.is-team td strong { color: var(--a-ink) !important; }
+.velo-post__content table.a-scratch.is-open tbody tr:not(.is-team) td,
+.velo-post__content table.a-scratch.is-open tbody tr:not(.is-team) td a { color: var(--a-ink-muted) !important; font-weight: 400; }
+.velo-post__content table.a-scratch tbody tr.is-team:hover td { background: rgba(232, 0, 45, 0.22) !important; }
 .velo-post__header, .velo-post__stats-col { display: none !important; }
 .velo-post__gallery { background: transparent !important; gap: 8px !important; }
 .a-race-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
