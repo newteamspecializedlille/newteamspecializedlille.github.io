@@ -75,7 +75,7 @@ Filigrane en italique 800, couleur `#262626`, derrière la figure.
 | 1 | portrait seul |
 | 2 à 3 | portraits groupés |
 | 4 à 5 | groupés sur ordinateur, 3 premiers sur mobile |
-| 6 et plus | photo d'équipe |
+| 6 et plus | portraits par catégorie qui défilent (4,5 s, pause, points de navigation) ; photo d'équipe sans JavaScript |
 
 ## Pages
 
@@ -83,7 +83,3 @@ Filigrane en italique 800, couleur `#262626`, derrière la figure.
 - **Coureur** : en-tête studio au nom du coureur, bande de chiffres (courses, victoires, podiums, top 10, classements challenge), palmarès par saison en tableau.
 - **Course** : en-tête studio, bande de chiffres, cartes des coureurs de l'équipe par catégorie, scratch limité aux lignes de l'équipe avec « Voir les N autres », course précédente et suivante.
 - **Résultats, Challenges, Statistiques** : en-tête simple avec filigrane, filtres en pastilles, tableaux Atelier.
-
-## À venir
-
-- Carrousel par catégorie sur mobile quand une course compte beaucoup de coureurs de l'équipe (rotation 4,5 s, désactivée avec « réduire les animations »).
