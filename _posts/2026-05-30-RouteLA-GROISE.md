@@ -10,7 +10,7 @@ image: assets/img/blog/road.png
 
 ### 2ème Catégorie
 42 participants
-- [DEFOSSE HERVE](/coureurs/defosseherve) : 22
+- [DEFOSSE HERVE](/coureurs/defosseherve) : 24
 
 ### 3ème Catégorie
 70 participants

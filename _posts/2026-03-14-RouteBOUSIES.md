@@ -13,21 +13,21 @@ images:
 
 ### 1ère Catégorie
 36 participants
-- [FONTAINE NICOLAS](/coureurs/fontainenicolas) : 4
-- [CROMBEZ THOMAS](/coureurs/crombezthomas) : 5
-- [LECOLIER LOUIS](/coureurs/lecolierlouis) : 10
-- [MINNECI ELIO](/coureurs/minnecielio) : 15
-- [LECOLIER STEPHANE](/coureurs/lecolierstephane) : 16
+- [FONTAINE NICOLAS](/coureurs/fontainenicolas) : 3
+- [CROMBEZ THOMAS](/coureurs/crombezthomas) : 4
+- [MINNECI ELIO](/coureurs/minnecielio) : 14
+- [LECOLIER STEPHANE](/coureurs/lecolierstephane) : 15
+- [LECOLIER LOUIS](/coureurs/lecolierlouis) : 24
 
 ### 2ème Catégorie
 45 participants
-- [DUFOUR JULIEN](/coureurs/dufourjulien) : 29
+- [DUFOUR JULIEN](/coureurs/dufourjulien) : 52
 
 ### 3ème Catégorie
 54 participants
-- [HUBAUT CHRISTOPHE](/coureurs/hubautchristophe) : 17
-- [LECOURT CHARLIE](/coureurs/lecourtcharlie) : 32
-- [HUGUENIN DYLAN](/coureurs/huguenindylan) : Ab
+- [HUBAUT CHRISTOPHE](/coureurs/hubautchristophe) : 16
+- [LECOURT CHARLIE](/coureurs/lecourtcharlie) : 35
+- [HUGUENIN DYLAN](/coureurs/huguenindylan) : 47
 
 ### Scratch
 188 participants

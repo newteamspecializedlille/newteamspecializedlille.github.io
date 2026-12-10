@@ -988,7 +988,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "1ère",
-                        "rank": 16,
+                        "rank": 15,
                         "status": null,
                         "participants": 36
                     },
@@ -1045,7 +1045,7 @@
                         "date": "2026-05-24",
                         "raceName": "LIEU ST AMAND2",
                         "category": "1ère",
-                        "rank": 5,
+                        "rank": 6,
                         "status": null,
                         "participants": 23
                     },
@@ -1817,7 +1817,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "1ère",
-                        "rank": 10,
+                        "rank": 24,
                         "status": null,
                         "participants": 36
                     },
@@ -1874,7 +1874,7 @@
                         "date": "2026-05-24",
                         "raceName": "LIEU ST AMAND2",
                         "category": "1ère",
-                        "rank": 16,
+                        "rank": 17,
                         "status": null,
                         "participants": 23
                     },
@@ -2477,14 +2477,6 @@
             "road": {
                 "2026": [
                     {
-                        "date": "2026-03-01",
-                        "raceName": "BOUE",
-                        "category": "2ème",
-                        "rank": 40,
-                        "status": null,
-                        "participants": null
-                    },
-                    {
                         "date": "2026-03-07",
                         "raceName": "HASPRES",
                         "category": "2ème",
@@ -2504,7 +2496,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "2ème",
-                        "rank": 29,
+                        "rank": 52,
                         "status": null,
                         "participants": 45
                     },
@@ -4107,7 +4099,7 @@
                         "date": "2026-05-30",
                         "raceName": "LA GROISE",
                         "category": "2ème",
-                        "rank": 22,
+                        "rank": 24,
                         "status": null,
                         "participants": 42
                     },
@@ -6371,7 +6363,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "3ème",
-                        "rank": 17,
+                        "rank": 16,
                         "status": null,
                         "participants": 54
                     },
@@ -6794,14 +6786,6 @@
             "road": {
                 "2026": [
                     {
-                        "date": "2026-03-01",
-                        "raceName": "BOUE",
-                        "category": "2ème",
-                        "rank": 40,
-                        "status": null,
-                        "participants": null
-                    },
-                    {
                         "date": "2026-03-07",
                         "raceName": "HASPRES",
                         "category": "3ème",
@@ -6934,8 +6918,8 @@
                         "date": "2026-05-24",
                         "raceName": "LIEU ST AMAND2",
                         "category": "3ème",
-                        "rank": 40,
-                        "status": null,
+                        "rank": null,
+                        "status": "AB",
                         "participants": 67
                     },
                     {
@@ -7983,7 +7967,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "1ère",
-                        "rank": 15,
+                        "rank": 14,
                         "status": null,
                         "participants": 36
                     },
@@ -8975,14 +8959,6 @@
             "road": {
                 "2026": [
                     {
-                        "date": "2026-03-01",
-                        "raceName": "BOUE",
-                        "category": "1ère",
-                        "rank": 4,
-                        "status": null,
-                        "participants": null
-                    },
-                    {
                         "date": "2026-03-08",
                         "raceName": "RIEULAY",
                         "category": "1ère",
@@ -8994,7 +8970,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "1ère",
-                        "rank": 5,
+                        "rank": 4,
                         "status": null,
                         "participants": 36
                     },
@@ -9059,7 +9035,7 @@
                         "date": "2026-05-24",
                         "raceName": "LIEU ST AMAND2",
                         "category": "1ère",
-                        "rank": 1,
+                        "rank": 2,
                         "status": null,
                         "participants": 23
                     },
@@ -9521,8 +9497,8 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "3ème",
-                        "rank": null,
-                        "status": "AB",
+                        "rank": 47,
+                        "status": null,
                         "participants": 54
                     },
                     {
@@ -9669,7 +9645,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "3ème",
-                        "rank": 32,
+                        "rank": 35,
                         "status": null,
                         "participants": 54
                     },
@@ -9924,7 +9900,7 @@
                         "date": "2026-03-14",
                         "raceName": "BOUSIES",
                         "category": "1ère",
-                        "rank": 4,
+                        "rank": 3,
                         "status": null,
                         "participants": 36
                     },

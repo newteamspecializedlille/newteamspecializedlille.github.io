@@ -10,9 +10,9 @@ image: assets/img/blog/road.png
 
 ### 1ère Catégorie
 23 participants
-- [CROMBEZ THOMAS](/coureurs/crombezthomas) : 1
-- [LECOLIER STEPHANE](/coureurs/lecolierstephane) : 5
-- [LECOLIER LOUIS](/coureurs/lecolierlouis) : 16
+- [CROMBEZ THOMAS](/coureurs/crombezthomas) : 2
+- [LECOLIER STEPHANE](/coureurs/lecolierstephane) : 6
+- [LECOLIER LOUIS](/coureurs/lecolierlouis) : 17
 
 ### 2ème Catégorie
 50 participants
@@ -22,7 +22,7 @@ image: assets/img/blog/road.png
 ### 3ème Catégorie
 67 participants
 - [LECOURT CHARLIE](/coureurs/lecourtcharlie) : 4
-- [DEJONGHE MICKAEL](/coureurs/dejonghemickael) : 40
+- [DEJONGHE MICKAEL](/coureurs/dejonghemickael) : Ab
 
 
 ### Scratch
