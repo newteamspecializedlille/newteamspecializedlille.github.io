@@ -15,5 +15,5 @@ live_preview: https://bslthemes.com
 date_of_birth: 14/08/1996
 gallery:
 
-category: 1ère
+category: 3ème
 ---

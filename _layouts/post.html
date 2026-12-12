@@ -37,7 +37,7 @@ layout: default
       <p class="a-studio__watermark" aria-hidden="true">{{ race_name }}</p>
       {%- if team_n > 0 and team_n <= 5 -%}
         <div class="a-studio__figure a-studio__figure--group{% if team_n > 3 %} is-many{% endif %}">
-          {%- for c in team_here -%}{%- if c.image -%}<img src="{{ c.image | replace: ".png", ".webp" | relative_url }}" alt="{{ c.name }}">{%- endif -%}{%- endfor -%}
+          {%- for c in team_here -%}{%- assign _img = c.image -%}{%- if disc_key != "route" and c.image_team -%}{%- assign _img = c.image_team -%}{%- endif -%}{%- if _img -%}<img src="{{ _img | replace: ".png", ".webp" | relative_url }}" alt="{{ c.name }}">{%- endif -%}{%- endfor -%}
         </div>
       {%- else -%}
         <div class="a-studio__figure a-studio__figure--team" id="a-hero-team">
@@ -61,7 +61,7 @@ layout: default
   </div>
 
   <script type="application/json" id="a-team-riders">
-    { {%- for c in team_here -%}{%- assign _u = c.url | remove: ".html" | append: "#" | replace: "/#", "" | remove: "#" -%}{{ _u | jsonify }}: { "name": {{ c.name | jsonify }}, "image": {{ c.head | default: c.image | default: "" | replace: ".png", ".webp" | relative_url | jsonify }}, "full": {% if c.image contains "specialized.webp" %}""{% else %}{{ c.image | default: "" | replace: ".png", ".webp" | relative_url | jsonify }}{% endif %}, "cat": {{ c.category | default: "" | jsonify }} }{% unless forloop.last %},{% endunless %}{%- endfor -%} }
+    { {%- for c in team_here -%}{%- assign _u = c.url | remove: ".html" | append: "#" | replace: "/#", "" | remove: "#" -%}{%- assign _img = c.image -%}{%- assign _head = c.head -%}{%- if disc_key != "route" and c.image_team -%}{%- assign _img = c.image_team -%}{%- assign _head = c.head_team | default: c.head -%}{%- endif -%}{{ _u | jsonify }}: { "name": {{ c.name | jsonify }}, "image": {{ _head | default: _img | default: "" | replace: ".png", ".webp" | relative_url | jsonify }}, "full": {% if _img contains "specialized.webp" %}""{% else %}{{ _img | default: "" | replace: ".png", ".webp" | relative_url | jsonify }}{% endif %}, "cat": {{ c.category | default: "" | jsonify }} }{% unless forloop.last %},{% endunless %}{%- endfor -%} }
   </script>
 
   <section class="a-wrap a-section" id="a-team-section" hidden>

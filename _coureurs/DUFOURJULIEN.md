@@ -11,7 +11,7 @@ nationality: fr
 date_of_birth: 09/08/1988
   
 sports: Route
-category: 1ère
+category: 2ème
 gallery:
   - assets/img/team/DUFOURJULIEN_2.jpeg
   - assets/img/team/DUFOURJULIEN_3.jpeg

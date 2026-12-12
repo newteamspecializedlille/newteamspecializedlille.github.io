@@ -11,5 +11,5 @@ date_of_birth: 00/00/0000
 strava: https://www.strava.com/athletes/62452007
 gallery:
 sports: Route
-category: 2ème
+category: 3ème
 ---

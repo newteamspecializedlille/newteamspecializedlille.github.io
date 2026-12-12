@@ -7,6 +7,9 @@ image: assets/imgs/team/nobg/crombez_thomas.png
 head: assets/imgs/team/head/crombez_thomas.png
 strava: https://www.strava.com/athletes/65224301
 large: assets/imgs/team/large/crombez_thomas.png
+# Maillot équipe (bleu) conservé pour les résultats VTT / cyclo-cross ; le maillot champion (blanc) sert à l'accueil, à la fiche et à la route
+image_team: assets/imgs/team/nobg/crombez_thomas_team.png
+head_team: assets/imgs/team/head/crombez_thomas_team.png
 nationality: fr
 
 # full details
