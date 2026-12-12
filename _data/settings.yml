@@ -6,21 +6,6 @@
 settings:
   skin: "light" # select initial skin option: "light" or "dark"
 
-### Page d'attente « présentation de l'équipe » (/presentation/)
-### date : au format AAAA-MM-JJTHH:MM:SS+01:00 ; vide = « date annoncée bientôt » sans compte à rebours
-teaser:
-  season: "2027"
-  date: "2026-12-11T19:00:00+01:00"
-  place: ""
-  title: "Présentation de l'équipe"
-  message: "Nouvelle saison, nouveaux visages.\nRendez-vous pour découvrir la Team Specialized Lille 2027."
-  # Tant que lock vaut true et que la date ci-dessus n'est pas passée, toutes les pages du site redirigent vers /presentation/.
-  # À la date et l'heure indiquées, le site s'ouvre tout seul (pas besoin de republier).
-  lock: false
-  # Pour voir le site quand même : ouvrir une fois n'importe quelle page avec ?apercu=<code> (ex. /?apercu=atelier2027).
-  # Le navigateur s'en souvient ; ?apercu=off pour revenir à la redirection.
-  preview_code: "atelier2027"
-
 ### Team Identity
 team:
   name: "TEAM SPECIALIZED LILLE"
