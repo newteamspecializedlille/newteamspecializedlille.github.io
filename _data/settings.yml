@@ -16,7 +16,7 @@ teaser:
   message: "Nouvelle saison, nouveaux visages.\nRendez-vous pour découvrir la Team Specialized Lille 2027."
   # Tant que lock vaut true et que la date ci-dessus n'est pas passée, toutes les pages du site redirigent vers /presentation/.
   # À la date et l'heure indiquées, le site s'ouvre tout seul (pas besoin de republier).
-  lock: true
+  lock: false
   # Pour voir le site quand même : ouvrir une fois n'importe quelle page avec ?apercu=<code> (ex. /?apercu=atelier2027).
   # Le navigateur s'en souvient ; ?apercu=off pour revenir à la redirection.
   preview_code: "atelier2027"
