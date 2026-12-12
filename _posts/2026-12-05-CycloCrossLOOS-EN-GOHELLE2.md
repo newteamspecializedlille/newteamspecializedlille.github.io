@@ -5,7 +5,15 @@ date: 2026-12-05
 category: Cyclo Cross
 permalink: /resultats/cyclo-cross/2026-12-05-loos-en-gohelle2/
 tags: cyclo-cross
-image: assets/img/blog/cx.png
+image: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/0ca16c8b-03b1-4a75-9ccd-8222bd9545da_1_105_c.jpeg
+images:
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/0ca16c8b-03b1-4a75-9ccd-8222bd9545da_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/1b2f3c52-dce3-43d5-85f1-59fe9ccf6dd4_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/7ab79ff3-104b-442b-b8a6-c86b8462df3b_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/7c57bd9d-4bd8-4b29-96f1-7e02e423f897_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/7f2345c9-5046-4047-986c-a9ae9569f5d2_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/a3dbb3c6-72e7-4808-93ea-117af285d787_1_105_c.jpeg
+  - path: assets/resultats/2027/cyclo%20cross/12-05-loos%20en%20gohelle2/e2bd2565-c389-405d-94d0-a56b96a6ac6a_1_105_c.jpeg
 ---
 
 ### 3ème Catégorie
