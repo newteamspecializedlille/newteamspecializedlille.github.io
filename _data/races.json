@@ -28,7 +28,8 @@
         {"date": "2026-11-28", "name": "BOUVIGNIES", "sha": "a6a85900ec92843a978dbf21ec36fcaa98d578f6b2edfd22739ee50fe9c75ef9"},
         {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"},
         {"date": "2026-12-05", "name": "LOOS EN GOHELLE2", "sha": "b610f78bfddb80b7d0652ed6281bcf980fd3ae015165adf0b7767d1c5d645708"},
-        {"date": "2026-12-05", "name": "MAULDE", "sha": "2a4824af7be86f4323836c0753d86980997ed601a8ed840eb3ddebec22a46edf"}
+        {"date": "2026-12-05", "name": "MAULDE", "sha": "2a4824af7be86f4323836c0753d86980997ed601a8ed840eb3ddebec22a46edf"},
+        {"date": "2026-12-13", "name": "ANZIN -CHAMPIONNAT DEPARTEMENTAL", "sha": "116ff6fe87b43ed3f65ca98385a7ba2fe4d6c9fc7113e2b739a97b64d80e34f5"}
       ],
       "vtt": [
         {"date": "2026-10-03", "name": "HERGNIES", "sha": null},
