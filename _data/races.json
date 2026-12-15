@@ -29,6 +29,7 @@
         {"date": "2026-11-29", "name": "LILLE BTWIN VILLAGE", "sha": "485ef31eb2f2cfb48ed9143120199976f9fc63b1f07737fdf34c7ddea954d359"},
         {"date": "2026-12-05", "name": "LOOS EN GOHELLE2", "sha": "b610f78bfddb80b7d0652ed6281bcf980fd3ae015165adf0b7767d1c5d645708"},
         {"date": "2026-12-05", "name": "MAULDE", "sha": "2a4824af7be86f4323836c0753d86980997ed601a8ed840eb3ddebec22a46edf"},
+        {"date": "2026-12-13", "name": "AIRE SUR LA LYS", "sha": "5b96539a15c392d5150b0e4ea71abd8a5913c290db5610548bf1c0648d59bab9"},
         {"date": "2026-12-13", "name": "ANZIN -CHAMPIONNAT DEPARTEMENTAL", "sha": "116ff6fe87b43ed3f65ca98385a7ba2fe4d6c9fc7113e2b739a97b64d80e34f5"}
       ],
       "vtt": [
@@ -57,7 +58,8 @@
         {"date": "2026-11-28", "name": "BOUVIGNIES", "sha": "2238378326ffb1f95a3511a71a5acff058ba706e439af24311a31137ed902bbb"},
         {"date": "2026-11-29", "name": "LILLE BITWIN VILLAGE", "sha": "32e6dc2440bbf2a3e27bbbda5557a1b6f7619857c7d0b82919764f7ac3881569"},
         {"date": "2026-12-05", "name": "LOOS EN GOHELLE2", "sha": "46dad78c9253e191f64cc74b64718d272407c36ac5a00b1d1c44068a80ae4fe9"},
-        {"date": "2026-12-05", "name": "MAULDE", "sha": "ad82d32b3111c64488ba30b20bceabadc98f7890844f8f13631a167f6132b404"}
+        {"date": "2026-12-05", "name": "MAULDE", "sha": "ad82d32b3111c64488ba30b20bceabadc98f7890844f8f13631a167f6132b404"},
+        {"date": "2026-12-13", "name": "AIRE SUR LA LYS", "sha": "e57e0628890055ed3abd48fd2a566e6a0301aca40b8ca6c5045bc278238e0c4c"}
       ]
     },
     {
