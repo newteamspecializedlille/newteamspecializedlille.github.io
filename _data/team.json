@@ -44,6 +44,15 @@
                         "rank": 4,
                         "status": null,
                         "participants": 7
+                    },
+                    {
+                        "date": "2026-12-13",
+                        "raceName": "ANZIN -CHAMPIONNAT DEPARTEMENTAL",
+                        "category": "20/29 ans",
+                        "rank": 8,
+                        "status": null,
+                        "participants": 15,
+                        "raceType": "Championnat Nord"
                     }
                 ],
                 "2026": [
@@ -6779,6 +6788,15 @@
                         "rank": 26,
                         "status": null,
                         "participants": 35
+                    },
+                    {
+                        "date": "2026-12-13",
+                        "raceName": "ANZIN -CHAMPIONNAT DEPARTEMENTAL",
+                        "category": "40/49 ans",
+                        "rank": 22,
+                        "status": null,
+                        "participants": 24,
+                        "raceType": "Championnat Nord"
                     }
                 ]
             },

@@ -5,7 +5,16 @@ date: 2026-11-29
 category: Cyclo Cross
 permalink: /resultats/cyclo-cross/2026-11-29-lille-btwin-village/
 tags: cyclo-cross
-image: assets/img/blog/cx.png
+image: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-2.jpg
+images:
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-2.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-3.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-4.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-5.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-6.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-7.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv-8.jpg
+  - path: assets/resultats/2027/cyclo%20cross/11-29-lille%20btwin%20village/2026_12%20btv.jpg
 ---
 
 ### 3ème Catégorie
